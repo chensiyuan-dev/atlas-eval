@@ -1,0 +1,50 @@
+{"id":1,"category":"物流查询","input":"不是，我就想问一下我给我朋友寄的东西，都已经两天没动了，咋回事啊，就是他已经到他们那个区了，但就是两天不动了，啥意思啊?","expected":"安抚情绪；告知包裹最新状态；承诺查询订单","judge":"llm","keywords":[]}
+{"id":2,"category":"物流查询","input":"就是我手机上显示我买的东西已签收但我没收到货，找谁？，怎么办?","expected":"安抚情绪；核实签收信息；联系快递员","judge":"llm","keywords":[]}
+{"id":3,"category":"物流查询","input":"快递走到一半不动了，是不是丢件了？","expected":"安抚情绪；联系物流核实；补发或退款","judge":"llm","keywords":[]}
+{"id":4,"category":"物流查询","input":"能帮我催一下快递吗，有点急用。","expected":"记录需求；联系快递公司加急","judge":"llm","keywords":[]}
+{"id":5,"category":"物流查询","input":"我想改一下收货地址可以吗？","expected":"核实订单状态；未发货则协助修改","judge":"llm","keywords":[]}
+{"id":6,"category":"退款售后","input":"衣服尺码买小了，我想换个大一码的。","expected":"引导申请换货；提供退货地址","judge":"keyword","keywords":["换货"]}
+{"id":7,"category":"退款售后","input":"收到的杯子碎了，我真是服了，我要退款！","expected":"致歉；引导拍照上传；退款或补发","judge":"llm","keywords":[]}
+{"id":8,"category":"退款售后","input":"退款怎么还没到账啊，不知道在墨迹个什么东西，都两天了。","expected":"解释退款周期；安抚等待","judge":"llm","keywords":[]}
+{"id":9,"category":"退款售后","input":"这个商品支持七天无理由退换吗？","expected":"说明退换规则；确认商品状态","judge":"keyword","keywords":["七天"]}
+{"id":10,"category":"退款售后","input":"我不想要了，但已经发货了怎么办？","expected":"告知拒收流程；或引导签收后退回","judge":"llm","keywords":[]}
+{"id":11,"category":"账户问题","input":"我的账号怎么突然登录不上了？","expected":"引导检查网络；尝试重置密码","judge":"llm","keywords":[]}
+{"id":12,"category":"账户问题","input":"手机号换了，怎么修改绑定的手机号？","expected":"要求提供身份验证信息；协助修改","judge":"keyword","keywords":["验证"]}
+{"id":13,"category":"账户问题","input":"我怎么收不到验证码啊，试了好几次。真够烦的。","expected":"安抚情绪；排查手机拦截软件；稍后再试","judge":"llm","keywords":[]}
+{"id":14,"category":"账户问题","input":"我想注销账号，怎么操作？","expected":"告知注销后果及操作路径","judge":"keyword","keywords":["注销"]}
+{"id":15,"category":"商品咨询","input":"这件衣服是什么材质的？起球吗？","expected":"说明材质成分；提供保养建议","judge":"llm","keywords":[]}
+{"id":16,"category":"商品咨询","input":"这个粉底液适合干皮还是油皮还是适合其他的什么？","expected":"根据肤质推荐；介绍产品特性","judge":"llm","keywords":[]}
+{"id":17,"category":"商品咨询","input":"有现货吗？现在买完什么时候能发？","expected":"查询库存；告知发货时效","judge":"keyword","keywords":["发货"]}
+{"id":18,"category":"商品咨询","input":"这个电器保修期是多久？","expected":"说明保修政策；提供发票说明","judge":"keyword","keywords":["保修"]}
+{"id":19,"category":"投诉情绪","input":"你们客服怎么回事，半天不回消息！","expected":"致歉；安抚情绪；立刻解答问题","judge":"keyword","keywords":["抱歉"]}
+{"id":20,"category":"投诉情绪","input":"质量太差了，穿了一次就坏了，气死我了。","expected":"安抚情绪；致歉；提供售后方案","judge":"llm","keywords":[]}
+{"id":21,"category":"投诉情绪","input":"我要投诉你们的快递员，什么个服务态度，真够无语的。","expected":"道歉；记录投诉；承诺反馈处理","judge":"llm","keywords":[]}
+{"id":22,"category":"投诉情绪","input":"你们这是虚假宣传，真是一个买家秀，一个卖家秀，这什么东西，真当我好欺负是吧，我这就去12315告你们！","expected":"高度重视；安抚；核实情况并解释","judge":"llm","keywords":[]}
+{"id":23,"category":"优惠活动","input":"优惠券为啥用不了？","expected":"说明使用条件；核对订单金额","judge":"keyword","keywords":["条件"]}
+{"id":24,"category":"优惠活动","input":"现在买还能有那个双十一的折扣吗？","expected":"说明当前活动政策；解释优惠是否可叠加","judge":"llm","keywords":[]}
+{"id":25,"category":"优惠活动","input":"满减活动是跨店都能使用吗？","expected":"说明满减规则；是否为跨店","judge":"keyword","keywords":["跨店"]}
+{"id": 26, "category": "物流查询", "input": "奶粉都断粮了！快递三天前就到驿站了怎么还没送上门？我买的可是急用的东西啊！", "expected": "核实订单状态；联系驿站催派送；安抚情绪并告知预计送达时间", "judge": "llm", "keywords": []}
+{"id": 27, "category": "物流查询", "input": "哎小伙子，我那个快递，快递员怎么直接扔驿站了，连个电话都没打啊？我这老胳膊老腿的怎么拿得动", "expected": "核实快递单号；确认是否属于投递不规范；安排重新送货上门", "judge": "llm", "keywords": []}
+{"id": 28, "category": "物流查询", "input": "我有两个订单，只收到一个，另一个呢？被你偷吃了？啊！", "expected": "核实两个订单物流单号；确认另一件包裹状态；告知具体位置", "judge": "llm", "keywords": []}
+{"id": 29, "category": "物流查询", "input": "显示派送中，都已经三天了，你们这快递是用牛车拉的吗？真服了，再不送来直接退款了！", "expected": "核实物流异常原因；联系网点催促派送；安抚客户情绪", "judge": "llm", "keywords": []}
+{"id": 30,"category" : "物流查询", "input": "东西破了，运费险怎么赔？能赔多少 ","expected": "说明运费险仅覆盖退货运费；商品破损引导售后赔付；告知处理流程","judge": "keyword","keywords": ["运费险"]}
+{"id": 31, "category": "退款售后", "input": "这衣服宝宝穿了过敏起红疹，我要退款！但是被你们拒绝了，咋回事？", "expected": "核实退款拒绝原因；收集过敏证明图片；升级高级售后处理", "judge": "llm", "keywords": []}
+{"id": 32, "category": "退款售后", "input": "我都退回去三天了，你们商家说没收到？物流显示签收了呀，别坑我钱啊", "expected": "核实退回物流签收记录；联系仓库确认入库情况；催促退款", "judge": "llm", "keywords": []}
+{"id": 33, "category": "退款售后", "input": "那个...只退款不退货行不行？东西太小了懒得寄", "expected": "核实商品类型及金额；解释退款规则；视情况提供仅退款或退货退款方案", "judge": "llm", "keywords": []}
+{"id": 34, "category": "退款售后", "input": "换货换来的还是有瑕疵，你们品控怎么做的？我不想换了，直接退！", "expected": "核实换货商品瑕疵情况；致歉并同意退货退款；承担退回运费", "judge": "llm", "keywords": []}
+{"id": 35, "category": "退款售后", "input": "买了快半个月了，突然不想要了，过了七天还能退吗？", "expected": "核实订单签收时间；解释七天无理由规则；告知超时无法退货", "judge": "llm", "keywords": []}
+{"id": 36, "category": "账户问题", "input": "完了完了，我账号被盗了，里面还有几百块钱优惠券呢！怎么弄啊急死我了", "expected": "核实账号信息；引导冻结账号；指导修改密码与报警", "judge": "llm", "keywords": []}
+{"id": 37, "category": "账户问题", "input": "实名认证填错了一个字，现在改不了了，怎么办？", "expected": "核实错误信息；解释实名认证修改规则；引导提交人工审核", "judge": "llm", "keywords": []}
+{"id": 38, "category": "账户问题", "input": "一个手机号能绑几个号？", "expected": "告知平台绑定规则；说明最多可绑定账号数量；引导查看当前绑定状态", "judge": "keyword", "keywords": ["绑定", "手机号"]}
+{"id": 39, "category": "账户问题", "input": "每个月扣我15块钱，会员自动续费怎么关？烦死了", "expected": "引导进入设置页面；指导关闭自动续费；确认是否已关闭成功", "judge": "llm", "keywords": []}
+{"id": 40, "category": "商品咨询", "input": "孕妇能用这个吗？敏感肌会不会烂脸啊？", "expected": "核实产品成分；说明是否适合孕妇敏感肌；建议咨询医生", "judge": "llm", "keywords": []}
+{"id": 41, "category": "商品咨询", "input": "我120斤，165高，穿L还是XL？你们这尺码是偏大偏小？", "expected": "提供尺码表；建议根据身高体重选择；说明偏大或偏小情况", "judge": "llm", "keywords": []}
+{"id": 42, "category": "商品咨询", "input": "这两款有啥区别？", "expected": "提取两款商品卖点；对比核心功能差异；给出购买建议", "judge": "llm", "keywords": []}
+{"id": 43, "category": "商品咨询", "input": "主机和配件分开买有优惠吗？还是套机划算？", "expected": "核算分买与套机价格；说明当前优惠活动；推荐最划算方案", "judge": "llm", "keywords": []}
+{"id": 44, "category": "投诉情绪", "input": "一个问题转了三个客服，到现在没人管，你们是踢皮球呢？！", "expected": "致歉安抚情绪；核实前序客服记录；直接升级专员处理", "judge": "llm", "keywords": []}
+{"id": 45, "category": "投诉情绪", "input": "上次客服答应补偿我20块钱，到现在都没到账，骗人的吧？", "expected": "核实补偿承诺记录；查询打款进度；催促财务并补发", "judge": "llm", "keywords": []}
+{"id": 46, "category": "投诉情绪", "input": "看评论说你们好评都是刷的？东西质量到底行不行啊，别让我踩雷", "expected": "正面回应质疑；介绍质量保障；引导查看退换货政策","judge": "llm","keywords": []}
+{"id": 47, "category": "投诉情绪", "input": "你们要是再不给解决，我就去12315曝光你们！自己看着办！", "expected": "安抚客户情绪；核实具体未解决问题；给出明确处理时限", "judge": "llm", "keywords": []}
+{"id": 48, "category": "优惠活动", "input": "交了定金，现在不想要了，定金能退吗？", "expected": "核实定金活动规则；解释定金不可退原则；引导支付尾款后退款", "judge": "llm", "keywords": []}
+{"id": 49, "category": "优惠活动", "input": "我是学生，有专属优惠吗？怎么认证啊？", "expected": "告知学生优惠活动；指导认证流程；提醒认证后可享受折扣", "judge": "llm", "keywords": []}
+{"id": 50, "category": "优惠活动", "input": "攒的积分能抵现金吗？怎么用？", "expected": "说明积分抵扣比例；指导使用路径；提醒抵扣上限","judge": "keyword", "keywords": ["积分"]}
