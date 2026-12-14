@@ -1,0 +1,33 @@
+{
+  "answers_file": "/root/atlas-eval/outputs/run_20261214_131347/answers.jsonl",
+  "total": 200,
+  "scored": 200,
+  "pending": 0,
+  "error": 0,
+  "accuracy_overall": 0.36,
+  "accuracy_keyword": 0.9286,
+  "n_keyword": 42,
+  "accuracy_llm": 0.2089,
+  "n_llm": 158,
+  "accuracy_by_category": {
+    "优惠活动": 0.4,
+    "商品咨询": 0.4333,
+    "投诉情绪": 0.3,
+    "物流查询": 0.175,
+    "账户问题": 0.5,
+    "退款售后": 0.4
+  },
+  "judge_backend": "deepseek",
+  "judge_model": "deepseek-chat",
+  "judge_cache_hits": 0,
+  "judge_tokens": {
+    "in": 54787,
+    "out": 3797
+  },
+  "judge_cost_est_yuan": 0.13995,
+  "judge_price_yuan_per_M": {
+    "in": 2.0,
+    "out": 8.0
+  },
+  "errors": []
+}
