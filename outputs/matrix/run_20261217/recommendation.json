@@ -1,0 +1,283 @@
+{
+  "version": "recommend_v0",
+  "summary_path": "C:\\Users\\陈陈\\DoubaoWork\\chats\\2026-12-14\\new-chat-1\\atlas-eval\\outputs\\matrix\\run_20261217\\matrix_summary.json",
+  "note": "推荐逻辑 v0：先过硬门槛（质量/延迟/预算），再在合格模型里选“够用且最便宜”；阈值是业务可调参数，不是从结果反推的。质量门槛（FAQ 0.50 / 文案 0.65 / 代码 0.70）沿用原设定；FAQ 的预算与延迟按客服自动回复可接受口径设为单条≤¥0.005、平均≤5000ms（原预设 ¥0.003/1500ms 对云端 API 过紧）。",
+  "scenarios": {
+    "faq_budget": {
+      "title": "客服 FAQ 自动回复（预算优先）",
+      "primary_taskset": "qa_v1",
+      "thresholds": {
+        "min_quality": 0.5,
+        "max_cost_per_item_yuan": 0.005,
+        "max_avg_latency_ms": 5000
+      },
+      "strategy": "cheapest",
+      "status": "ok",
+      "chosen": {
+        "model_key": "deepseek-chat",
+        "display_name": "DeepSeek-V3 (API: deepseek-chat)",
+        "taskset": "qa_v1",
+        "quality": 0.74,
+        "cost_per_item_yuan": 0.003064,
+        "avg_ms_per_item": 3440.6,
+        "infer_seconds": 173.32,
+        "n_items": 200,
+        "provider": "api",
+        "quant": "API",
+        "family": "DeepSeek"
+      },
+      "reason": "仅 1 个模型通过质量≥50%、单条成本≤0.005、平均耗时≤5000ms 门槛，按 cheapest 策略直接选中。",
+      "candidates": [
+        {
+          "model_key": "deepseek-chat",
+          "display_name": "DeepSeek-V3 (API: deepseek-chat)",
+          "taskset": "qa_v1",
+          "quality": 0.74,
+          "cost_per_item_yuan": 0.003064,
+          "avg_ms_per_item": 3440.6,
+          "infer_seconds": 173.32,
+          "n_items": 200,
+          "provider": "api",
+          "quant": "API",
+          "family": "DeepSeek"
+        },
+        {
+          "model_key": "qwen25-05b",
+          "display_name": "Qwen2.5-0.5B-Instruct (bf16)",
+          "taskset": "qa_v1",
+          "quality": 0.145,
+          "cost_per_item_yuan": 0.000925,
+          "avg_ms_per_item": 515.5,
+          "infer_seconds": 103.09,
+          "n_items": 200,
+          "provider": "vllm",
+          "quant": "bf16",
+          "family": "Qwen"
+        },
+        {
+          "model_key": "qwen25-15b-awq",
+          "display_name": "Qwen2.5-1.5B-Instruct-AWQ (int4)",
+          "taskset": "qa_v1",
+          "quality": 0.15,
+          "cost_per_item_yuan": 0.000709,
+          "avg_ms_per_item": 395.3,
+          "infer_seconds": 79.06,
+          "n_items": 200,
+          "provider": "vllm",
+          "quant": "AWQ-int4",
+          "family": "Qwen"
+        },
+        {
+          "model_key": "qwen25-3b-awq",
+          "display_name": "Qwen2.5-3B-Instruct-AWQ (int4)",
+          "taskset": "qa_v1",
+          "quality": 0.265,
+          "cost_per_item_yuan": 6.1e-05,
+          "avg_ms_per_item": 33.6,
+          "infer_seconds": 6.73,
+          "n_items": 200,
+          "provider": "vllm",
+          "quant": "AWQ-int4",
+          "family": "Qwen"
+        },
+        {
+          "model_key": "qwen25-7b-awq",
+          "display_name": "Qwen2.5-7B-Instruct-AWQ (int4)",
+          "taskset": "qa_v1",
+          "quality": 0.37,
+          "cost_per_item_yuan": 8.8e-05,
+          "avg_ms_per_item": 49.0,
+          "infer_seconds": 9.81,
+          "n_items": 200,
+          "provider": "vllm",
+          "quant": "AWQ-int4",
+          "family": "Qwen"
+        }
+      ]
+    },
+    "copywriting_balanced": {
+      "title": "商品文案批量生产（均衡）",
+      "primary_taskset": "copywriting_v1",
+      "thresholds": {
+        "min_quality": 0.65,
+        "max_cost_per_item_yuan": 0.01,
+        "max_avg_latency_ms": 3000
+      },
+      "strategy": "cheapest",
+      "status": "ok",
+      "chosen": {
+        "model_key": "deepseek-chat",
+        "display_name": "DeepSeek-V3 (API: deepseek-chat)",
+        "taskset": "copywriting_v1",
+        "quality": 0.92,
+        "cost_per_item_yuan": 0.000817,
+        "avg_ms_per_item": 888.2,
+        "infer_seconds": 22.59,
+        "n_items": 100,
+        "provider": "api",
+        "quant": "API",
+        "family": "DeepSeek"
+      },
+      "reason": "仅 1 个模型通过质量≥65%、单条成本≤0.01、平均耗时≤3000ms 门槛，按 cheapest 策略直接选中。",
+      "candidates": [
+        {
+          "model_key": "deepseek-chat",
+          "display_name": "DeepSeek-V3 (API: deepseek-chat)",
+          "taskset": "copywriting_v1",
+          "quality": 0.92,
+          "cost_per_item_yuan": 0.000817,
+          "avg_ms_per_item": 888.2,
+          "infer_seconds": 22.59,
+          "n_items": 100,
+          "provider": "api",
+          "quant": "API",
+          "family": "DeepSeek"
+        },
+        {
+          "model_key": "qwen25-05b",
+          "display_name": "Qwen2.5-0.5B-Instruct (bf16)",
+          "taskset": "copywriting_v1",
+          "quality": 0.05,
+          "cost_per_item_yuan": 5.2e-05,
+          "avg_ms_per_item": 29.1,
+          "infer_seconds": 2.91,
+          "n_items": 100,
+          "provider": "vllm",
+          "quant": "bf16",
+          "family": "Qwen"
+        },
+        {
+          "model_key": "qwen25-15b-awq",
+          "display_name": "Qwen2.5-1.5B-Instruct-AWQ (int4)",
+          "taskset": "copywriting_v1",
+          "quality": 0.02,
+          "cost_per_item_yuan": 6.6e-05,
+          "avg_ms_per_item": 36.9,
+          "infer_seconds": 3.69,
+          "n_items": 100,
+          "provider": "vllm",
+          "quant": "AWQ-int4",
+          "family": "Qwen"
+        },
+        {
+          "model_key": "qwen25-3b-awq",
+          "display_name": "Qwen2.5-3B-Instruct-AWQ (int4)",
+          "taskset": "copywriting_v1",
+          "quality": 0.25,
+          "cost_per_item_yuan": 7.1e-05,
+          "avg_ms_per_item": 39.3,
+          "infer_seconds": 3.93,
+          "n_items": 100,
+          "provider": "vllm",
+          "quant": "AWQ-int4",
+          "family": "Qwen"
+        },
+        {
+          "model_key": "qwen25-7b-awq",
+          "display_name": "Qwen2.5-7B-Instruct-AWQ (int4)",
+          "taskset": "copywriting_v1",
+          "quality": 0.43,
+          "cost_per_item_yuan": 7.1e-05,
+          "avg_ms_per_item": 39.6,
+          "infer_seconds": 3.96,
+          "n_items": 100,
+          "provider": "vllm",
+          "quant": "AWQ-int4",
+          "family": "Qwen"
+        }
+      ]
+    },
+    "codefix_quality": {
+      "title": "研发代码修复助手（质量优先）",
+      "primary_taskset": "codefix_v1",
+      "thresholds": {
+        "min_quality": 0.7,
+        "max_cost_per_item_yuan": 0.02,
+        "max_avg_latency_ms": 5000
+      },
+      "strategy": "highest_quality",
+      "status": "ok",
+      "chosen": {
+        "model_key": "deepseek-chat",
+        "display_name": "DeepSeek-V3 (API: deepseek-chat)",
+        "taskset": "codefix_v1",
+        "quality": 0.92,
+        "cost_per_item_yuan": 0.000404,
+        "avg_ms_per_item": 636.8,
+        "infer_seconds": 16.19,
+        "n_items": 100,
+        "provider": "api",
+        "quant": "API",
+        "family": "DeepSeek"
+      },
+      "reason": "仅 1 个模型通过质量≥70%、单条成本≤0.02、平均耗时≤5000ms 门槛，按 highest_quality 策略直接选中。",
+      "candidates": [
+        {
+          "model_key": "deepseek-chat",
+          "display_name": "DeepSeek-V3 (API: deepseek-chat)",
+          "taskset": "codefix_v1",
+          "quality": 0.92,
+          "cost_per_item_yuan": 0.000404,
+          "avg_ms_per_item": 636.8,
+          "infer_seconds": 16.19,
+          "n_items": 100,
+          "provider": "api",
+          "quant": "API",
+          "family": "DeepSeek"
+        },
+        {
+          "model_key": "qwen25-05b",
+          "display_name": "Qwen2.5-0.5B-Instruct (bf16)",
+          "taskset": "codefix_v1",
+          "quality": 0.33,
+          "cost_per_item_yuan": 3.3e-05,
+          "avg_ms_per_item": 18.3,
+          "infer_seconds": 1.83,
+          "n_items": 100,
+          "provider": "vllm",
+          "quant": "bf16",
+          "family": "Qwen"
+        },
+        {
+          "model_key": "qwen25-15b-awq",
+          "display_name": "Qwen2.5-1.5B-Instruct-AWQ (int4)",
+          "taskset": "codefix_v1",
+          "quality": 0.34,
+          "cost_per_item_yuan": 3.4e-05,
+          "avg_ms_per_item": 19.0,
+          "infer_seconds": 1.9,
+          "n_items": 100,
+          "provider": "vllm",
+          "quant": "AWQ-int4",
+          "family": "Qwen"
+        },
+        {
+          "model_key": "qwen25-3b-awq",
+          "display_name": "Qwen2.5-3B-Instruct-AWQ (int4)",
+          "taskset": "codefix_v1",
+          "quality": 0.6,
+          "cost_per_item_yuan": 7.3e-05,
+          "avg_ms_per_item": 40.6,
+          "infer_seconds": 4.06,
+          "n_items": 100,
+          "provider": "vllm",
+          "quant": "AWQ-int4",
+          "family": "Qwen"
+        },
+        {
+          "model_key": "qwen25-7b-awq",
+          "display_name": "Qwen2.5-7B-Instruct-AWQ (int4)",
+          "taskset": "codefix_v1",
+          "quality": 0.68,
+          "cost_per_item_yuan": 5e-05,
+          "avg_ms_per_item": 27.9,
+          "infer_seconds": 2.79,
+          "n_items": 100,
+          "provider": "vllm",
+          "quant": "AWQ-int4",
+          "family": "Qwen"
+        }
+      ]
+    }
+  }
+}

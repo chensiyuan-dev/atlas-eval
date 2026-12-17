@@ -1,0 +1,678 @@
+{
+  "run_dir": "C:\\Users\\陈陈\\DoubaoWork\\chats\\2026-12-14\\new-chat-1\\atlas-eval\\outputs\\matrix\\run_20261217",
+  "judge_backend": "deepseek",
+  "tasksets": [
+    "qa_v1",
+    "copywriting_v1",
+    "codefix_v1"
+  ],
+  "models": {
+    "deepseek-chat": {
+      "model_key": "deepseek-chat",
+      "display_name": "DeepSeek-V3 (API: deepseek-chat)",
+      "provider": "api",
+      "family": "DeepSeek",
+      "params_b": null,
+      "quant": "API",
+      "tasksets": {
+        "qa_v1": {
+          "n_items": 200,
+          "passed": 148,
+          "accuracy": 0.74,
+          "accuracy_by_category": {
+            "优惠活动": 0.8333,
+            "商品咨询": 0.8,
+            "投诉情绪": 0.4,
+            "物流查询": 0.725,
+            "账户问题": 0.8333,
+            "退款售后": 0.825
+          },
+          "infer_seconds": 173.32,
+          "avg_ms_per_item": 3440.6,
+          "infer_cost_est_yuan": 0.6127,
+          "cost_per_item_yuan": 0.003064,
+          "gpu_memory": null,
+          "errors": 0,
+          "accuracy_keyword": 0.9762,
+          "accuracy_llm": 0.6772,
+          "judge_cost_est_yuan": 0.196994
+        },
+        "copywriting_v1": {
+          "n_items": 100,
+          "passed": 92,
+          "accuracy": 0.92,
+          "accuracy_by_category": {
+            "美妆个护": 0.9,
+            "家居日用": 0.8,
+            "食品饮料": 0.9,
+            "数码家电": 1.0,
+            "服饰鞋包": 1.0,
+            "母婴用品": 0.7,
+            "运动户外": 1.0,
+            "宠物用品": 1.0,
+            "文创办公": 1.0,
+            "健康保健": 0.9
+          },
+          "infer_seconds": 22.59,
+          "avg_ms_per_item": 888.2,
+          "infer_cost_est_yuan": 0.0817,
+          "cost_per_item_yuan": 0.000817,
+          "gpu_memory": null,
+          "errors": 0
+        },
+        "codefix_v1": {
+          "n_items": 100,
+          "passed": 92,
+          "accuracy": 0.92,
+          "accuracy_by_category": {
+            "累加器重置": 1.0,
+            "range边界": 1.0,
+            "切片边界": 1.0,
+            "空输入": 1.0,
+            "None处理": 1.0,
+            "可变默认参数": 1.0,
+            "浅拷贝": 1.0,
+            "整除精度": 0.75,
+            "split空白": 1.0,
+            "正则边界": 1.0,
+            "字典缺键": 0.5,
+            "大小写敏感": 0.25,
+            "异常处理": 0.75,
+            "排序方向": 1.0,
+            "去重保序": 1.0,
+            "递归基例": 1.0,
+            "浮点精度": 1.0,
+            "遍历修改列表": 1.0,
+            "布尔逻辑": 1.0,
+            "闭包延迟绑定": 1.0,
+            "类型转换": 0.75,
+            "字符串处理": 1.0,
+            "字典计数": 1.0,
+            "日期格式": 1.0,
+            "边界取整": 1.0
+          },
+          "infer_seconds": 16.19,
+          "avg_ms_per_item": 636.8,
+          "infer_cost_est_yuan": 0.0404,
+          "cost_per_item_yuan": 0.000404,
+          "gpu_memory": null,
+          "errors": 0
+        }
+      },
+      "total_items": 400,
+      "total_passed": 332,
+      "weighted_accuracy": 0.83,
+      "macro_accuracy": 0.86,
+      "total_infer_seconds": 212.1,
+      "avg_ms_per_item_all": 530.2,
+      "total_infer_cost_est_yuan": 0.7348,
+      "total_judge_cost_est_yuan": 0.197,
+      "avg_cost_per_item_yuan": 0.001837
+    },
+    "qwen25-05b": {
+      "model_key": "qwen25-05b",
+      "display_name": "Qwen2.5-0.5B-Instruct (bf16)",
+      "provider": "vllm",
+      "family": "Qwen",
+      "params_b": 0.5,
+      "quant": "bf16",
+      "tasksets": {
+        "qa_v1": {
+          "n_items": 200,
+          "passed": 29,
+          "accuracy": 0.145,
+          "accuracy_by_category": {
+            "优惠活动": 0.1667,
+            "商品咨询": 0.1667,
+            "投诉情绪": 0.1,
+            "物流查询": 0.1,
+            "账户问题": 0.2,
+            "退款售后": 0.15
+          },
+          "infer_seconds": 103.09,
+          "avg_ms_per_item": 515.5,
+          "infer_cost_est_yuan": 0.185,
+          "cost_per_item_yuan": 0.000925,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10889,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10893,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0,
+          "accuracy_keyword": 0.5952,
+          "accuracy_llm": 0.0253,
+          "judge_cost_est_yuan": 0.119136
+        },
+        "copywriting_v1": {
+          "n_items": 100,
+          "passed": 5,
+          "accuracy": 0.05,
+          "accuracy_by_category": {
+            "美妆个护": 0.1,
+            "家居日用": 0.0,
+            "食品饮料": 0.0,
+            "数码家电": 0.0,
+            "服饰鞋包": 0.2,
+            "母婴用品": 0.0,
+            "运动户外": 0.2,
+            "宠物用品": 0.0,
+            "文创办公": 0.0,
+            "健康保健": 0.0
+          },
+          "infer_seconds": 2.91,
+          "avg_ms_per_item": 29.1,
+          "infer_cost_est_yuan": 0.0052,
+          "cost_per_item_yuan": 5.2e-05,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10889,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10895,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0
+        },
+        "codefix_v1": {
+          "n_items": 100,
+          "passed": 33,
+          "accuracy": 0.33,
+          "accuracy_by_category": {
+            "累加器重置": 0.5,
+            "range边界": 0.25,
+            "切片边界": 0.5,
+            "空输入": 1.0,
+            "None处理": 0.25,
+            "可变默认参数": 0.0,
+            "浅拷贝": 0.25,
+            "整除精度": 0.25,
+            "split空白": 0.5,
+            "正则边界": 0.5,
+            "字典缺键": 0.0,
+            "大小写敏感": 0.0,
+            "异常处理": 0.25,
+            "排序方向": 0.5,
+            "去重保序": 0.0,
+            "递归基例": 0.0,
+            "浮点精度": 0.25,
+            "遍历修改列表": 0.25,
+            "布尔逻辑": 0.75,
+            "闭包延迟绑定": 0.0,
+            "类型转换": 0.0,
+            "字符串处理": 0.25,
+            "字典计数": 1.0,
+            "日期格式": 0.5,
+            "边界取整": 0.5
+          },
+          "infer_seconds": 1.83,
+          "avg_ms_per_item": 18.3,
+          "infer_cost_est_yuan": 0.0033,
+          "cost_per_item_yuan": 3.3e-05,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10889,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10895,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0
+        }
+      },
+      "total_items": 400,
+      "total_passed": 67,
+      "weighted_accuracy": 0.1675,
+      "macro_accuracy": 0.175,
+      "total_infer_seconds": 107.83,
+      "avg_ms_per_item_all": 269.6,
+      "total_infer_cost_est_yuan": 0.1935,
+      "total_judge_cost_est_yuan": 0.1191,
+      "avg_cost_per_item_yuan": 0.000484
+    },
+    "qwen25-15b-awq": {
+      "model_key": "qwen25-15b-awq",
+      "display_name": "Qwen2.5-1.5B-Instruct-AWQ (int4)",
+      "provider": "vllm",
+      "family": "Qwen",
+      "params_b": 1.5,
+      "quant": "AWQ-int4",
+      "tasksets": {
+        "qa_v1": {
+          "n_items": 200,
+          "passed": 30,
+          "accuracy": 0.15,
+          "accuracy_by_category": {
+            "优惠活动": 0.2,
+            "商品咨询": 0.1333,
+            "投诉情绪": 0.0333,
+            "物流查询": 0.175,
+            "账户问题": 0.2667,
+            "退款售后": 0.1
+          },
+          "infer_seconds": 79.06,
+          "avg_ms_per_item": 395.3,
+          "infer_cost_est_yuan": 0.1419,
+          "cost_per_item_yuan": 0.000709,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10885,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10887,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0,
+          "accuracy_keyword": 0.5952,
+          "accuracy_llm": 0.0316,
+          "judge_cost_est_yuan": 0.115268
+        },
+        "copywriting_v1": {
+          "n_items": 100,
+          "passed": 2,
+          "accuracy": 0.02,
+          "accuracy_by_category": {
+            "美妆个护": 0.0,
+            "家居日用": 0.0,
+            "食品饮料": 0.1,
+            "数码家电": 0.0,
+            "服饰鞋包": 0.0,
+            "母婴用品": 0.0,
+            "运动户外": 0.0,
+            "宠物用品": 0.0,
+            "文创办公": 0.1,
+            "健康保健": 0.0
+          },
+          "infer_seconds": 3.69,
+          "avg_ms_per_item": 36.9,
+          "infer_cost_est_yuan": 0.0066,
+          "cost_per_item_yuan": 6.6e-05,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10885,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10887,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0
+        },
+        "codefix_v1": {
+          "n_items": 100,
+          "passed": 34,
+          "accuracy": 0.34,
+          "accuracy_by_category": {
+            "累加器重置": 1.0,
+            "range边界": 0.75,
+            "切片边界": 0.25,
+            "空输入": 0.75,
+            "None处理": 0.0,
+            "可变默认参数": 0.0,
+            "浅拷贝": 0.25,
+            "整除精度": 0.25,
+            "split空白": 0.75,
+            "正则边界": 0.0,
+            "字典缺键": 0.25,
+            "大小写敏感": 0.0,
+            "异常处理": 0.5,
+            "排序方向": 0.5,
+            "去重保序": 0.0,
+            "递归基例": 0.5,
+            "浮点精度": 0.25,
+            "遍历修改列表": 0.0,
+            "布尔逻辑": 0.25,
+            "闭包延迟绑定": 0.5,
+            "类型转换": 0.0,
+            "字符串处理": 0.0,
+            "字典计数": 1.0,
+            "日期格式": 0.25,
+            "边界取整": 0.5
+          },
+          "infer_seconds": 1.9,
+          "avg_ms_per_item": 19.0,
+          "infer_cost_est_yuan": 0.0034,
+          "cost_per_item_yuan": 3.4e-05,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10885,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 10887,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0
+        }
+      },
+      "total_items": 400,
+      "total_passed": 66,
+      "weighted_accuracy": 0.165,
+      "macro_accuracy": 0.17,
+      "total_infer_seconds": 84.65,
+      "avg_ms_per_item_all": 211.6,
+      "total_infer_cost_est_yuan": 0.1519,
+      "total_judge_cost_est_yuan": 0.1153,
+      "avg_cost_per_item_yuan": 0.00038
+    },
+    "qwen25-3b-awq": {
+      "model_key": "qwen25-3b-awq",
+      "display_name": "Qwen2.5-3B-Instruct-AWQ (int4)",
+      "provider": "vllm",
+      "family": "Qwen",
+      "params_b": 3,
+      "quant": "AWQ-int4",
+      "tasksets": {
+        "qa_v1": {
+          "n_items": 200,
+          "passed": 53,
+          "accuracy": 0.265,
+          "accuracy_by_category": {
+            "优惠活动": 0.4,
+            "商品咨询": 0.2667,
+            "投诉情绪": 0.1333,
+            "物流查询": 0.175,
+            "账户问题": 0.4,
+            "退款售后": 0.25
+          },
+          "infer_seconds": 6.73,
+          "avg_ms_per_item": 33.6,
+          "infer_cost_est_yuan": 0.0121,
+          "cost_per_item_yuan": 6.1e-05,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 13481,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 13487,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0,
+          "accuracy_keyword": 0.8571,
+          "accuracy_llm": 0.1076,
+          "judge_cost_est_yuan": 0.127712
+        },
+        "copywriting_v1": {
+          "n_items": 100,
+          "passed": 25,
+          "accuracy": 0.25,
+          "accuracy_by_category": {
+            "美妆个护": 0.1,
+            "家居日用": 0.3,
+            "食品饮料": 0.2,
+            "数码家电": 0.4,
+            "服饰鞋包": 0.2,
+            "母婴用品": 0.3,
+            "运动户外": 0.1,
+            "宠物用品": 0.4,
+            "文创办公": 0.2,
+            "健康保健": 0.3
+          },
+          "infer_seconds": 3.93,
+          "avg_ms_per_item": 39.3,
+          "infer_cost_est_yuan": 0.0071,
+          "cost_per_item_yuan": 7.1e-05,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 13481,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 13487,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0
+        },
+        "codefix_v1": {
+          "n_items": 100,
+          "passed": 60,
+          "accuracy": 0.6,
+          "accuracy_by_category": {
+            "累加器重置": 1.0,
+            "range边界": 1.0,
+            "切片边界": 0.25,
+            "空输入": 1.0,
+            "None处理": 0.25,
+            "可变默认参数": 1.0,
+            "浅拷贝": 0.5,
+            "整除精度": 0.5,
+            "split空白": 0.25,
+            "正则边界": 0.25,
+            "字典缺键": 0.5,
+            "大小写敏感": 0.25,
+            "异常处理": 0.5,
+            "排序方向": 0.75,
+            "去重保序": 0.25,
+            "递归基例": 1.0,
+            "浮点精度": 0.75,
+            "遍历修改列表": 0.5,
+            "布尔逻辑": 0.5,
+            "闭包延迟绑定": 1.0,
+            "类型转换": 0.0,
+            "字符串处理": 0.25,
+            "字典计数": 1.0,
+            "日期格式": 0.75,
+            "边界取整": 1.0
+          },
+          "infer_seconds": 4.06,
+          "avg_ms_per_item": 40.6,
+          "infer_cost_est_yuan": 0.0073,
+          "cost_per_item_yuan": 7.3e-05,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 13481,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 13487,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0
+        }
+      },
+      "total_items": 400,
+      "total_passed": 138,
+      "weighted_accuracy": 0.345,
+      "macro_accuracy": 0.3717,
+      "total_infer_seconds": 14.72,
+      "avg_ms_per_item_all": 36.8,
+      "total_infer_cost_est_yuan": 0.0265,
+      "total_judge_cost_est_yuan": 0.1277,
+      "avg_cost_per_item_yuan": 6.6e-05
+    },
+    "qwen25-7b-awq": {
+      "model_key": "qwen25-7b-awq",
+      "display_name": "Qwen2.5-7B-Instruct-AWQ (int4)",
+      "provider": "vllm",
+      "family": "Qwen",
+      "params_b": 7,
+      "quant": "AWQ-int4",
+      "tasksets": {
+        "qa_v1": {
+          "n_items": 200,
+          "passed": 74,
+          "accuracy": 0.37,
+          "accuracy_by_category": {
+            "优惠活动": 0.4,
+            "商品咨询": 0.4333,
+            "投诉情绪": 0.2,
+            "物流查询": 0.25,
+            "账户问题": 0.5667,
+            "退款售后": 0.4
+          },
+          "infer_seconds": 9.81,
+          "avg_ms_per_item": 49.0,
+          "infer_cost_est_yuan": 0.0176,
+          "cost_per_item_yuan": 8.8e-05,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 17915,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 17921,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0,
+          "accuracy_keyword": 0.9524,
+          "accuracy_llm": 0.2152,
+          "judge_cost_est_yuan": 0.139474
+        },
+        "copywriting_v1": {
+          "n_items": 100,
+          "passed": 43,
+          "accuracy": 0.43,
+          "accuracy_by_category": {
+            "美妆个护": 0.4,
+            "家居日用": 0.6,
+            "食品饮料": 0.2,
+            "数码家电": 0.4,
+            "服饰鞋包": 0.5,
+            "母婴用品": 0.3,
+            "运动户外": 0.4,
+            "宠物用品": 0.5,
+            "文创办公": 0.6,
+            "健康保健": 0.4
+          },
+          "infer_seconds": 3.96,
+          "avg_ms_per_item": 39.6,
+          "infer_cost_est_yuan": 0.0071,
+          "cost_per_item_yuan": 7.1e-05,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 17915,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 17921,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0
+        },
+        "codefix_v1": {
+          "n_items": 100,
+          "passed": 68,
+          "accuracy": 0.68,
+          "accuracy_by_category": {
+            "累加器重置": 1.0,
+            "range边界": 1.0,
+            "切片边界": 0.5,
+            "空输入": 1.0,
+            "None处理": 0.25,
+            "可变默认参数": 1.0,
+            "浅拷贝": 0.25,
+            "整除精度": 0.5,
+            "split空白": 0.75,
+            "正则边界": 0.0,
+            "字典缺键": 0.5,
+            "大小写敏感": 0.25,
+            "异常处理": 0.5,
+            "排序方向": 0.75,
+            "去重保序": 0.75,
+            "递归基例": 1.0,
+            "浮点精度": 1.0,
+            "遍历修改列表": 0.75,
+            "布尔逻辑": 0.75,
+            "闭包延迟绑定": 0.75,
+            "类型转换": 0.0,
+            "字符串处理": 0.75,
+            "字典计数": 1.0,
+            "日期格式": 1.0,
+            "边界取整": 1.0
+          },
+          "infer_seconds": 2.79,
+          "avg_ms_per_item": 27.9,
+          "infer_cost_est_yuan": 0.005,
+          "cost_per_item_yuan": 5e-05,
+          "gpu_memory": {
+            "after_load": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 17915,
+              "gpu_total_mb": 85651
+            },
+            "after_infer": {
+              "torch_peak_allocated_mb": 0.0,
+              "torch_reserved_mb": 0.0,
+              "nvidia_smi_used_mb": 17921,
+              "gpu_total_mb": 85651
+            }
+          },
+          "errors": 0
+        }
+      },
+      "total_items": 400,
+      "total_passed": 185,
+      "weighted_accuracy": 0.4625,
+      "macro_accuracy": 0.4933,
+      "total_infer_seconds": 16.56,
+      "avg_ms_per_item_all": 41.4,
+      "total_infer_cost_est_yuan": 0.0297,
+      "total_judge_cost_est_yuan": 0.1395,
+      "avg_cost_per_item_yuan": 7.4e-05
+    }
+  },
+  "generated_at": "2026-12-17 17:32:06"
+}
