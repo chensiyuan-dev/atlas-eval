@@ -25,6 +25,7 @@ W2 完成：4090D 按量租卡✔ vLLM 0.11.0 + Qwen2.5-7B-Instruct✔ 50 条批
 W3 完成：200 条任务集✔（`data/qa_v1.jsonl`）；判分脚本✔（`score.py` 规则+DeepSeek裁判、`run_eval.py` 一条命令出三指标）；GPU 全量实测✔（200/200 判分零失败，总准确率 0.36：keyword 0.9286 / llm 0.2089；推理 75.27s；详见 `outputs/run_20261214_131347/report.md`）
 W4 完成：第一份评测报告✔（`docs/report_v1.md`，3 张表 + 1 张图）；成本记录✔（12 月累计约 ¥3.2 / 预算 ¥30）
 2027-01 W1 完成（提前）：报告转静态网页 `docs/index.html`✔（GitHub Pages，首屏 问题—做法—结论，移动端适配）→ https://chensiyuan-dev.github.io/atlas-eval/
+test-readme 分支练习：这条改动会通过 PR 合并。
 
 ## 仓库结构
 
