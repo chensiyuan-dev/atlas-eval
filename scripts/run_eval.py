@@ -16,6 +16,16 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+DEFAULT_SEED = 42
+
+
+def read_version():
+    """项目版本号唯一来源：仓库根目录 VERSION 文件。"""
+    try:
+        with open(os.path.join(ROOT, "VERSION"), encoding="utf-8") as f:
+            return f.read().strip() or "unknown"
+    except OSError:
+        return "unknown"
 
 
 def sha256_file(path):
@@ -31,7 +41,7 @@ def load_jsonl(path):
         return [json.loads(l) for l in f if l.strip()]
 
 
-def run_inference(taskset, model, out_path, limit):
+def run_inference(taskset, model, out_path, limit, seed=DEFAULT_SEED):
     """vLLM 离线批量推理，参数与 W2 run_batch.py 一致，保证可复现。"""
     from vllm import LLM, SamplingParams  # 延迟导入：本地 --skip-infer 不需要装 vllm
 
@@ -40,7 +50,7 @@ def run_inference(taskset, model, out_path, limit):
         rows = rows[:limit]
     print(f"loaded {len(rows)} items from {taskset}")
     llm = LLM(model=model, gpu_memory_utilization=0.90, max_model_len=4096, enforce_eager=True)
-    sp = SamplingParams(temperature=0.0, max_tokens=512)
+    sp = SamplingParams(temperature=0.0, max_tokens=512, seed=seed)
     msgs = [[{"role": "user", "content": r["input"]}] for r in rows]
     t0 = time.time()
     outs = llm.chat(msgs, sp)
@@ -71,6 +81,8 @@ def main():
     ap.add_argument("--judge-price-out", type=float, default=8.0)
     ap.add_argument("--infer-seconds", type=float, default=None,
                     help="--skip-infer 时手工填入真实推理耗时（如 W2 的 6.8），否则耗时记为未知")
+    ap.add_argument("--seed", type=int, default=DEFAULT_SEED,
+                    help=f"随机种子（默认 {DEFAULT_SEED}，写入 SamplingParams 与 metrics.json）")
     args = ap.parse_args()
 
     if args.skip_infer and not args.answers:
@@ -91,7 +103,7 @@ def main():
                  "note": "skip-infer 复用已有结果" + ("" if args.infer_seconds else "；耗时未知")}
     else:
         answers_path = os.path.join(out_dir, "answers.jsonl")
-        infer = run_inference(args.taskset, args.model, answers_path, args.limit)
+        infer = run_inference(args.taskset, args.model, answers_path, args.limit, args.seed)
 
     # 2) 判分（调 score.py，逻辑独立可单跑）
     scores_path = os.path.join(out_dir, "scores.jsonl")
@@ -115,10 +127,11 @@ def main():
     total_cost = round((gpu_cost or 0) + judge_cost, 4) if gpu_cost is not None else None
     n = infer["n_items"]
     metrics = {
+        "version": read_version(),
         "taskset": os.path.abspath(args.taskset),
         "taskset_sha256": sha256_file(args.taskset),
         "model": args.model if not args.skip_infer else "（skip-infer，见answers来源）",
-        "sampling": {"temperature": 0.0, "max_tokens": 512},
+        "sampling": {"temperature": 0.0, "max_tokens": 512, "seed": args.seed},
         "accuracy": {
             "overall": score_sum["accuracy_overall"],
             "keyword": score_sum["accuracy_keyword"],
@@ -149,8 +162,9 @@ def main():
     lines = [
         f"# Atlas 评测报告 · {ts}",
         "",
+        f"- 版本：Atlas v{read_version()} · seed={args.seed}",
         f"- 任务集：`{args.taskset}`（{n} 条，sha256 `{metrics['taskset_sha256'][:16]}…`）",
-        f"- 模型：{metrics['model']}，temperature=0，max_tokens=512",
+        f"- 模型：{metrics['model']}，temperature=0，max_tokens=512，seed={args.seed}",
         f"- 判分：keyword 规则 + {args.judge_backend} 裁判（{args.judge_model}）",
         "",
         "## 三指标",
