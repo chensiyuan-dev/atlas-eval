@@ -2,6 +2,8 @@
 
 > 我要回答一个问题：**你的业务场景，到底该用多大的模型？**
 
+> 📄 **在线版报告（GitHub Pages）**：https://chensiyuan-dev.github.io/atlas-eval/
+
 ## 为什么做这个
 
 7B 和 32B 模型的推理成本差好几倍，但准确率到底差多少？
@@ -22,6 +24,7 @@ W1 完成：仓库✔ README✔ 字段设计✔ 样例 50 条入库✔
 W2 完成：4090D 按量租卡✔ vLLM 0.11.0 + Qwen2.5-7B-Instruct✔ 50 条批量推理 JSONL✔（生成 6.8s）3 条踩坑笔记✔；单次租卡成本约 ¥1.75，用完即关机
 W3 完成：200 条任务集✔（`data/qa_v1.jsonl`）；判分脚本✔（`score.py` 规则+DeepSeek裁判、`run_eval.py` 一条命令出三指标）；GPU 全量实测✔（200/200 判分零失败，总准确率 0.36：keyword 0.9286 / llm 0.2089；推理 75.27s；详见 `outputs/run_20261214_131347/report.md`）
 W4 完成：第一份评测报告✔（`docs/report_v1.md`，3 张表 + 1 张图）；成本记录✔（12 月累计约 ¥3.2 / 预算 ¥30）
+2027-01 W1 完成（提前）：报告转静态网页 `docs/index.html`✔（GitHub Pages，首屏 问题—做法—结论，移动端适配）→ https://chensiyuan-dev.github.io/atlas-eval/
 
 ## 仓库结构
 
@@ -35,6 +38,7 @@ W4 完成：第一份评测报告✔（`docs/report_v1.md`，3 张表 + 1 张图
 - `docs/taskset_design.md` — 字段与判分方式设计
 - `docs/scoring.md` — 判分与三指标口径、用法、本地测试记录
 - `docs/report_v1.md` — W4 第一份评测报告（表 1 三指标总览 / 表 2 分类别准确率 / 表 3 成本明细 + 图 1）
+- `docs/index.html` — 报告 v1 静态网页（GitHub Pages 入口；首屏 问题—做法—结论）
 - `docs/assets/report_v1_category_accuracy.svg` — 图 1 分类别准确率柱状图
 - `docs/cost.md` — 12 月花费记录（预算 ¥30，已花约 ¥3.2）
 - `docs/pitfalls.md` — 复现踩坑笔记
