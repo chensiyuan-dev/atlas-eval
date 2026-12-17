@@ -1,0 +1,81 @@
+{
+  "version": "matrix_v1",
+  "seed": 42,
+  "gpu_price_yuan_per_hour": 6.46,
+  "tasksets": {
+    "qa_v1": {
+      "path": "data/qa_v1.jsonl",
+      "max_tokens": 512,
+      "scorer": "qa"
+    },
+    "copywriting_v1": {
+      "path": "data/copywriting_v1.jsonl",
+      "max_tokens": 256,
+      "scorer": "copywriting"
+    },
+    "codefix_v1": {
+      "path": "data/codefix_v1.jsonl",
+      "max_tokens": 512,
+      "scorer": "codefix"
+    }
+  },
+  "models": {
+    "qwen25-05b": {
+      "display_name": "Qwen2.5-0.5B-Instruct (bf16)",
+      "provider": "vllm",
+      "family": "Qwen",
+      "params_b": 0.5,
+      "quant": "bf16",
+      "model_path": "/root/autodl-tmp/Qwen2.5-0.5B-Instruct",
+      "gpu_memory_utilization": 0.12,
+      "max_model_len": 4096,
+      "trust_remote_code": false
+    },
+    "qwen25-15b-awq": {
+      "display_name": "Qwen2.5-1.5B-Instruct-AWQ (int4)",
+      "provider": "vllm",
+      "family": "Qwen",
+      "params_b": 1.5,
+      "quant": "AWQ-int4",
+      "model_path": "/root/autodl-tmp/Qwen2.5-1.5B-Instruct-AWQ",
+      "gpu_memory_utilization": 0.12,
+      "max_model_len": 4096,
+      "trust_remote_code": false
+    },
+    "qwen25-3b-awq": {
+      "display_name": "Qwen2.5-3B-Instruct-AWQ (int4)",
+      "provider": "vllm",
+      "family": "Qwen",
+      "params_b": 3,
+      "quant": "AWQ-int4",
+      "model_path": "/root/autodl-tmp/Qwen2.5-3B-Instruct-AWQ",
+      "gpu_memory_utilization": 0.15,
+      "max_model_len": 4096,
+      "trust_remote_code": false
+    },
+    "qwen25-7b-awq": {
+      "display_name": "Qwen2.5-7B-Instruct-AWQ (int4)",
+      "provider": "vllm",
+      "family": "Qwen",
+      "params_b": 7,
+      "quant": "AWQ-int4",
+      "model_path": "/root/autodl-tmp/Qwen2.5-7B-Instruct-AWQ",
+      "gpu_memory_utilization": 0.20,
+      "max_model_len": 4096,
+      "trust_remote_code": false
+    },
+    "deepseek-chat": {
+      "display_name": "DeepSeek-V3 (API: deepseek-chat)",
+      "provider": "api",
+      "family": "DeepSeek",
+      "params_b": null,
+      "quant": "API",
+      "base_url": "https://api.deepseek.com",
+      "api_model": "deepseek-chat",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "price_in_yuan_per_m": 2.0,
+      "price_out_yuan_per_m": 8.0,
+      "workers": 4
+    }
+  }
+}

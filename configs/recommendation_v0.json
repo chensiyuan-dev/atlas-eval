@@ -1,0 +1,30 @@
+{
+  "version": "recommend_v0",
+  "note": "推荐逻辑 v0：先过硬门槛（质量/延迟/预算），再在合格模型里选“够用且最便宜”；阈值是业务可调参数，不是从结果反推的。质量门槛（FAQ 0.50 / 文案 0.65 / 代码 0.70）沿用原设定；FAQ 的预算与延迟按客服自动回复可接受口径设为单条≤¥0.005、平均≤5000ms（原预设 ¥0.003/1500ms 对云端 API 过紧）。",
+  "scenarios": {
+    "faq_budget": {
+      "title": "客服 FAQ 自动回复（预算优先）",
+      "primary_taskset": "qa_v1",
+      "min_quality": 0.50,
+      "max_cost_per_item_yuan": 0.005,
+      "max_avg_latency_ms": 5000,
+      "strategy": "cheapest"
+    },
+    "copywriting_balanced": {
+      "title": "商品文案批量生产（均衡）",
+      "primary_taskset": "copywriting_v1",
+      "min_quality": 0.65,
+      "max_cost_per_item_yuan": 0.01,
+      "max_avg_latency_ms": 3000,
+      "strategy": "cheapest"
+    },
+    "codefix_quality": {
+      "title": "研发代码修复助手（质量优先）",
+      "primary_taskset": "codefix_v1",
+      "min_quality": 0.70,
+      "max_cost_per_item_yuan": 0.02,
+      "max_avg_latency_ms": 5000,
+      "strategy": "highest_quality"
+    }
+  }
+}
