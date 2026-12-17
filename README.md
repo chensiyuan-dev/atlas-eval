@@ -14,13 +14,14 @@
 - [x] 用 vLLM 部署 Qwen 7B，批量推理输出 JSONL
 - [x] 判分脚本：一条命令输出准确率、耗时、成本（已入库并本地调通）
 - [x] W3-④ GPU 全量实测 200 条：准确率 36% / 推理 75.3s / 单次估算 ¥0.34（`outputs/run_20261214_131347/`）
-- [ ] 产出第一份评测报告（W4：基于实测数据写选型结论）
+- [x] W4 第一份评测报告：[`docs/report_v1.md`](docs/report_v1.md)（3 张表 + 1 张图）；12 月花费记录：[`docs/cost.md`](docs/cost.md)
 
 ## 当前进度
 
 W1 完成：仓库✔ README✔ 字段设计✔ 样例 50 条入库✔
 W2 完成：4090D 按量租卡✔ vLLM 0.11.0 + Qwen2.5-7B-Instruct✔ 50 条批量推理 JSONL✔（生成 6.8s）3 条踩坑笔记✔；单次租卡成本约 ¥1.75，用完即关机
 W3 完成：200 条任务集✔（`data/qa_v1.jsonl`）；判分脚本✔（`score.py` 规则+DeepSeek裁判、`run_eval.py` 一条命令出三指标）；GPU 全量实测✔（200/200 判分零失败，总准确率 0.36：keyword 0.9286 / llm 0.2089；推理 75.27s；详见 `outputs/run_20261214_131347/report.md`）
+W4 完成：第一份评测报告✔（`docs/report_v1.md`，3 张表 + 1 张图）；成本记录✔（12 月累计约 ¥3.2 / 预算 ¥30）
 
 ## 仓库结构
 
@@ -33,7 +34,11 @@ W3 完成：200 条任务集✔（`data/qa_v1.jsonl`）；判分脚本✔（`sco
 - `outputs/run_20261214_131347/` — W3-④ 全量实测产物（scores / score_summary / metrics / report 入库；answers.jsonl 原始输出与 eval.log 完整日志因体积存本地项目目录）
 - `docs/taskset_design.md` — 字段与判分方式设计
 - `docs/scoring.md` — 判分与三指标口径、用法、本地测试记录
+- `docs/report_v1.md` — W4 第一份评测报告（表 1 三指标总览 / 表 2 分类别准确率 / 表 3 成本明细 + 图 1）
+- `docs/assets/report_v1_category_accuracy.svg` — 图 1 分类别准确率柱状图
+- `docs/cost.md` — 12 月花费记录（预算 ¥30，已花约 ¥3.2）
 - `docs/pitfalls.md` — 复现踩坑笔记
+- `scripts/plot_category_accuracy.py` — 从 scores.jsonl 重画图 1（不需要 GPU）
 
 ## 复现步骤（v0，AutoDL）
 
@@ -62,7 +67,7 @@ python scripts/run_eval.py --taskset data/qa_v1.jsonl --gpu-price <AutoDL页面�
 | 单次成本估算 | ¥0.3356（GPU 窗口 ¥0.1956 + 裁判 ¥0.13995） |
 
 分类别：账户 0.50 / 商品 0.43 / 优惠 0.40 / 退款 0.40 / 投诉 0.30 / 物流 0.175。
-初步结论：7B 在规则可判的简单题上接近可用（93%），但需要安抚情绪、多要点覆盖的复杂客服题（llm 判分）只有 21%——物流类最弱。选型结论待 W4 报告展开。
+初步结论：7B 在规则可判的简单题上接近可用（93%），但需要安抚情绪、多要点覆盖的复杂客服题（llm 判分）只有 21%——物流类最弱。完整报告与结论见 [docs/report_v1.md](docs/report_v1.md)。
 
 硬件说明：计划租 4090D，实测当日全平台 4090D/4090/3090 均无空闲，改为**克隆 W2 实例至 RTX 6000D 84GB**（西北B区 F73 机，¥6.46/时）。vLLM 0.11.0 + torch 2.8.0+cu128 在该卡（Blackwell sm_120）验证可用，模型加载约 2.5s。开机至关机约 12 分钟，实际账单约 ¥1.3（含克隆与判分时间）；脚本窗口估算 ¥0.34 仅为推理+判分部分。12 月 GPU 累计约 ¥3.1 / 预算 ¥30。
 

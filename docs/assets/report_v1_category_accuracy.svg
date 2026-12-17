@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','SimHei',sans-serif">
+<rect width="880" height="470" fill="#ffffff"/>
+<text x="470" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a1a">Qwen2.5-7B-Instruct 分类别准确率（200 条客服问答）</text>
+<line x1="120.0" y1="68" x2="120.0" y2="340" stroke="#E5E5E5" stroke-width="1"/>
+<text x="120.0" y="360" text-anchor="middle" font-size="12" fill="#333333">0%</text>
+<line x1="236.7" y1="68" x2="236.7" y2="340" stroke="#E5E5E5" stroke-width="1"/>
+<text x="236.7" y="360" text-anchor="middle" font-size="12" fill="#333333">10%</text>
+<line x1="353.3" y1="68" x2="353.3" y2="340" stroke="#E5E5E5" stroke-width="1"/>
+<text x="353.3" y="360" text-anchor="middle" font-size="12" fill="#333333">20%</text>
+<line x1="470.0" y1="68" x2="470.0" y2="340" stroke="#E5E5E5" stroke-width="1"/>
+<text x="470.0" y="360" text-anchor="middle" font-size="12" fill="#333333">30%</text>
+<line x1="586.7" y1="68" x2="586.7" y2="340" stroke="#E5E5E5" stroke-width="1"/>
+<text x="586.7" y="360" text-anchor="middle" font-size="12" fill="#333333">40%</text>
+<line x1="703.3" y1="68" x2="703.3" y2="340" stroke="#E5E5E5" stroke-width="1"/>
+<text x="703.3" y="360" text-anchor="middle" font-size="12" fill="#333333">50%</text>
+<line x1="820.0" y1="68" x2="820.0" y2="340" stroke="#E5E5E5" stroke-width="1"/>
+<text x="820.0" y="360" text-anchor="middle" font-size="12" fill="#333333">60%</text>
+<line x1="120" y1="340" x2="820" y2="340" stroke="#999999" stroke-width="1.2"/>
+<text x="470" y="382" text-anchor="middle" font-size="13" fill="#333333">准确率</text>
+<rect x="120" y="85" width="583.3" height="26" fill="#4C78A8"/>
+<text x="110" y="103" text-anchor="end" font-size="14" fill="#1a1a1a">账户问题</text>
+<text x="711.3" y="102" font-size="12.5" fill="#333333">50.0%（15/30）</text>
+<rect x="120" y="129" width="505.6" height="26" fill="#4C78A8"/>
+<text x="110" y="147" text-anchor="end" font-size="14" fill="#1a1a1a">商品咨询</text>
+<text x="633.6" y="146" font-size="12.5" fill="#333333">43.3%（13/30）</text>
+<rect x="120" y="173" width="466.7" height="26" fill="#4C78A8"/>
+<text x="110" y="191" text-anchor="end" font-size="14" fill="#1a1a1a">优惠活动</text>
+<text x="594.7" y="190" font-size="12.5" fill="#333333">40.0%（12/30）</text>
+<rect x="120" y="217" width="466.7" height="26" fill="#4C78A8"/>
+<text x="110" y="235" text-anchor="end" font-size="14" fill="#1a1a1a">退款售后</text>
+<text x="594.7" y="234" font-size="12.5" fill="#333333">40.0%（16/40）</text>
+<rect x="120" y="261" width="350.0" height="26" fill="#4C78A8"/>
+<text x="110" y="279" text-anchor="end" font-size="14" fill="#1a1a1a">投诉情绪</text>
+<text x="478.0" y="278" font-size="12.5" fill="#333333">30.0%（9/30）</text>
+<rect x="120" y="305" width="204.2" height="26" fill="#4C78A8"/>
+<text x="110" y="323" text-anchor="end" font-size="14" fill="#1a1a1a">物流查询</text>
+<text x="332.2" y="322" font-size="12.5" fill="#333333">17.5%（7/40）</text>
+<line x1="540.0" y1="68" x2="540.0" y2="340" stroke="#E45756" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="548.0" y="60" font-size="12.5" fill="#E45756">总体 36.0%（72/200）</text>
+<text x="14" y="462" font-size="10.5" fill="#777777">数据：outputs/run_20261214_131347/scores.jsonl（200 条，已判 200/200）　判分：keyword 规则 42 条 + DeepSeek 裁判 158 条　脚本：scripts/plot_category_accuracy.py</text>
+</svg>
