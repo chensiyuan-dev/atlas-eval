@@ -1,0 +1,31 @@
+{
+  "model_key": "qwen25-3b-awq",
+  "taskset": "copywriting_v1",
+  "n_items": 100,
+  "max_tokens": 256,
+  "temperature": 0.0,
+  "seed": 42,
+  "infer_seconds": 3.93,
+  "avg_ms_per_item": 39.3,
+  "items_per_second": 25.445,
+  "gpu_price_yuan_per_hour": 6.46,
+  "gpu_cost_infer_est_yuan": 0.0071,
+  "gpu_cost_infer_plus_load_est_yuan": 0.0228,
+  "load_seconds": 8.8,
+  "gpu_memory": {
+    "after_load": {
+      "torch_peak_allocated_mb": 0.0,
+      "torch_reserved_mb": 0.0,
+      "nvidia_smi_used_mb": 13481,
+      "gpu_total_mb": 85651
+    },
+    "after_infer": {
+      "torch_peak_allocated_mb": 0.0,
+      "torch_reserved_mb": 0.0,
+      "nvidia_smi_used_mb": 13487,
+      "gpu_total_mb": 85651
+    }
+  },
+  "answers_path": "/root/atlas-eval/outputs/matrix/run_20261217/qwen25-3b-awq/copywriting_v1_answers.jsonl",
+  "generated_at": "2026-12-17 17:28:03"
+}

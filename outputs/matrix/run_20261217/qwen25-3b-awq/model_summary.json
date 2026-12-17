@@ -1,0 +1,53 @@
+{
+  "model_key": "qwen25-3b-awq",
+  "display_name": "Qwen2.5-3B-Instruct-AWQ (int4)",
+  "provider": "vllm",
+  "family": "Qwen",
+  "params_b": 3,
+  "quant": "AWQ-int4",
+  "model_path": "/root/autodl-tmp/Qwen2.5-3B-Instruct-AWQ",
+  "gpu_price_yuan_per_hour": 6.46,
+  "load_seconds": 8.8,
+  "gpu_memory_after_load": {
+    "torch_peak_allocated_mb": 0.0,
+    "torch_reserved_mb": 0.0,
+    "nvidia_smi_used_mb": 13481,
+    "gpu_total_mb": 85651
+  },
+  "tasksets": {
+    "qa_v1": {
+      "n_items": 200,
+      "infer_seconds": 6.73,
+      "avg_ms_per_item": 33.6,
+      "gpu_memory_after_infer": {
+        "torch_peak_allocated_mb": 0.0,
+        "torch_reserved_mb": 0.0,
+        "nvidia_smi_used_mb": 13487,
+        "gpu_total_mb": 85651
+      }
+    },
+    "copywriting_v1": {
+      "n_items": 100,
+      "infer_seconds": 3.93,
+      "avg_ms_per_item": 39.3,
+      "gpu_memory_after_infer": {
+        "torch_peak_allocated_mb": 0.0,
+        "torch_reserved_mb": 0.0,
+        "nvidia_smi_used_mb": 13487,
+        "gpu_total_mb": 85651
+      }
+    },
+    "codefix_v1": {
+      "n_items": 100,
+      "infer_seconds": 4.06,
+      "avg_ms_per_item": 40.6,
+      "gpu_memory_after_infer": {
+        "torch_peak_allocated_mb": 0.0,
+        "torch_reserved_mb": 0.0,
+        "nvidia_smi_used_mb": 13487,
+        "gpu_total_mb": 85651
+      }
+    }
+  },
+  "started_at": "2026-12-17 17:27:52"
+}

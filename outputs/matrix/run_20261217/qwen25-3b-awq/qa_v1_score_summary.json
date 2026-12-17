@@ -1,0 +1,33 @@
+{
+  "answers_file": "C:\\Users\\陈陈\\DoubaoWork\\chats\\2026-12-14\\new-chat-1\\atlas-eval\\outputs\\matrix\\run_20261217\\qwen25-3b-awq\\qa_v1_answers.jsonl",
+  "total": 200,
+  "scored": 200,
+  "pending": 0,
+  "error": 0,
+  "accuracy_overall": 0.265,
+  "accuracy_keyword": 0.8571,
+  "n_keyword": 42,
+  "accuracy_llm": 0.1076,
+  "n_llm": 158,
+  "accuracy_by_category": {
+    "优惠活动": 0.4,
+    "商品咨询": 0.2667,
+    "投诉情绪": 0.1333,
+    "物流查询": 0.175,
+    "账户问题": 0.4,
+    "退款售后": 0.25
+  },
+  "judge_backend": "deepseek",
+  "judge_model": "deepseek-chat",
+  "judge_cache_hits": 0,
+  "judge_tokens": {
+    "in": 48916,
+    "out": 3735
+  },
+  "judge_cost_est_yuan": 0.127712,
+  "judge_price_yuan_per_M": {
+    "in": 2.0,
+    "out": 8.0
+  },
+  "errors": []
+}
