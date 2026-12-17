@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','SimHei',sans-serif">
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="430" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a1a">单次评测成本与耗时拆解（Qwen2.5-7B-Instruct · 200 条）</text>
+<text x="40" y="88" font-size="15" font-weight="bold" fill="#1a1a1a">单次评测成本（估算）= ¥0.3356</text>
+<text x="820" y="88" text-anchor="end" font-size="13" fill="#555555">每条 ¥0.00168</text>
+<rect x="40.0" y="100.0" width="454.7" height="44" fill="#4C78A8"/>
+<rect x="494.7" y="100.0" width="325.3" height="44" fill="#F58518"/>
+<text x="267.3" y="127" text-anchor="middle" font-size="13.5" fill="#ffffff">GPU 推理窗口 ¥0.1956（58.3%）</text>
+<text x="657.3" y="127" text-anchor="middle" font-size="13.5" fill="#ffffff">裁判 API ¥0.13995（41.7%）</text>
+<text x="40" y="166" font-size="12" fill="#666666">GPU = ¥6.46/时 × 108.98 s（脚本窗口，不含开机装环境）　裁判 = token × 牌价（估算）</text>
+<line x1="40" y1="198" x2="820" y2="198" stroke="#E5E5E5" stroke-width="1"/>
+<text x="40" y="238" font-size="15" font-weight="bold" fill="#1a1a1a">脚本总耗时（wall time）= 108.98 s</text>
+<text x="820" y="238" text-anchor="end" font-size="13" fill="#555555">推理 376.3 ms/条 · 2.66 条/秒</text>
+<rect x="40.0" y="250.0" width="538.7" height="44" fill="#4C78A8"/>
+<rect x="578.7" y="250.0" width="241.3" height="44" fill="#F58518"/>
+<text x="309.4" y="277" text-anchor="middle" font-size="13.5" fill="#ffffff">推理 75.27 s（69.1%）</text>
+<text x="699.4" y="277" text-anchor="middle" font-size="13.5" fill="#ffffff">判分等其他 33.71 s（30.9%）</text>
+<text x="40" y="316" font-size="12" fill="#666666">推理 = vLLM 离线批量吞吐（200 条，不是单条在线延迟）；判分等其他 = 脚本总耗时 − 推理耗时</text>
+<line x1="40" y1="370" x2="820" y2="370" stroke="#E5E5E5" stroke-width="1"/>
+<text x="14" y="410" font-size="10.5" fill="#777777">数据：outputs/run_20261214_131347/metrics.json　脚本：scripts/plot_cost_latency.py　注：当前只有 1 个模型，这是构成拆解图；模型间对比待 2027-02 接入 5 个模型后再补。</text>
+</svg>
