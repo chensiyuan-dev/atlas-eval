@@ -1,0 +1,45 @@
+{
+  "taskset": "C:\\Users\\陈陈\\DoubaoWork\\chats\\2026-12-14\\new-chat-1\\atlas-eval\\data\\copywriting_v1.jsonl",
+  "n_total": 100,
+  "scored": 100,
+  "missing": 0,
+  "accuracy_overall": 0.02,
+  "accuracy_by_category": {
+    "美妆个护": 0.0,
+    "家居日用": 0.0,
+    "食品饮料": 0.1,
+    "数码家电": 0.0,
+    "服饰鞋包": 0.0,
+    "母婴用品": 0.0,
+    "运动户外": 0.0,
+    "宠物用品": 0.0,
+    "文创办公": 0.1,
+    "健康保健": 0.0
+  },
+  "accuracy_by_format": {
+    "电商详情页": 0.0,
+    "小红书种草笔记": 0.0,
+    "抖音短视频口播": 0.05,
+    "朋友圈海报文案": 0.05,
+    "直播带货口播": 0.0
+  },
+  "fail_reason_counts": {
+    "length": 98,
+    "compliance": 19,
+    "must_include": 5,
+    "hashtags": 5
+  },
+  "seed": 42,
+  "manual_sample_ids": [
+    4,
+    14,
+    15,
+    18,
+    29,
+    32,
+    36,
+    82,
+    87,
+    95
+  ]
+}
