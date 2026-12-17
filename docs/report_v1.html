@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas 评测报告 v1（存档）· Qwen2.5-7B-Instruct 客服问答基线</title>
+<meta name="description" content="200 条客服问答上，Qwen2.5-7B-Instruct 总体准确率 36.0%。这是基线，不是选型结论。">
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --blue:#2563eb; --chart-blue:#4c78a8; --red:#e45756;
+    --soft:#f1f5f9; --soft-blue:#eff6ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* 顶部导航（sticky，不用 fixed） */
+  .topbar{
+    position:sticky;top:0;z-index:10;background:rgba(255,255,255,.93);
+    backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:980px;margin:0 auto;padding:0 20px;height:50px;
+    display:flex;align-items:center;gap:16px;overflow-x:auto;white-space:nowrap;
+  }
+  .topbar-inner::-webkit-scrollbar{display:none}
+  .brand{font-weight:700;font-size:14px;color:var(--ink);flex:0 0 auto}
+  .topbar nav{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+  .topbar nav a{color:var(--muted)}
+  .topbar nav a:hover{color:var(--blue);text-decoration:none}
+
+  /* 首屏 */
+  .hero{padding:34px 0 18px}
+  .eyebrow{margin:0 0 8px;font-size:12.5px;letter-spacing:.04em;color:var(--blue);font-weight:600}
+  h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.18;letter-spacing:-.01em}
+  .lede{margin:8px 0 22px;color:var(--muted);font-size:15px}
+  .qac{display:grid;gap:10px}
+  .qac-item{
+    display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  }
+  .qac-item p{margin:0;font-size:15px}
+  .qac-item.conclusion{border-color:#bfdbfe;background:var(--soft-blue)}
+  .pill{
+    display:inline-block;text-align:center;font-size:12.5px;font-weight:700;
+    padding:2px 0;border-radius:999px;line-height:1.6;
+  }
+  .pill-q{background:#e0ecff;color:#1d4ed8}
+  .pill-a{background:#e2e8f0;color:#334155}
+  .pill-c{background:#2563eb;color:#fff}
+
+  /* 关键数字 */
+  .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 4px}
+  .metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .metric b{display:block;font-size:22px;line-height:1.25;letter-spacing:-.01em}
+  .metric span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .metric.warn b{color:var(--red)}
+  .metric.good b{color:#0f766e}
+
+  /* 正文章节 */
+  section{padding:26px 0 4px}
+  h2{font-size:20px;margin:0 0 4px;letter-spacing:.01em}
+  .h2-num{color:var(--blue);font-weight:700;margin-right:6px}
+  .sec-note{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+  h3{font-size:15.5px;margin:22px 0 8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+
+  /* 表格 */
+  .table-wrap{
+    overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  }
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px}
+  table.two-col{min-width:0}
+  th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--soft);color:#334155;font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  tr.total td{font-weight:700;background:#fafcff}
+  .table-caption{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+
+  /* 图 */
+  figure{margin:16px 0 0}
+  figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+  figcaption{margin-top:8px;font-size:12.5px;color:var(--muted)}
+
+  /* 失败模式 */
+  .fail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .fail-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .fail-card b{display:block;font-size:14px;margin-bottom:4px}
+  .fail-card p{margin:0;font-size:13px;color:var(--muted)}
+  .sample-list{margin:12px 0 0;padding-left:1.2em;font-size:13.5px}
+  .sample-list li{margin:4px 0}
+  .tag{
+    display:inline-block;font-size:11.5px;background:var(--soft);color:#475569;
+    border-radius:4px;padding:0 5px;margin-right:4px;
+  }
+
+  /* 结论列表 */
+  ol.points{margin:0;padding-left:1.35em}
+  ol.points li{margin:8px 0}
+
+  /* 代码 */
+  pre{
+    margin:10px 0 0;padding:14px 16px;background:#0f172a;color:#e2e8f0;
+    border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.65;
+    font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  }
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+
+  footer{
+    margin-top:34px;padding:22px 0 36px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13px;
+  }
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+
+  /* 手机 */
+  @media (max-width:720px){
+    .hero{padding:24px 0 12px}
+    .lede{margin-bottom:16px}
+    .qac-item{grid-template-columns:50px 1fr;gap:10px;padding:12px 14px}
+    .qac-item p{font-size:14px}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .metric:last-child{grid-column:1 / -1}
+    .fail-grid{grid-template-columns:1fr}
+    table{font-size:13px}
+    th,td{padding:8px 10px}
+    pre{font-size:11.5px;padding:12px}
+  }
+  @media (max-width:360px){
+    .metrics{grid-template-columns:1fr}
+    .metric:last-child{grid-column:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">Atlas 评测报告 v1</a>
+    <nav>
+      <a href="index.html">← 最新报告 v2</a>
+      <a href="#setup">测试设置</a>
+      <a href="#metrics">三指标</a>
+      <a href="#category">分类别</a>
+      <a href="#failure">失败样例</a>
+      <a href="#conclusion">结论与局限</a>
+      <a href="#repro">复现</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">ATLAS 评测台 · 报告 v1 · 实测 2026-12-14</p>
+    <h1>7B 客服模型，够用吗？</h1>
+    <p class="lede">200 条客服问答，三个指标，一个回答。报告 v1 为基线实测，不是选型结论。</p>
+
+    <div class="qac">
+      <div class="qac-item">
+        <span class="pill pill-q">问题</span>
+        <p>在 200 条自建客服问答（物流、退款、账户、商品、投诉、优惠 6 类）上，Qwen2.5-7B-Instruct 能答对多少？离上线还差在哪？</p>
+      </div>
+      <div class="qac-item">
+        <span class="pill pill-a">做法</span>
+        <p>vLLM 单卡批量推理 200 条（temperature=0，max_tokens=512）；判分分两路：42 条按关键词规则判，158 条由 DeepSeek 裁判按要点覆盖判；统计准确率、推理耗时、单次成本。</p>
+      </div>
+      <div class="qac-item conclusion">
+        <span class="pill pill-c">结论</span>
+        <p><strong>总体 36.0%（72/200）：简单 FAQ 92.9%，复杂客服题 20.9%。</strong>7B 只在“答出关键词即可”的简单 FAQ 上勉强可用，需要安抚情绪、覆盖多个要点的复杂题还达不到上线水平；本次只测了 1 个模型，是基线，不是“该用多大模型”的选型结论。</p>
+      </div>
+    </div>
+
+    <div class="metrics" aria-label="关键指标">
+      <div class="metric"><b>36.0%</b><span>总体准确率（72/200）</span></div>
+      <div class="metric good"><b>92.9%</b><span>keyword 简单题（39/42）</span></div>
+      <div class="metric warn"><b>20.9%</b><span>llm 复杂题（33/158）</span></div>
+      <div class="metric"><b>75.27 s</b><span>推理耗时 / 200 条</span></div>
+      <div class="metric"><b>¥0.3356</b><span>单次评测成本（估算）</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="setup">
+    <h2><span class="h2-num">01</span>测试设置</h2>
+    <p class="sec-note">日期：2026-12-17 整理（实测 2026-12-14，run <code>20261214_131347</code>） · 产物目录：<code>outputs/run_20261214_131347/</code></p>
+    <div class="table-wrap">
+      <table class="two-col">
+        <tbody>
+          <tr><th style="width:110px">模型</th><td>Qwen2.5-7B-Instruct（<code>/root/autodl-tmp/Qwen2.5-7B-Instruct</code>），vLLM 0.11.0，torch 2.8.0+cu128</td></tr>
+          <tr><th>硬件</th><td>AutoDL RTX 6000D 84GB 单卡，¥6.46/时（当日 4090 系列无空闲，临时换卡）</td></tr>
+          <tr><th>生成参数</th><td>temperature=0.0，max_tokens=512，seed=42（脚本固定；temperature=0 时不影响输出）</td></tr>
+          <tr><th>任务集</th><td><code>data/qa_v1.jsonl</code>，200 条，6 类：物流 40 / 退款 40 / 账户 30 / 商品 30 / 投诉 30 / 优惠 30；sha256 <code>6397b6ba…82146</code></td></tr>
+          <tr><th>判分</th><td>keyword 规则 42 条（答案包含全部 <code>keywords</code> 得 1 分）；DeepSeek 裁判 158 条（<code>deepseek-chat</code>，核心要点全覆盖得 1 分）</td></tr>
+          <tr><th>原始产物</th><td><code>scores.jsonl</code>、<code>score_summary.json</code>、<code>metrics.json</code>（<code>answers.jsonl</code>、<code>eval.log</code> 因体积留本地）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <h2><span class="h2-num">02</span>三指标总览</h2>
+    <p class="sec-note">表 1 · 准确率、推理耗时、单次评测成本。版本 v0.1.0 · seed=42。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>指标</th><th>数值</th><th>口径</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>准确率（总体）</td><td><strong>36.0%（72/200）</strong></td><td>已判 200/200，无 pending、无 error</td></tr>
+          <tr><td>— keyword 子集</td><td>92.9%（39/42）</td><td>规则判分：答案包含全部关键词即得分</td></tr>
+          <tr><td>— llm 子集</td><td>20.9%（33/158）</td><td>DeepSeek 裁判按要点覆盖判分</td></tr>
+          <tr><td>推理耗时</td><td>75.27 s / 200 条<br>（376.3 ms/条，2.66 条/秒）</td><td>vLLM 离线批量 wall time，<strong>测的是吞吐，不是在线延迟</strong></td></tr>
+          <tr><td>单次评测成本（估算）</td><td>¥0.3356（¥0.00168/条）</td><td>GPU 窗口 ¥0.1956 + 裁判 ¥0.13995</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <img src="assets/report_v1_cost_latency.svg" width="900" height="420" alt="单次评测成本与耗时拆解：成本 ¥0.3356 = GPU 推理窗口 ¥0.1956（58.3%）+ 裁判 API ¥0.13995（41.7%）；耗时 108.98 s = 推理 75.27 s（69.1%）+ 判分等其他 33.71 s（30.9%）。">
+      <figcaption>图 2 · 单次评测成本与耗时拆解。数据来自 <code>metrics.json</code>；画图脚本：<code>scripts/plot_cost_latency.py</code>。当前只有 1 个模型，这是构成拆解图；模型间对比待 2027-02 接入 5 个模型后再补。</figcaption>
+    </figure>
+  </section>
+
+  <section id="category">
+    <h2><span class="h2-num">03</span>分类别准确率</h2>
+    <p class="sec-note">表 2 · 题量、总体准确率与两种判分子集。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>类别</th><th class="num">题量</th><th class="num">总体准确率</th><th class="num">keyword 子集</th><th class="num">llm 子集</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>账户问题</td><td class="num">30</td><td class="num">50.0%（15/30）</td><td class="num">88.9%（8/9）</td><td class="num">33.3%（7/21）</td></tr>
+          <tr><td>商品咨询</td><td class="num">30</td><td class="num">43.3%（13/30）</td><td class="num">100%（6/6）</td><td class="num">29.2%（7/24）</td></tr>
+          <tr><td>优惠活动</td><td class="num">30</td><td class="num">40.0%（12/30）</td><td class="num">100%（10/10）</td><td class="num">10.0%（2/20）</td></tr>
+          <tr><td>退款售后</td><td class="num">40</td><td class="num">40.0%（16/40）</td><td class="num">88.9%（8/9）</td><td class="num">25.8%（8/31）</td></tr>
+          <tr><td>投诉情绪</td><td class="num">30</td><td class="num">30.0%（9/30）</td><td class="num">66.7%（2/3）</td><td class="num">25.9%（7/27）</td></tr>
+          <tr><td>物流查询</td><td class="num">40</td><td class="num">17.5%（7/40）</td><td class="num">100%（5/5）</td><td class="num">5.7%（2/35）</td></tr>
+          <tr class="total"><td>合计</td><td class="num">200</td><td class="num">36.0%（72/200）</td><td class="num">92.9%（39/42）</td><td class="num">20.9%（33/158）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <img src="assets/report_v1_category_accuracy.svg" width="880" height="470" alt="Qwen2.5-7B-Instruct 分类别准确率横向柱状图：账户问题 50.0%、商品咨询 43.3%、优惠活动 40.0%、退款售后 40.0%、投诉情绪 30.0%、物流查询 17.5%，红色虚线为总体基线 36.0%。">
+      <figcaption>图 1 · 分类别准确率（横向柱状图；柱旁为「准确率（答对/题量）」，红色虚线为总体基线 36.0%）。画图脚本：<code>scripts/plot_category_accuracy.py</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section id="failure">
+    <h2><span class="h2-num">04</span>错在哪：失败样例与三条失败模式</h2>
+    <p class="sec-note">128 条判 0 里抽 6 条，按裁判理由归纳。</p>
+
+    <div class="fail-grid">
+      <div class="fail-card">
+        <b>1. 缺共情 / 安抚</b>
+        <p>客服场景里没先接住情绪，直接讲流程；投诉、物流类最集中。</p>
+      </div>
+      <div class="fail-card">
+        <b>2. 遗漏关键处理要点</b>
+        <p>没核实单号/订单状态、没联系快递催派、没给处理时限或承诺。</p>
+      </div>
+      <div class="fail-card">
+        <b>3. 泛泛而谈</b>
+        <p>只给通用步骤，不结合具体情况；商品类还会反过来向用户要本应已知的信息。</p>
+      </div>
+    </div>
+
+    <ul class="sample-list">
+      <li><span class="tag">id 1 · 物流查询</span>未安抚情绪、未告知最新状态、未承诺查询订单。</li>
+      <li><span class="tag">id 4 · 物流查询</span>未记录需求，也未联系快递加急。</li>
+      <li><span class="tag">id 8 · 退款售后</span>未解释退款周期，缺乏安抚，答非所问。</li>
+      <li><span class="tag">id 13 · 账户问题</span>未安抚情绪，未提稍后再试，遗漏核心要点。</li>
+      <li><span class="tag">id 15 · 商品咨询</span>未说明具体材质成分，未提供保养建议。</li>
+      <li><span class="tag">id 16 · 商品咨询</span>未针对具体产品介绍特性，仅泛泛而谈。</li>
+    </ul>
+  </section>
+
+  <section id="conclusion">
+    <h2><span class="h2-num">05</span>结论与局限</h2>
+    <div class="card">
+      <ol class="points">
+        <li><strong>7B 基线：</strong>总体准确率 36.0%。分层很明显——keyword 简单题 92.9%（39/42），llm 复杂题 20.9%（33/158）。</li>
+        <li><strong>短板：</strong>最弱是物流查询（17.5%）和投诉情绪（30.0%）；强项是账户问题（50.0%）和商品咨询（43.3%），但绝对值都不高。</li>
+        <li><strong>能不能用：</strong>按这份任务集，7B 只在“答出关键词即可”的简单 FAQ 上勉强可用；要安抚情绪、覆盖多个要点的复杂客服题，还达不到直接上线的水平。</li>
+        <li><strong>选型结论：</strong><strong>还没有</strong>。只有 1 个模型测不出“该用多大模型”；等 2027-02 接入 5 个模型、补齐 3 套任务集后，再给“够用且最便宜”的结论。</li>
+        <li><strong>局限：</strong>llm 判分只跑了一次，未测裁判一致性；75.27 s 是离线批量吞吐，不等于线上单条延迟；任务集与裁判提示词都是自建的，不能代表通用客服场景。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="cost">
+    <h2><span class="h2-num">06</span>成本明细（2026 年 12 月）</h2>
+    <p class="sec-note">表 3 · 预算 ¥30，已花约 ¥3.2。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>日期</th><th>项目</th><th>规格 / 用量</th><th class="num">单价</th><th class="num">金额</th><th>依据</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>12-12</td><td>AutoDL 租卡（W2 50 条推理）</td><td>RTX 4090D，约 56 分钟</td><td class="num">¥1.88/时</td><td class="num">¥1.75</td><td>实际账单，关机后余额 ¥8.2</td></tr>
+          <tr><td>12-14</td><td>AutoDL 租卡（W3 200 条全量）</td><td>RTX 6000D，开机→关机约 12 分钟</td><td class="num">¥6.46/时</td><td class="num">≈¥1.3</td><td>实际账单，跑完即关机</td></tr>
+          <tr><td>12-14</td><td>DeepSeek 裁判（158 条 llm 题）</td><td>输入 54,787 tok + 输出 3,797 tok</td><td class="num">¥2 / ¥8 每百万 tok</td><td class="num">¥0.13995</td><td>估算（按牌价）</td></tr>
+          <tr class="total"><td></td><td>12 月累计</td><td></td><td class="num"></td><td class="num">≈¥3.2 / ¥30</td><td>达标（≤30 元，占约 11%）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">口径：GPU 金额优先记 AutoDL 实际账单（含开机、装环境与关机前的时间）；脚本窗口口径的 GPU 估算为 ¥0.1956（108.98 s × ¥6.46/时），仅用于横向比较。裁判费为 token×牌价估算，未扣平台赠额。逐笔记录见 <a href="https://github.com/chensiyuan-dev/atlas-eval/blob/main/docs/cost.md">docs/cost.md</a>。</p>
+  </section>
+
+  <section id="repro">
+    <h2><span class="h2-num">07</span>复现</h2>
+    <div class="card">
+      <p>全量评测（需要 GPU 与 <code>DEEPSEEK_API_KEY</code>）：</p>
+<pre>python scripts/run_eval.py --taskset data/qa_v1.jsonl --gpu-price 6.46</pre>
+      <p style="margin-top:14px">只重画图 1（本地即可，不需要 GPU）：</p>
+<pre>python scripts/plot_category_accuracy.py \
+  --scores outputs/run_20261214_131347/scores.jsonl \
+  --out docs/assets/report_v1_category_accuracy.svg</pre>
+      <p style="margin-top:14px">只重画图 2（读 metrics.json，数字与报告一致）：</p>
+<pre>python scripts/plot_cost_latency.py \
+  --metrics outputs/run_20261214_131347/metrics.json \
+  --out docs/assets/report_v1_cost_latency.svg</pre>
+    </div>
+    <p class="table-caption">完整 Markdown 版：<a href="https://github.com/chensiyuan-dev/atlas-eval/blob/main/docs/report_v1.md">docs/report_v1.md</a> · 原始数据：<code>outputs/run_20261214_131347/scores.jsonl</code>（200 条，已判 200/200）</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Atlas · 模型评测与选型 · 报告 v1.0 · 版本 v0.1.0 · 更新：2026-12-17（W2 加图 2 / 固定 seed=42）</span>
+    <span class="foot-links">
+      <a href="https://github.com/chensiyuan-dev/atlas-eval">GitHub 仓库</a>
+      <a href="https://github.com/chensiyuan-dev/atlas-eval/blob/main/docs/report_v1.md">报告 Markdown</a>
+      <a href="https://github.com/chensiyuan-dev/atlas-eval/blob/main/docs/cost.md">花费记录</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
