@@ -1,0 +1,17 @@
+{
+  "model_key": "deepseek-chat",
+  "taskset": "copywriting_v1",
+  "n_items": 100,
+  "max_tokens": 256,
+  "temperature": 0.0,
+  "workers": 4,
+  "wall_seconds": 22.59,
+  "avg_latency_ms": 888.2,
+  "tokens_in": 15223,
+  "tokens_out": 6404,
+  "cost_est_yuan": 0.0817,
+  "cost_per_item_yuan": 0.000817,
+  "errors": 0,
+  "answers_path": "C:\\Users\\陈陈\\DoubaoWork\\chats\\2026-12-14\\new-chat-1\\atlas-eval\\outputs\\matrix\\run_20261217\\deepseek-chat\\copywriting_v1_answers.jsonl",
+  "generated_at": "2026-12-17 16:42:04"
+}

@@ -1,0 +1,43 @@
+{
+  "model_key": "deepseek-chat",
+  "display_name": "DeepSeek-V3 (API: deepseek-chat)",
+  "provider": "api",
+  "family": "DeepSeek",
+  "params_b": null,
+  "quant": "API",
+  "api_model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com",
+  "price_in_yuan_per_m": 2.0,
+  "price_out_yuan_per_m": 8.0,
+  "workers": 4,
+  "tasksets": {
+    "qa_v1": {
+      "n_items": 200,
+      "wall_seconds": 173.32,
+      "avg_latency_ms": 3440.6,
+      "tokens_in": 4213,
+      "tokens_out": 75540,
+      "cost_est_yuan": 0.6127,
+      "errors": 0
+    },
+    "copywriting_v1": {
+      "n_items": 100,
+      "wall_seconds": 22.59,
+      "avg_latency_ms": 888.2,
+      "tokens_in": 15223,
+      "tokens_out": 6404,
+      "cost_est_yuan": 0.0817,
+      "errors": 0
+    },
+    "codefix_v1": {
+      "n_items": 100,
+      "wall_seconds": 16.19,
+      "avg_latency_ms": 636.8,
+      "tokens_in": 9481,
+      "tokens_out": 2678,
+      "cost_est_yuan": 0.0404,
+      "errors": 0
+    }
+  },
+  "started_at": "2026-12-17 16:38:48"
+}

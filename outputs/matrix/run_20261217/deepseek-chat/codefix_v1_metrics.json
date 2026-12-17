@@ -1,0 +1,17 @@
+{
+  "model_key": "deepseek-chat",
+  "taskset": "codefix_v1",
+  "n_items": 100,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "workers": 4,
+  "wall_seconds": 16.19,
+  "avg_latency_ms": 636.8,
+  "tokens_in": 9481,
+  "tokens_out": 2678,
+  "cost_est_yuan": 0.0404,
+  "cost_per_item_yuan": 0.000404,
+  "errors": 0,
+  "answers_path": "C:\\Users\\陈陈\\DoubaoWork\\chats\\2026-12-14\\new-chat-1\\atlas-eval\\outputs\\matrix\\run_20261217\\deepseek-chat\\codefix_v1_answers.jsonl",
+  "generated_at": "2026-12-17 16:42:20"
+}
