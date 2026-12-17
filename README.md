@@ -27,11 +27,20 @@ W4 完成：第一份评测报告✔（`docs/report_v1.md`，3 张表 + 1 张图
 2027-01 W1 完成（提前）：报告转静态网页 `docs/index.html`✔（GitHub Pages，首屏 问题—做法—结论，移动端适配）→ https://chensiyuan-dev.github.io/atlas-eval/
 test-readme 分支练习：这条改动会通过 PR 合并。
 2027-01 W2 完成（提前）：图 2 成本/耗时拆解✔（`docs/assets/report_v1_cost_latency.svg`，读 `metrics.json` 可复算）；失败样例 6 条✔（初版已放入）；版本号 `v0.1.0` 与随机种子 `seed=42` 固定✔
+2027-01 W3/W4 顺延至寒假（已设 2027-01-15 10:00 提醒）：W3 录 90 秒演示视频、W4 发帖收集反馈。
+2027-02 W1 完成（提前）：第 2 套任务集「商品文案 v1」100 条✔（`data/copywriting_v1.jsonl`，10 类×10 / 5 体裁×20，`rule+manual` 判分）；判分规则文档 `docs/copywriting_scoring.md`✔；规则判分器 `scripts/score_copywriting.py`（格式校验与判分冒烟通过）。
+2027-02 W2 完成（提前）：第 3 套任务集「代码修复 v1」100 条✔（`data/codefix_v1.jsonl`，25 类×4，每条带可执行测试；坏代码必挂、参考修复必过已逐条验证）；设计文档 `docs/codefix_scoring.md`✔；测试判分器 `scripts/score_codefix.py`。
 
 ## 仓库结构
 
 - `data/qa_v0.jsonl` — 50 条客服问答任务集（六字段，设计见 `docs/taskset_design.md`）
 - `data/qa_v1.jsonl` — 200 条完整任务集（v0 + 三批扩充，W3-1；42 条 keyword 判分 + 158 条 llm 判分）
+- `data/copywriting_v1.jsonl` — 第 2 套任务集：100 条商品文案（10 类×10、5 体裁×20；字段与规则见 `docs/copywriting_scoring.md`）
+- `data/codefix_v1.jsonl` — 第 3 套任务集：100 条 Python 代码修复（25 类×4，每条带可执行测试；见 `docs/codefix_scoring.md`）
+- `scripts/score_copywriting.py` — 商品文案规则判分器 + 任务集校验 + 人工抽检抽样
+- `scripts/score_codefix.py` — 代码修复测试判分器（子进程跑断言；支持任务集校验）
+- `docs/copywriting_scoring.md` — 商品文案任务集字段、规则判分与人工抽检办法
+- `docs/codefix_scoring.md` — 代码修复任务集字段与测试判分规则
 - `scripts/run_batch.py` — vLLM 离线批量推理脚本（W2，v0 复现用）
 - `scripts/score.py` — 判分器：keyword 规则 + LLM 裁判兜底（纯标准库，带缓存）
 - `scripts/run_eval.py` — 一条命令评测：推理 → 判分 → 三指标报告
