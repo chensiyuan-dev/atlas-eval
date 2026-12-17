@@ -32,6 +32,7 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 2027-02 W2 完成（提前）：第 3 套任务集「代码修复 v1」100 条✔（`data/codefix_v1.jsonl`，25 类×4，每条带可执行测试；坏代码必挂、参考修复必过已逐条验证）；设计文档 `docs/codefix_scoring.md`✔；测试判分器 `scripts/score_codefix.py`。
 2027-02 W3 完成（提前）：接入 5 个模型（Qwen2.5-0.5B/1.5B-AWQ/3B-AWQ/7B-AWQ 本地 vLLM 0.11.0 + DeepSeek-V3 API），统一推理入口 `scripts/run_matrix.py`（一条 `--model` 切换）；单卡 RTX 6000D 记录显存（10.9/10.9/13.5/17.9 GB）与加载耗时；完成 3 套任务集 × 5 模型 = 2000 次推理（400 条/模型）。
 2027-02 W4 完成（提前）：推荐逻辑 v0（`scripts/recommend.py` + `configs/recommendation_v0.json` → `outputs/matrix/run_20261217/recommendation.json`）；第二份报告 `docs/report_v2.md`（5 模型总览、显存、3 场景推荐、敏感性分析、QA 六类弱项、局限）。结论：按 50%/65%/70% 先验质量门槛，3 个场景唯一过线的都是 DeepSeek-V3 API（QA 74.0% / 文案 92.0% / 代码 92.0%）；本地最高为 7B AWQ（37.0% / 43.0% / 68.0%），单项成本约为 API 的 1/35、1/12、1/8，但质量未过线。本轮是 400×5=2000 次推理，与原计划 3000 次的口径差异已在报告局限中如实写明。
+2027-02 W4 网页同步（提前）：GitHub Pages 首页 `docs/index.html` 升级为报告 v2（首屏结论 + 5 模型对比 + 显存 + 三场景推荐 + 敏感性 + QA 六类弱项 + 复现），v1 原始网页存档在 `docs/report_v1.html`，两页互相可跳转。
 
 ## 仓库结构
 
@@ -59,7 +60,8 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 - `scripts/make_report_v2.py` — 从 `matrix_summary.json` + `recommendation.json` 生成 `docs/report_v2.md`
 - `outputs/matrix/run_20261217/` — 5 模型汇总/指标/推荐结果（`matrix_summary.json`、`recommendation.json`、`config_snapshot.json` 与每模型 `model_summary.json` / `*_metrics.json` / `*_score_summary.json`）；完整 answers / scores 与裁判缓存（约 2.3MB）保存在本地项目目录，可按上方命令复现
 - `docs/report_v1.md` — W4 第一份评测报告（表 1 三指标总览 / 表 2 分类别准确率 / 表 3 成本明细 + 图 1 + 图 2）
-- `docs/index.html` — 报告 v1 静态网页（GitHub Pages 入口；首屏 问题—做法—结论）
+- `docs/index.html` — GitHub Pages 首页：报告 v2 静态网页（首屏 问题—做法—结论 + 5 模型对比 / 显存 / 推荐 / 敏感性 / QA 六类弱项）
+- `docs/report_v1.html` — 报告 v1 原始网页存档（可从 v2 页面顶部「v1 存档」进入）
 - `docs/assets/report_v1_category_accuracy.svg` — 图 1 分类别准确率柱状图
 - `docs/assets/report_v1_cost_latency.svg` — 图 2 单次评测成本与耗时拆解（数据来自 `metrics.json`）
 - `docs/cost.md` — 12 月花费记录（预算 ¥30，已花约 ¥3.2）
