@@ -1,0 +1,31 @@
+{
+  "model_key": "qwen25-15b-awq",
+  "taskset": "qa_v1",
+  "n_items": 200,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "infer_seconds": 79.06,
+  "avg_ms_per_item": 395.3,
+  "items_per_second": 2.53,
+  "gpu_price_yuan_per_hour": 6.46,
+  "gpu_cost_infer_est_yuan": 0.1419,
+  "gpu_cost_infer_plus_load_est_yuan": 0.1983,
+  "load_seconds": 31.43,
+  "gpu_memory": {
+    "after_load": {
+      "torch_peak_allocated_mb": 0.0,
+      "torch_reserved_mb": 0.0,
+      "nvidia_smi_used_mb": 10885,
+      "gpu_total_mb": 85651
+    },
+    "after_infer": {
+      "torch_peak_allocated_mb": 0.0,
+      "torch_reserved_mb": 0.0,
+      "nvidia_smi_used_mb": 10887,
+      "gpu_total_mb": 85651
+    }
+  },
+  "answers_path": "/root/atlas-eval/outputs/matrix/run_20261217/qwen25-15b-awq/qa_v1_answers.jsonl",
+  "generated_at": "2026-12-17 17:27:31"
+}
