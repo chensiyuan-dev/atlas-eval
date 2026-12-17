@@ -1,6 +1,7 @@
 # Atlas 评测报告 v1 · Qwen2.5-7B-Instruct 客服问答基线
 
 - **日期**：2026-12-17 整理（实测 2026-12-14，run `20261214_131347`）
+- **版本与种子**：Atlas `v0.1.0` · `seed=42`（脚本固定；本次 temperature=0 贪心解码，不受种子影响）
 - **产物目录**：`outputs/run_20261214_131347/`
 - **一句话结论**：200 条客服问答上，Qwen2.5-7B-Instruct 总体准确率 **36.0%（72/200）**。规则可判的简单题 92.9%，需要安抚情绪、覆盖多个要点的复杂题 20.9%。本报告只测了 1 个模型，**是基线，不是选型结论**。
 
@@ -10,7 +11,7 @@
 |---|---|
 | 模型 | Qwen2.5-7B-Instruct（`/root/autodl-tmp/Qwen2.5-7B-Instruct`），vLLM 0.11.0，torch 2.8.0+cu128 |
 | 硬件 | AutoDL RTX 6000D 84GB 单卡，¥6.46/时（当日 4090 系列无空闲，临时换卡） |
-| 生成参数 | temperature=0.0，max_tokens=512 |
+| 生成参数 | temperature=0.0，max_tokens=512，seed=42（脚本固定；temperature=0 时不影响输出） |
 | 任务集 | `data/qa_v1.jsonl`，200 条，6 类：物流 40 / 退款 40 / 账户 30 / 商品 30 / 投诉 30 / 优惠 30；sha256 `6397b6ba…82146` |
 | 判分 | keyword 规则 42 条（答案包含全部 `keywords` 得 1 分）；DeepSeek 裁判 158 条（`deepseek-chat`，核心要点全覆盖得 1 分） |
 | 原始产物 | `scores.jsonl`、`score_summary.json`、`metrics.json`（另 `answers.jsonl`、`eval.log` 因体积留本地） |
@@ -42,6 +43,10 @@
 ![图 1 分类别准确率](assets/report_v1_category_accuracy.svg)
 
 *图 1 · 分类别准确率（横向柱状图；柱旁为「准确率（答对/题量）」，红色虚线为总体基线 36.0%）。画图脚本：`scripts/plot_category_accuracy.py`。*
+
+![图 2 单次评测成本与耗时拆解](assets/report_v1_cost_latency.svg)
+
+*图 2 · 单次评测成本与耗时拆解：GPU 窗口 ¥0.1956（58.3%）+ 裁判 API ¥0.13995（41.7%）= ¥0.3356；推理 75.27 s（69.1%）+ 判分等其他 33.71 s（30.9%）= 108.98 s。数据来自 `metrics.json`；画图脚本：`scripts/plot_cost_latency.py`。当前只有 1 个模型，这是构成拆解图；模型间对比待 2027-02 接入 5 个模型后再补。*
 
 ### 表 3 · 成本明细（2026 年 12 月）
 
@@ -87,8 +92,14 @@ python scripts/run_eval.py --taskset data/qa_v1.jsonl --gpu-price 6.46
 python scripts/plot_category_accuracy.py \
   --scores outputs/run_20261214_131347/scores.jsonl \
   --out docs/assets/report_v1_category_accuracy.svg
+
+# 只重画图 2（读 metrics.json，数字与报告一致）
+python scripts/plot_cost_latency.py \
+  --metrics outputs/run_20261214_131347/metrics.json \
+  --out docs/assets/report_v1_cost_latency.svg
 ```
 
 ## 变更记录
 
 - 2026-12-17 初版（W4 第一份评测报告）：3 张表 + 图 1，成本入账记录。
+- 2026-12-17 W2（提前）：新增图 2 成本/耗时拆解；固定版本号 `v0.1.0` 与随机种子 `seed=42`（失败样例 6 条已在初版放入）。
