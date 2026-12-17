@@ -30,6 +30,8 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 2027-01 W3/W4 顺延至寒假（已设 2027-01-15 10:00 提醒）：W3 录 90 秒演示视频、W4 发帖收集反馈。
 2027-02 W1 完成（提前）：第 2 套任务集「商品文案 v1」100 条✔（`data/copywriting_v1.jsonl`，10 类×10 / 5 体裁×20，`rule+manual` 判分）；判分规则文档 `docs/copywriting_scoring.md`✔；规则判分器 `scripts/score_copywriting.py`（格式校验与判分冒烟通过）。
 2027-02 W2 完成（提前）：第 3 套任务集「代码修复 v1」100 条✔（`data/codefix_v1.jsonl`，25 类×4，每条带可执行测试；坏代码必挂、参考修复必过已逐条验证）；设计文档 `docs/codefix_scoring.md`✔；测试判分器 `scripts/score_codefix.py`。
+2027-02 W3 完成（提前）：接入 5 个模型（Qwen2.5-0.5B/1.5B-AWQ/3B-AWQ/7B-AWQ 本地 vLLM 0.11.0 + DeepSeek-V3 API），统一推理入口 `scripts/run_matrix.py`（一条 `--model` 切换）；单卡 RTX 6000D 记录显存（10.9/10.9/13.5/17.9 GB）与加载耗时；完成 3 套任务集 × 5 模型 = 2000 次推理（400 条/模型）。
+2027-02 W4 完成（提前）：推荐逻辑 v0（`scripts/recommend.py` + `configs/recommendation_v0.json` → `outputs/matrix/run_20261217/recommendation.json`）；第二份报告 `docs/report_v2.md`（5 模型总览、显存、3 场景推荐、敏感性分析、QA 六类弱项、局限）。结论：按 50%/65%/70% 先验质量门槛，3 个场景唯一过线的都是 DeepSeek-V3 API（QA 74.0% / 文案 92.0% / 代码 92.0%）；本地最高为 7B AWQ（37.0% / 43.0% / 68.0%），单项成本约为 API 的 1/35、1/12、1/8，但质量未过线。本轮是 400×5=2000 次推理，与原计划 3000 次的口径差异已在报告局限中如实写明。
 
 ## 仓库结构
 
@@ -48,6 +50,14 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 - `outputs/run_20261214_131347/` — W3-④ 全量实测产物（scores / score_summary / metrics / report 入库；answers.jsonl 原始输出与 eval.log 完整日志因体积存本地项目目录）
 - `docs/taskset_design.md` — 字段与判分方式设计
 - `docs/scoring.md` — 判分与三指标口径、用法、本地测试记录
+- `docs/report_v2.md` — 2027-02 W4 第二份评测报告（5 模型 × 3 任务集、显存/成本/延迟、推荐逻辑 v0 三场景结论 + 敏感性）
+- `configs/models.json` — 5 模型统一配置（本地 vLLM 路径/量化/显存比例 + DeepSeek API）
+- `configs/recommendation_v0.json` — 推荐逻辑 v0 门槛（质量/成本/延迟 + cheapest/highest_quality）
+- `scripts/run_matrix.py` — 统一推理入口（`--model` 切换模型；输出 answers/metrics/显存）
+- `scripts/score_matrix.py` — 5 模型 × 3 任务集统一判分与 `matrix_summary.json` 汇总
+- `scripts/recommend.py` — 预算×质量×延迟推荐逻辑 v0
+- `scripts/make_report_v2.py` — 从 `matrix_summary.json` + `recommendation.json` 生成 `docs/report_v2.md`
+- `outputs/matrix/run_20261217/` — 5 模型汇总/指标/推荐结果（`matrix_summary.json`、`recommendation.json`、`config_snapshot.json` 与每模型 `model_summary.json` / `*_metrics.json` / `*_score_summary.json`）；完整 answers / scores 与裁判缓存（约 2.3MB）保存在本地项目目录，可按上方命令复现
 - `docs/report_v1.md` — W4 第一份评测报告（表 1 三指标总览 / 表 2 分类别准确率 / 表 3 成本明细 + 图 1 + 图 2）
 - `docs/index.html` — 报告 v1 静态网页（GitHub Pages 入口；首屏 问题—做法—结论）
 - `docs/assets/report_v1_category_accuracy.svg` — 图 1 分类别准确率柱状图
@@ -57,6 +67,22 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 - `VERSION` — 项目版本号（当前 `0.1.0`，与 Release `v0.1.0` 对应）
 - `scripts/plot_category_accuracy.py` — 从 scores.jsonl 重画图 1（不需要 GPU）
 - `scripts/plot_cost_latency.py` — 从 metrics.json 重画图 2 成本/耗时拆解（不需要 GPU）
+
+## 跑 5 模型矩阵（2027-02 W3/W4，复现）
+
+```bash
+# 每个本地模型单独一次调用（单卡串行，避免显存残留）；--gpu-price 填实时时租价
+python scripts/run_matrix.py --config configs/models.json --model qwen25-7b-awq --run-dir outputs/matrix/run_20261217 --gpu-price 6.46
+# API 对照模型；其余 4 个本地 key：qwen25-05b / qwen25-15b-awq / qwen25-3b-awq
+export DEEPSEEK_API_KEY=sk-xxx
+python scripts/run_matrix.py --config configs/models.json --model deepseek-chat --run-dir outputs/matrix/run_20261217
+
+# 判分汇总（本地可跑；会调用 DeepSeek 裁判 158 条 QA × 4 个本地模型；已有 summary 可加 --skip-existing）
+python scripts/score_matrix.py --run-dir outputs/matrix/run_20261217 --judge-backend deepseek --workers 4
+# 推荐与报告
+python scripts/recommend.py --run-dir outputs/matrix/run_20261217
+python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217
+```
 
 ## 复现步骤（v0，AutoDL）
 
