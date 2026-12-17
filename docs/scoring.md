@@ -20,7 +20,7 @@
 1. **先免费调逻辑**：`--judge-backend none` 把 llm 题挂起（pending），keyword 题照常判，不花一分钱。
 2. **裁判缓存**：`sha1(提示词版本+裁判模型+id+期望+回答)` 做键，重跑同一份结果不重复扣费（实测二次运行 0 token）。
 3. **并发+重试**：默认 4 并发，网络/限流错误指数退避重试 3 次；失败条目标 error 不装死。
-4. **固定采样**：推理 temperature=0、max_tokens=512，与 W2 一致；任务集 sha256 写进 metrics，保证可复现。
+4. **固定采样与版本**：推理 temperature=0、max_tokens=512、`seed=42`（`run_eval.py --seed` 可覆盖），与 W2 一致；项目版本号写在仓库根目录 `VERSION`（当前 `0.1.0`），`run_eval.py` 会把 `version` 与 `sampling.seed` 写进 `metrics.json`；任务集 sha256 写进 metrics，保证可复现。
 
 ## 三指标口径
 

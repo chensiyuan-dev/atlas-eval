@@ -26,6 +26,7 @@ W3 完成：200 条任务集✔（`data/qa_v1.jsonl`）；判分脚本✔（`sco
 W4 完成：第一份评测报告✔（`docs/report_v1.md`，3 张表 + 1 张图）；成本记录✔（12 月累计约 ¥3.2 / 预算 ¥30）
 2027-01 W1 完成（提前）：报告转静态网页 `docs/index.html`✔（GitHub Pages，首屏 问题—做法—结论，移动端适配）→ https://chensiyuan-dev.github.io/atlas-eval/
 test-readme 分支练习：这条改动会通过 PR 合并。
+2027-01 W2 完成（提前）：图 2 成本/耗时拆解✔（`docs/assets/report_v1_cost_latency.svg`，读 `metrics.json` 可复算）；失败样例 6 条✔（初版已放入）；版本号 `v0.1.0` 与随机种子 `seed=42` 固定✔
 
 ## 仓库结构
 
@@ -38,12 +39,15 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 - `outputs/run_20261214_131347/` — W3-④ 全量实测产物（scores / score_summary / metrics / report 入库；answers.jsonl 原始输出与 eval.log 完整日志因体积存本地项目目录）
 - `docs/taskset_design.md` — 字段与判分方式设计
 - `docs/scoring.md` — 判分与三指标口径、用法、本地测试记录
-- `docs/report_v1.md` — W4 第一份评测报告（表 1 三指标总览 / 表 2 分类别准确率 / 表 3 成本明细 + 图 1）
+- `docs/report_v1.md` — W4 第一份评测报告（表 1 三指标总览 / 表 2 分类别准确率 / 表 3 成本明细 + 图 1 + 图 2）
 - `docs/index.html` — 报告 v1 静态网页（GitHub Pages 入口；首屏 问题—做法—结论）
 - `docs/assets/report_v1_category_accuracy.svg` — 图 1 分类别准确率柱状图
+- `docs/assets/report_v1_cost_latency.svg` — 图 2 单次评测成本与耗时拆解（数据来自 `metrics.json`）
 - `docs/cost.md` — 12 月花费记录（预算 ¥30，已花约 ¥3.2）
 - `docs/pitfalls.md` — 复现踩坑笔记
+- `VERSION` — 项目版本号（当前 `0.1.0`，与 Release `v0.1.0` 对应）
 - `scripts/plot_category_accuracy.py` — 从 scores.jsonl 重画图 1（不需要 GPU）
+- `scripts/plot_cost_latency.py` — 从 metrics.json 重画图 2 成本/耗时拆解（不需要 GPU）
 
 ## 复现步骤（v0，AutoDL）
 
