@@ -165,6 +165,7 @@
   .pg-result.warn{border-color:#fcd34d;background:#fffbeb}
   .pg-result h3{margin:0 0 4px;font-size:16px}
   .pg-result p{margin:4px 0;font-size:13.5px}
+  .pg-caveat{margin-top:10px;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:12.5px;color:#475569;line-height:1.55}
   .pg-meta{color:#334155;font-size:13px}
   .pg-badge{
     display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;
@@ -179,9 +180,9 @@
   .unverifiable h3{margin:0 0 4px;font-size:14.5px;color:#92400e}
   .unverifiable .need-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
   .unverifiable .need-row input{flex:1 1 260px;font:inherit;font-size:13px;padding:8px 10px;border:1px solid #fcd34d;border-radius:8px;background:#fff}
-  .need-result{margin:8px 0 0;font-weight:600}
+  .need-result{margin:8px 0 0;font-weight:600;line-height:1.5}
   .need-result.bad{color:#b45309}
-  .need-result.good{color:var(--teal)}
+  .need-result.match{color:#1d4ed8}
 
   /* 手机 */
   @media (max-width:720px){
@@ -229,9 +230,9 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">ATLAS 评测台 v1.0 · 交互推荐 + 报告 v2 · 2027-05 W2 提前完成 · 2026-12-18</p>
+    <p class="eyebrow">ATLAS 评测台 v1.0 · 交互推荐 + 完整评测报告</p>
     <h1>同一个任务，该用多大模型？</h1>
-    <p class="lede">5 个模型 × 3 套任务集 = 2000 次推理。先调预算/质量/延迟看实时推荐，再看完整评测报告。</p>
+    <p class="lede">5 个模型 × 3 套任务集 = 2000 次推理。数据采集于 2026-12-17，页面更新于 2026-12-18。先调预算/质量/延迟看实时推荐，再看完整评测报告。</p>
 
     <div class="qac">
       <div class="qac-item">
@@ -307,10 +308,11 @@
 
       <div class="unverifiable" id="pg-unverifiable">
         <h3>不可验证需求提示</h3>
-        <p>本页只对 <strong>客服 FAQ、商品文案、代码修复</strong> 三类已测任务负责；多轮对话、长文写作、实时语音、图片/视频生成、机器翻译等没有对应任务集，<strong>不能证明有效，也不会给推荐</strong>。</p>
+        <p>本页只对 <strong>客服 FAQ、商品文案、代码修复</strong> 三类已测任务负责；<strong>RAG / 知识库、聊天机器人、游戏开发、写代码（不是修 bug）、多轮对话、长文写作、实时语音、图片/视频生成、机器翻译</strong>等没有对应任务集，<strong>不能证明有效，也不会给推荐</strong>。</p>
+        <p class="hint" style="margin:6px 0 0;font-size:12px;color:#92400e">需求检查只做关键词初筛，结果不代表需求已被覆盖；认不出来时宁可提示无法判断，也不会给肯定匹配。</p>
         <div class="need-row">
           <input id="pg-need" type="text" placeholder="输入你的需求，例如：帮我写多轮销售话术">
-          <button id="pg-check" class="btn ghost" type="button">检查我的需求</button>
+          <button id="pg-check" class="btn ghost" type="button">仅关键词初筛</button>
         </div>
         <p id="pg-need-result" class="need-result"></p>
       </div>
@@ -365,7 +367,7 @@
   </section>
 
   <section id="vram">
-    <h2><span class="h2-num">03</span>W3 验收：显存占用与加载耗时</h2>
+    <h2><span class="h2-num">03</span>显存占用与加载耗时</h2>
     <p class="sec-note">表 2 · 单卡 RTX 6000D 84GB（85651 MB）上 vLLM 预留显存，一条 <code>--model</code> 切换模型。</p>
     <div class="table-wrap">
       <table>
@@ -387,7 +389,7 @@
   </section>
 
   <section id="recommend">
-    <h2><span class="h2-num">04</span>W4 验收：推荐逻辑 v0 的三个场景结论</h2>
+    <h2><span class="h2-num">04</span>三个场景的推荐结论（推荐逻辑 v0）</h2>
     <p class="sec-note">表 3 · 先过质量 / 单条成本 / 平均耗时三项硬门槛，再在合格模型里按策略选。</p>
     <div class="table-wrap">
       <table>
@@ -506,7 +508,7 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
 
 <footer>
   <div class="wrap">
-    <span>Atlas · 模型评测与选型 · v1.0 · 更新：2026-12-18（2027-05 W2 提前完成）</span>
+    <span>Atlas · 模型评测与选型 · v1.0 · 页面更新：2026-12-18</span>
     <span class="foot-links">
       <a href="https://github.com/chensiyuan-dev/atlas-eval">GitHub 仓库</a>
       <a href="https://github.com/chensiyuan-dev/atlas-eval/blob/main/docs/report_v2.md">报告 v2 Markdown</a>
@@ -628,12 +630,32 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
 
     if (chosen) {
       var strategyName = st.strategy === "cheapest" ? "够用且最便宜（cheapest）" : "质量优先（highest_quality）";
-      html += '<h3><span class="pg-badge good">ok</span>推荐：' + chosen.name + "</h3>";
-      html += '<p class="pg-meta">场景：' + sceneInfo.name + " ｜ 质量 " + pct(chosen.accuracy) +
-              " ｜ 单条 " + money(chosen.cost) + " ｜ 平均 " + ms(chosen.latency) + "</p>";
-      html += "<p>在 " + feasible.length + " 个通过三项门槛的模型中，按 " + strategyName + " 选中；" +
-              "你的门槛是：质量 ≥ " + pct(st.quality) + "、单条 ≤ ¥" + Number(st.budget).toFixed(4) +
-              "、平均耗时 ≤ " + Math.round(st.latency) + " ms。</p>";
+      if (feasible.length === 1) {
+        html += '<h3><span class="pg-badge good">唯一过线</span>推荐：' + chosen.name + "（唯一合格，不是成本最低）</h3>";
+        html += '<p class="pg-meta">场景：' + sceneInfo.name + " ｜ 质量 " + pct(chosen.accuracy) +
+                " ｜ 单条 " + money(chosen.cost) + " ｜ 平均 " + ms(chosen.latency) + "</p>";
+        html += "<p>当前门槛下，只有它通过质量/成本/耗时三项硬门槛。策略虽然选的是“够用且最便宜（cheapest）”，但因为没有第二个合格模型，<strong>这不是比价结果</strong>。</p>";
+
+        var strongestLocal = rows.filter(function (r) {
+          return r.provider === "vllm" && r.failures.length > 0;
+        }).sort(function (a, b) { return b.accuracy - a.accuracy; })[0];
+        if (strongestLocal) {
+          var gap = Math.max(0, (st.quality - strongestLocal.accuracy) * 100);
+          var ratio = chosen.cost / Math.max(strongestLocal.cost, 1e-9);
+          html += "<p><strong>值不值得换便宜模型？</strong>本地最强 " + strongestLocal.name +
+                  " 的质量是 " + pct(strongestLocal.accuracy) + "，差 " + gap.toFixed(1) +
+                  " 个百分点（未过质量线）；单条 " + money(strongestLocal.cost) +
+                  "，约为它的 1/" + Math.max(1, Math.round(ratio)) +
+                  "。如果愿意接受更低质量并加人工复核兜底，可放宽质量线后再比较；否则不能为了省钱直接上线。</p>";
+        }
+      } else {
+        html += '<h3><span class="pg-badge good">ok</span>推荐：' + chosen.name + "</h3>";
+        html += '<p class="pg-meta">场景：' + sceneInfo.name + " ｜ 质量 " + pct(chosen.accuracy) +
+                " ｜ 单条 " + money(chosen.cost) + " ｜ 平均 " + ms(chosen.latency) + "</p>";
+        html += "<p>在 " + feasible.length + " 个通过三项门槛的模型中，按 " + strategyName + " 选中" +
+                (st.strategy === "cheapest" ? "（合格模型里的最低单条成本）" : "（合格模型里的最高质量）") +
+                "；这里只比较通过门槛的模型，不是拿所有候选做绝对比价。</p>";
+      }
     } else {
       var closest = rows.slice().sort(function (a, b) {
         function deficit(r) {
@@ -658,6 +680,7 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
               "</td><td>" + (r.failures.length ? r.failures.join("、") : "达标") + "</td></tr>";
     });
     html += "</tbody></table></div>";
+    html += '<p class="pg-caveat"><strong>口径提醒：</strong>本地模型的平均耗时是离线 vLLM 批处理按条摊薄，API 是并发 4 下的端到端均值；两者不能直接当作在线速度比较。单条成本也不含模型下载、装环境、人工复核与判分成本。</p>';
     result.innerHTML = html;
   }
 
@@ -669,33 +692,42 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
       out.textContent = "先输入一句你的需求，我再判断是否在已测范围内。";
       return;
     }
-    var unsupportedWords = ["多轮", "语音", "视频", "图片", "图像", "翻译", "长文", "小说", "实时",
-      "写诗", "摘要", "PPT", "简历", "网页", "代码生成", "写代码", "生成代码"];
-    var hitUnsupported = unsupportedWords.filter(function (w) { return raw.indexOf(w) !== -1; });
+    var low = raw.toLowerCase();
+    var unsupportedWords = ["rag", "知识库", "检索增强", "聊天机器人", "聊天 bot", "chatbot", "对话机器人",
+      "机器人", "bot", "多轮", "对话", "语音", "视频", "图片", "图像", "翻译", "长文", "小说", "实时",
+      "写诗", "摘要", "ppt", "简历", "网页", "游戏", "贪吃蛇", "代码生成", "生成代码", "写代码",
+      "写个", "写一个", "写段", "实现一个", "开发一个", "做一个"];
+    var hitUnsupported = unsupportedWords.filter(function (w) { return low.indexOf(w) !== -1; });
     if (hitUnsupported.length) {
       out.className = "need-result bad";
       out.textContent = "不可验证：包含「" + hitUnsupported.join("、") + "」类需求，当前 3 套任务集没有覆盖，不能给出可信推荐。";
       return;
     }
     var rules = [
-      { scene: "qa_v1", words: ["客服", "FAQ", "faq", "退款", "物流", "订单", "售后", "账户", "投诉", "优惠"] },
+      { scene: "qa_v1", words: ["客服", "faq", "退款", "物流", "订单", "售后", "账户", "投诉", "优惠"] },
       { scene: "copywriting_v1", words: ["文案", "商品", "营销", "种草", "卖点", "标题"] },
       { scene: "codefix_v1", words: ["代码修复", "修复bug", "修复 bug", "修 bug", "报错", "python", "函数", "断言", "测试用例", "代码"] }
     ];
     var matched = null;
+    var hitWord = "";
     for (var i = 0; i < rules.length; i++) {
-      if (rules[i].words.some(function (w) { return raw.indexOf(w) !== -1; })) {
-        matched = rules[i].scene;
-        break;
+      for (var j = 0; j < rules[i].words.length; j++) {
+        if (low.indexOf(rules[i].words[j]) !== -1) {
+          matched = rules[i].scene;
+          hitWord = rules[i].words[j];
+          break;
+        }
       }
+      if (matched) break;
     }
     if (!matched) {
       out.className = "need-result bad";
-      out.textContent = "不可验证：当前任务集未覆盖这类需求，不能给出可信推荐。";
+      out.textContent = "无法判断 / 不可验证：没有命中任何已测任务类型，不能给出可信推荐。";
       return;
     }
-    out.className = "need-result good";
-    out.textContent = "初步匹配到「" + SCENES[matched].name + "」场景；请确认需求与已测任务集同类（单轮、固定任务），再在上方选择该场景生成推荐。";
+    out.className = "need-result match";
+    out.textContent = "仅关键词初筛：出现了「" + hitWord + "」这条线索，可能接近「" + SCENES[matched].name +
+      "」；不代表需求已被覆盖。只有确认它是单轮、固定格式的同类任务时，才可在上方选该场景；RAG、聊天机器人、写游戏等都不在范围内。";
   }
 
   function applySceneDefaults() {
