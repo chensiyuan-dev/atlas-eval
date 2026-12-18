@@ -33,6 +33,8 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 2027-02 W3 完成（提前）：接入 5 个模型（Qwen2.5-0.5B/1.5B-AWQ/3B-AWQ/7B-AWQ 本地 vLLM 0.11.0 + DeepSeek-V3 API），统一推理入口 `scripts/run_matrix.py`（一条 `--model` 切换）；单卡 RTX 6000D 记录显存（10.9/10.9/13.5/17.9 GB）与加载耗时；完成 3 套任务集 × 5 模型 = 2000 次推理（400 条/模型）。
 2027-02 W4 完成（提前）：推荐逻辑 v0（`scripts/recommend.py` + `configs/recommendation_v0.json` → `outputs/matrix/run_20261217/recommendation.json`）；第二份报告 `docs/report_v2.md`（5 模型总览、显存、3 场景推荐、敏感性分析、QA 六类弱项、局限）。结论：按 50%/65%/70% 先验质量门槛，3 个场景唯一过线的都是 DeepSeek-V3 API（QA 74.0% / 文案 92.0% / 代码 92.0%）；本地最高为 7B AWQ（37.0% / 43.0% / 68.0%），单项成本约为 API 的 1/35、1/12、1/8，但质量未过线。本轮是 400×5=2000 次推理，与原计划 3000 次的口径差异已在报告局限中如实写明。
 2027-02 W4 网页同步（提前）：GitHub Pages 首页 `docs/index.html` 升级为报告 v2（首屏结论 + 5 模型对比 + 显存 + 三场景推荐 + 敏感性 + QA 六类弱项 + 复现），v1 原始网页存档在 `docs/report_v1.html`，两页互相可跳转。
+2027-03 W2 完成（提前）：OSPP 选题调研 `docs/ospp_research.md`✔（官网当前可查看的 104 个项目中选 3 个：KubeEdge-Ianvs 云边 AI Infra 故障修复智能体基准、vLLM Semantic Router 全栈智能推理路由、讯飞 SkillHub Agent Skill 自动化评测平台；含仓库代码阅读与各约 200 字理解；2027 项目列表发布后需复核编号与课题）。
+2027-03 W1 待办：确认是否已进组；未进组则联系 2 位老师（附仓库链接），已进组则接第一个小任务并确认组会/对接人。
 
 ## 仓库结构
 
@@ -52,6 +54,7 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 - `docs/taskset_design.md` — 字段与判分方式设计
 - `docs/scoring.md` — 判分与三指标口径、用法、本地测试记录
 - `docs/report_v2.md` — 2027-02 W4 第二份评测报告（5 模型 × 3 任务集、显存/成本/延迟、推荐逻辑 v0 三场景结论 + 敏感性）
+- `docs/ospp_research.md` — 2027-03 W2 OSPP 选题调研（3 个“评测/推理优化”候选课题、仓库代码阅读与各约 200 字理解）
 - `configs/models.json` — 5 模型统一配置（本地 vLLM 路径/量化/显存比例 + DeepSeek API）
 - `configs/recommendation_v0.json` — 推荐逻辑 v0 门槛（质量/成本/延迟 + cheapest/highest_quality）
 - `scripts/run_matrix.py` — 统一推理入口（`--model` 切换模型；输出 answers/metrics/显存）
