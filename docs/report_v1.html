@@ -7,7 +7,7 @@
 <meta name="description" content="200 条客服问答上，Qwen2.5-7B-Instruct 总体准确率 36.0%。这是基线，不是选型结论。">
 <style>
   :root{
-    --bg:#f5f7fa; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --bg:#f5f7fa; --card:#ffffff; --ink:#0f172a; --muted:#596579;
     --line:#e2e8f0; --blue:#2563eb; --chart-blue:#4c78a8; --red:#e45756;
     --soft:#f1f5f9; --soft-blue:#eff6ff;
   }
@@ -18,8 +18,11 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  a{color:var(--blue);text-decoration:none}
+  a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
   a:hover{text-decoration:underline}
+  .topbar nav a,.brand,.foot-links a{text-decoration:none}
+  .topbar nav a:hover,.foot-links a:hover{text-decoration:underline}
+  .table-wrap:focus-visible,pre:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 
   /* 顶部导航（sticky，不用 fixed） */
@@ -351,6 +354,30 @@
     </span>
   </div>
 </footer>
+
+<script>
+(function () {
+  var wraps = document.querySelectorAll(".table-wrap");
+  for (var i = 0; i < wraps.length; i++) {
+    var el = wraps[i];
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "region");
+    if (!el.hasAttribute("aria-label")) {
+      var sec = el.closest("section");
+      var h = sec ? sec.querySelector("h2") : null;
+      el.setAttribute("aria-label", (h ? h.textContent.trim() : "数据表") + "（可横向滚动）");
+    }
+  }
+  var pres = document.querySelectorAll("pre");
+  for (var j = 0; j < pres.length; j++) {
+    pres[j].setAttribute("tabindex", "0");
+    pres[j].setAttribute("role", "region");
+    if (!pres[j].hasAttribute("aria-label")) {
+      pres[j].setAttribute("aria-label", "代码块 " + (j + 1) + "（可横向滚动）");
+    }
+  }
+})();
+</script>
 
 </body>
 </html>

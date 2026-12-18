@@ -7,7 +7,7 @@
 <meta name="description" content="5 个模型 × 3 套自建任务集、2000 次推理：按质量/成本/延迟门槛，三个场景唯一过线的都是 DeepSeek-V3 API；本地 7B AWQ 最强但未过质量线。">
 <style>
   :root{
-    --bg:#f5f7fa; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --bg:#f5f7fa; --card:#ffffff; --ink:#0f172a; --muted:#596579;
     --line:#e2e8f0; --blue:#2563eb; --chart-blue:#4c78a8; --red:#e45756;
     --soft:#f1f5f9; --soft-blue:#eff6ff; --teal:#0f766e; --amber:#b45309;
   }
@@ -18,9 +18,12 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  a{color:var(--blue);text-decoration:none}
+  a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
   a:hover{text-decoration:underline}
+  .topbar nav a,.brand,.foot-links a{text-decoration:none}
+  .topbar nav a:hover,.foot-links a:hover{text-decoration:underline}
   .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  .table-wrap:focus-visible,pre:focus-visible,.pg-candidates:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
   /* 顶部导航（sticky，不用 fixed） */
   .topbar{
@@ -183,6 +186,12 @@
   .need-result{margin:8px 0 0;font-weight:600;line-height:1.5}
   .need-result.bad{color:#b45309}
   .need-result.match{color:#1d4ed8}
+  .field input[aria-invalid="true"]{border-color:#dc2626;background:#fff5f5;box-shadow:0 0 0 2px rgba(220,38,38,.12)}
+  .field-error{color:#b91c1c;font-size:11.5px;font-weight:600;line-height:1.4;min-height:0}
+  .pg-status{margin:10px 0 0;font-size:12.5px;color:#475569;min-height:1.4em}
+  .pg-flash{animation:pgFlash 900ms ease}
+  @keyframes pgFlash{0%{box-shadow:0 0 0 0 rgba(37,99,235,.35)}100%{box-shadow:0 0 0 10px rgba(37,99,235,0)}}
+  @media (prefers-reduced-motion:reduce){.pg-flash{animation:none}}
 
   /* 手机 */
   @media (max-width:720px){
@@ -263,7 +272,7 @@
 
   <section id="playground">
     <h2><span class="h2-num">00</span>交互推荐（v1.0）：选预算，出模型和理由</h2>
-    <p class="sec-note">数据来自 5 模型 × 3 任务集实测（<code>matrix_summary.json</code>）。先调质量 / 单条成本 / 平均耗时上限，再点“生成推荐”。</p>
+    <p class="sec-note">数据来自 5 模型 × 3 任务集实测（<code>matrix_summary.json</code>）。先调质量 / 单条成本 / 平均耗时上限，再点“重新计算推荐”。</p>
     <div class="card playground-card">
       <div class="form-grid">
         <div class="field">
@@ -282,13 +291,15 @@
         </div>
         <div class="field">
           <label for="pg-budget">单条成本上限（元）</label>
-          <input id="pg-budget" type="number" min="0" step="0.0001" value="0.0050">
-          <span class="hint">按单条推理估算成本，不含下载/装环境/人工。</span>
+          <input id="pg-budget" type="number" min="0" step="0.00001" value="0.00500" inputmode="decimal" aria-describedby="pg-budget-hint pg-budget-error">
+          <span class="hint" id="pg-budget-hint">按单条推理估算成本，精确到 5 位小数，不含下载/装环境/人工。</span>
+          <span class="field-error" id="pg-budget-error" role="alert"></span>
         </div>
         <div class="field">
           <label for="pg-latency">平均耗时上限（ms）</label>
-          <input id="pg-latency" type="number" min="0" step="100" value="5000">
-          <span class="hint">本地为离线批处理摊薄，不是在线 P95。</span>
+          <input id="pg-latency" type="number" min="0" step="1" value="5000" inputmode="numeric" aria-describedby="pg-latency-hint pg-latency-error">
+          <span class="hint" id="pg-latency-hint">本地为离线批处理摊薄，不是在线 P95。</span>
+          <span class="field-error" id="pg-latency-error" role="alert"></span>
         </div>
         <div class="field">
           <label for="pg-strategy">选择策略</label>
@@ -300,10 +311,11 @@
         </div>
         <div class="field">
           <label>&nbsp;</label>
-          <button id="pg-run" class="btn" type="button">生成推荐</button>
+          <button id="pg-run" class="btn" type="button">重新计算推荐</button>
         </div>
       </div>
 
+      <p id="pg-status" class="pg-status" aria-live="polite">拖动滑块或输入数字会实时更新；也可以点“重新计算推荐”强制刷新并高亮结果。</p>
       <div id="pg-result" class="pg-result" aria-live="polite"></div>
 
       <div class="unverifiable" id="pg-unverifiable">
@@ -576,32 +588,80 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
   function pct(x) { return (x * 100).toFixed(1) + "%"; }
   function money(x) { return "¥" + Number(x).toFixed(5); }
   function ms(x) { return Math.round(x) + " ms"; }
-  function roundPct(x) { return (Math.round(x * 1000) / 10).toFixed(1); }
+  function roundMoney(x) { return Math.round((Number(x) + Number.EPSILON) * 100000) / 100000; }
+
+  function setFieldError(input, errId, msg) {
+    var err = $(errId);
+    if (msg) {
+      input.setAttribute("aria-invalid", "true");
+      if (err) err.textContent = msg;
+    } else {
+      input.removeAttribute("aria-invalid");
+      if (err) err.textContent = "";
+    }
+  }
 
   function readState() {
-    var scene = $("pg-scene").value;
+    var qEl = $("pg-quality");
+    var bEl = $("pg-budget");
+    var lEl = $("pg-latency");
+    var budgetRaw = bEl.value.trim();
+    var latencyRaw = lEl.value.trim();
+    var budget = Number(budgetRaw);
+    var latency = Number(latencyRaw);
+    var errors = [];
+
+    if (budgetRaw === "" || !Number.isFinite(budget) || budget < 0) {
+      var bMsg = budgetRaw === "" ? "单条成本上限不能为空" :
+        (!Number.isFinite(budget) ? "单条成本上限必须是数字" : "单条成本上限不能为负数");
+      setFieldError(bEl, "pg-budget-error", bMsg);
+      errors.push(bMsg);
+    } else {
+      setFieldError(bEl, "pg-budget-error", "");
+    }
+
+    if (latencyRaw === "" || !Number.isFinite(latency) || latency < 0) {
+      var lMsg = latencyRaw === "" ? "平均耗时上限不能为空" :
+        (!Number.isFinite(latency) ? "平均耗时上限必须是数字" : "平均耗时上限不能为负数");
+      setFieldError(lEl, "pg-latency-error", lMsg);
+      errors.push(lMsg);
+    } else {
+      setFieldError(lEl, "pg-latency-error", "");
+    }
+
     return {
-      scene: scene,
-      quality: Number($("pg-quality").value) / 100,
-      budget: Number($("pg-budget").value),
-      latency: Number($("pg-latency").value),
-      strategy: $("pg-strategy").value
+      scene: $("pg-scene").value,
+      quality: Number(qEl.value) / 100,
+      budget: budget,
+      latency: latency,
+      strategy: $("pg-strategy").value,
+      valid: errors.length === 0,
+      errors: errors
     };
   }
 
   function gateReasons(row, st) {
     var reasons = [];
-    if (!(row.accuracy >= st.quality)) reasons.push("质量未达");
-    if (!(row.cost <= st.budget)) reasons.push("成本超预算");
-    if (!(row.latency <= st.latency)) reasons.push("耗时超上限");
+    if (!(Math.round(row.accuracy * 1000) >= Math.round(st.quality * 1000))) reasons.push("质量未达");
+    if (!(roundMoney(row.cost) <= roundMoney(st.budget))) reasons.push("成本超预算");
+    if (!(Math.round(row.latency) <= Math.round(st.latency))) reasons.push("耗时超上限");
     return reasons;
   }
 
   function renderRecommendation() {
     var st = readState();
-    var sceneInfo = SCENES[st.scene];
+    var result = $("pg-result");
     $("pg-quality-out").textContent = pct(st.quality);
 
+    if (!st.valid) {
+      result.className = "pg-result warn";
+      result.innerHTML = '<h3><span class="pg-badge bad">输入有误</span>请先修正输入，再生成推荐</h3><p>' +
+        st.errors.join("；") + '。</p>';
+      $("pg-status").textContent = "输入有误，推荐结果未更新。";
+      return false;
+    }
+
+    var sceneInfo = SCENES[st.scene];
     var rows = Object.keys(MODELS).map(function (key) {
       var m = MODELS[key];
       var t = m.tasksets[st.scene];
@@ -624,29 +684,42 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
       chosen = feasible[0];
     }
 
-    var result = $("pg-result");
     result.className = "pg-result " + (chosen ? "ok" : "warn");
     var html = "";
+    var strategyName = st.strategy === "cheapest" ? "够用且最便宜（cheapest）" : "质量优先（highest_quality）";
 
     if (chosen) {
-      var strategyName = st.strategy === "cheapest" ? "够用且最便宜（cheapest）" : "质量优先（highest_quality）";
+      var cheaper = rows.filter(function (r) { return roundMoney(r.cost) < roundMoney(chosen.cost); });
       if (feasible.length === 1) {
-        html += '<h3><span class="pg-badge good">唯一过线</span>推荐：' + chosen.name + "（唯一合格，不是成本最低）</h3>";
+        var headline = st.strategy === "cheapest" && cheaper.length
+          ? "（唯一过线，不是成本最低）" : "（唯一过线）";
+        html += '<h3><span class="pg-badge good">唯一过线</span>推荐：' + chosen.name + headline + "</h3>";
         html += '<p class="pg-meta">场景：' + sceneInfo.name + " ｜ 质量 " + pct(chosen.accuracy) +
                 " ｜ 单条 " + money(chosen.cost) + " ｜ 平均 " + ms(chosen.latency) + "</p>";
-        html += "<p>当前门槛下，只有它通过质量/成本/耗时三项硬门槛。策略虽然选的是“够用且最便宜（cheapest）”，但因为没有第二个合格模型，<strong>这不是比价结果</strong>。</p>";
+        html += "<p>当前门槛下，只有它通过质量/成本/耗时三项硬门槛。当前策略是「" + strategyName +
+                "」；因为只有一个合格模型，这是唯一合格结果，不是多个合格模型之间的比价。</p>";
 
-        var strongestLocal = rows.filter(function (r) {
-          return r.provider === "vllm" && r.failures.length > 0;
-        }).sort(function (a, b) { return b.accuracy - a.accuracy; })[0];
-        if (strongestLocal) {
-          var gap = Math.max(0, (st.quality - strongestLocal.accuracy) * 100);
-          var ratio = chosen.cost / Math.max(strongestLocal.cost, 1e-9);
-          html += "<p><strong>值不值得换便宜模型？</strong>本地最强 " + strongestLocal.name +
-                  " 的质量是 " + pct(strongestLocal.accuracy) + "，差 " + gap.toFixed(1) +
-                  " 个百分点（未过质量线）；单条 " + money(strongestLocal.cost) +
-                  "，约为它的 1/" + Math.max(1, Math.round(ratio)) +
-                  "。如果愿意接受更低质量并加人工复核兜底，可放宽质量线后再比较；否则不能为了省钱直接上线。</p>";
+        if (st.strategy === "cheapest") {
+          if (!cheaper.length) {
+            html += "<p>它同时也是当前所有候选中单条成本最低的模型，没有更便宜的替代品。</p>";
+          } else {
+            var alt = cheaper.slice().sort(function (a, b) { return b.accuracy - a.accuracy; })[0];
+            var pctOfChosen = alt.cost / Math.max(chosen.cost, 1e-9);
+            var costRel = pctOfChosen <= 0.5
+              ? "约为选中模型的 1/" + Math.max(1, Math.round(chosen.cost / Math.max(alt.cost, 1e-9)))
+              : "约为选中模型的 " + Math.round(pctOfChosen * 100) + "%";
+            html += "<p><strong>有更便宜的候选，但没有全部过线：</strong>" + alt.name +
+                    " 单条 " + money(alt.cost) + "（" + costRel + "），未过线原因：" +
+                    alt.failures.join("、") + "。";
+            if (alt.failures.indexOf("质量未达") !== -1) {
+              var below = Math.max(0, (st.quality - alt.accuracy) * 100).toFixed(1);
+              html += "它的质量 " + pct(alt.accuracy) + "，低于你的质量线 " + below +
+                      " 个百分点（选中模型 " + pct(chosen.accuracy) + "）。";
+            } else {
+              html += "它的质量 " + pct(alt.accuracy) + "，平均耗时 " + ms(alt.latency) + "。";
+            }
+            html += "如果愿意放宽对应门槛并加人工复核，可以再比较；否则不能为了省钱直接上线。</p>";
+          }
         }
       } else {
         html += '<h3><span class="pg-badge good">ok</span>推荐：' + chosen.name + "</h3>";
@@ -661,8 +734,8 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
         function deficit(r) {
           var d = 0;
           if (r.accuracy < st.quality) d += (st.quality - r.accuracy) / Math.max(st.quality, 0.01);
-          if (r.cost > st.budget) d += (r.cost - st.budget) / Math.max(st.budget, 1e-6);
-          if (r.latency > st.latency) d += (r.latency - st.latency) / Math.max(st.latency, 1);
+          if (roundMoney(r.cost) > roundMoney(st.budget)) d += (roundMoney(r.cost) - roundMoney(st.budget)) / Math.max(roundMoney(st.budget), 1e-6);
+          if (Math.round(r.latency) > Math.round(st.latency)) d += (r.latency - st.latency) / Math.max(st.latency, 1);
           return d;
         }
         return deficit(a) - deficit(b);
@@ -673,15 +746,42 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
               "。可以放宽质量线/预算/耗时，或改用人工复核兜底。</p>";
     }
 
-    html += '<div class="pg-candidates"><table><thead><tr><th>模型</th><th class="num">质量</th><th class="num">单条成本</th><th class="num">平均耗时</th><th>门槛检查</th></tr></thead><tbody>';
+    html += '<div class="pg-candidates" tabindex="0" role="region" aria-label="推荐候选模型表（可横向滚动）"><table><thead><tr><th>模型</th><th class="num">质量</th><th class="num">单条成本</th><th class="num">平均耗时</th><th>门槛检查</th></tr></thead><tbody>';
     rows.slice().sort(function (a, b) { return b.accuracy - a.accuracy; }).forEach(function (r) {
       html += "<tr><td>" + r.name + '</td><td class="num">' + pct(r.accuracy) +
               '</td><td class="num">' + money(r.cost) + '</td><td class="num">' + ms(r.latency) +
               "</td><td>" + (r.failures.length ? r.failures.join("、") : "达标") + "</td></tr>";
     });
     html += "</tbody></table></div>";
-    html += '<p class="pg-caveat"><strong>口径提醒：</strong>本地模型的平均耗时是离线 vLLM 批处理按条摊薄，API 是并发 4 下的端到端均值；两者不能直接当作在线速度比较。单条成本也不含模型下载、装环境、人工复核与判分成本。</p>';
+    html += '<p class="pg-caveat"><strong>口径提醒：</strong>本地模型的平均耗时是离线 vLLM 批处理按条摊薄，API 是并发 4 下的端到端均值；两者不能直接当作在线速度比较。单条成本按页面显示的 5 位小数比较，也不含模型下载、装环境、人工复核与判分成本。</p>';
     result.innerHTML = html;
+    return true;
+  }
+
+  function isAsciiTerm(w) { return /^[a-z0-9]+$/.test(w); }
+
+  function isNegatedAt(low, idx) {
+    var prefix = low.slice(Math.max(0, idx - 18), idx);
+    return /(不需要|不用|不要|无需|无须|没有|不涉及|不包含|不包括|不是|并非|不支持|不想要|非|无|别)[^，。；,.;!?！？]{0,12}$/.test(prefix);
+  }
+
+  function firstNonNegatedIndex(low, w) {
+    if (isAsciiTerm(w)) {
+      var re = new RegExp("(^|[^a-z0-9])" + w + "($|[^a-z0-9])", "g");
+      var m;
+      while ((m = re.exec(low))) {
+        var idx = m.index + (m[1] ? m[1].length : 0);
+        if (!isNegatedAt(low, idx)) return idx;
+        re.lastIndex = idx + w.length;
+      }
+      return -1;
+    }
+    var pos = 0;
+    while ((pos = low.indexOf(w, pos)) !== -1) {
+      if (!isNegatedAt(low, pos)) return pos;
+      pos += w.length;
+    }
+    return -1;
   }
 
   function checkNeed() {
@@ -696,23 +796,25 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
     var unsupportedWords = ["rag", "知识库", "检索增强", "聊天机器人", "聊天 bot", "chatbot", "对话机器人",
       "机器人", "bot", "多轮", "对话", "语音", "视频", "图片", "图像", "翻译", "长文", "小说", "实时",
       "写诗", "摘要", "ppt", "简历", "网页", "游戏", "贪吃蛇", "代码生成", "生成代码", "写代码",
-      "写个", "写一个", "写段", "实现一个", "开发一个", "做一个"];
-    var hitUnsupported = unsupportedWords.filter(function (w) { return low.indexOf(w) !== -1; });
+      "写段代码", "写一段代码", "编写代码"];
+    var hitUnsupported = unsupportedWords.filter(function (w) {
+      return firstNonNegatedIndex(low, w) !== -1;
+    });
     if (hitUnsupported.length) {
       out.className = "need-result bad";
       out.textContent = "不可验证：包含「" + hitUnsupported.join("、") + "」类需求，当前 3 套任务集没有覆盖，不能给出可信推荐。";
       return;
     }
     var rules = [
-      { scene: "qa_v1", words: ["客服", "faq", "退款", "物流", "订单", "售后", "账户", "投诉", "优惠"] },
-      { scene: "copywriting_v1", words: ["文案", "商品", "营销", "种草", "卖点", "标题"] },
-      { scene: "codefix_v1", words: ["代码修复", "修复bug", "修复 bug", "修 bug", "报错", "python", "函数", "断言", "测试用例", "代码"] }
+      { scene: "qa_v1", words: ["客服", "faq", "退款", "物流", "订单", "售后", "账户", "投诉", "优惠", "自动回复"] },
+      { scene: "copywriting_v1", words: ["文案", "商品文案", "商品描述", "product description", "商品", "营销", "种草", "卖点", "标题"] },
+      { scene: "codefix_v1", words: ["代码修复", "修复bug", "修复 bug", "修bug", "修 bug", "修复代码", "修正代码", "改bug", "改 bug", "报错", "修复补丁", "补丁修复", "异常堆栈"] }
     ];
     var matched = null;
     var hitWord = "";
     for (var i = 0; i < rules.length; i++) {
       for (var j = 0; j < rules[i].words.length; j++) {
-        if (low.indexOf(rules[i].words[j]) !== -1) {
+        if (firstNonNegatedIndex(low, rules[i].words[j]) !== -1) {
           matched = rules[i].scene;
           hitWord = rules[i].words[j];
           break;
@@ -734,20 +836,58 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
     var scene = $("pg-scene").value;
     var d = SCENES[scene].defaults;
     $("pg-quality").value = d.quality;
-    $("pg-budget").value = d.budget.toFixed(4);
+    $("pg-budget").value = d.budget.toFixed(5);
     $("pg-latency").value = d.latency;
     $("pg-quality-out").textContent = pct(d.quality / 100);
+    setFieldError($("pg-budget"), "pg-budget-error", "");
+    setFieldError($("pg-latency"), "pg-latency-error", "");
   }
 
-  $("pg-scene").addEventListener("change", function () { applySceneDefaults(); renderRecommendation(); });
-  $("pg-quality").addEventListener("input", renderRecommendation);
-  $("pg-budget").addEventListener("input", renderRecommendation);
-  $("pg-latency").addEventListener("input", renderRecommendation);
-  $("pg-strategy").addEventListener("change", renderRecommendation);
-  $("pg-run").addEventListener("click", renderRecommendation);
+  function enhanceScrollRegions() {
+    var wraps = document.querySelectorAll(".table-wrap");
+    for (var i = 0; i < wraps.length; i++) {
+      var el = wraps[i];
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "region");
+      if (!el.hasAttribute("aria-label")) {
+        var sec = el.closest("section");
+        var h = sec ? sec.querySelector("h2") : null;
+        el.setAttribute("aria-label", (h ? h.textContent.trim() : "数据表") + "（可横向滚动）");
+      }
+    }
+    var pres = document.querySelectorAll("pre");
+    for (var j = 0; j < pres.length; j++) {
+      pres[j].setAttribute("tabindex", "0");
+      pres[j].setAttribute("role", "region");
+      if (!pres[j].hasAttribute("aria-label")) {
+        pres[j].setAttribute("aria-label", "代码块 " + (j + 1) + "（可横向滚动）");
+      }
+    }
+  }
+
+  function liveUpdate(status) {
+    $("pg-status").textContent = status;
+    return renderRecommendation();
+  }
+
+  $("pg-scene").addEventListener("change", function () { applySceneDefaults(); liveUpdate("已切换场景并套用默认门槛。"); });
+  $("pg-quality").addEventListener("input", function () { liveUpdate("已随输入实时更新。"); });
+  $("pg-budget").addEventListener("input", function () { liveUpdate("已随输入实时更新。"); });
+  $("pg-latency").addEventListener("input", function () { liveUpdate("已随输入实时更新。"); });
+  $("pg-strategy").addEventListener("change", function () { liveUpdate("已随策略实时更新。"); });
+  $("pg-run").addEventListener("click", function () {
+    if (renderRecommendation()) {
+      var res = $("pg-result");
+      res.classList.remove("pg-flash");
+      void res.offsetWidth;
+      res.classList.add("pg-flash");
+      $("pg-status").textContent = "已按当前设置重新计算，结果已更新并高亮。";
+    }
+  });
   $("pg-check").addEventListener("click", checkNeed);
   $("pg-need").addEventListener("keydown", function (e) { if (e.key === "Enter") checkNeed(); });
 
+  enhanceScrollRegions();
   applySceneDefaults();
   renderRecommendation();
 })();
