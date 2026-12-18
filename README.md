@@ -41,7 +41,7 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 2026-12-18 朋友试用反馈修复：去掉公开页面上的内部 W 周次术语，改为直白章节名与“数据采集 2026-12-17 / 页面更新 2026-12-18”；需求检查改为保守关键词初筛（统一大小写，明确排除 RAG/知识库/聊天机器人/游戏/写代码，绿色匹配改为蓝色“仅初筛”提示，认不出则提示无法判断）；单一合格模型时明确写“唯一过线、不是成本最低”，并补本地最强 7B 的差距/成本对比与耗时口径提醒。
 2026-12-18 第二轮 10 条反馈修复：需求初筛移除“写个/写段/做一个/实现一个”等通用动词，英文关键词按词边界匹配（`both` 不再命中 `bot`），带否定的“不需要多轮对话”不再误伤，代码修复只认修复/报错线索；单一合格分支读取当前策略（highest_quality 不再写成 cheapest），只和“确实更便宜且未过线”的候选比较，没有更便宜替代品时不再劝换；预算/耗时为空或负数时阻止推荐并标红 `aria-invalid`；成本按显示精度 5 位小数比较、`step=0.00001`，输入页面显示的 ¥0.00306 可通过；点击按钮有状态播报与结果高亮；主页面与 v1 存档的灰色文字加深到对比度 5.49:1、正文链接加下划线、所有横向滚动表格/候选表/代码块可键盘聚焦并带 aria-label。
 2027-04 W3 README FAQ 完成（提前）：README 新增「FAQ / 常见报错」5 条，全部收录真实报错原文（pip 下载超时、AutoDL 学术加速下线、transformers 5.x 兼容、Git SSL 证书、本地无 vLLM 环境）；后续陌生人复现的新报错按原文继续追加。
-2027-07 W4 失败聚类完成（提前）：新增 `scripts/cluster_failures.py` + `docs/failure_modes.md`；基于 `outputs/matrix/run_20261217` 已有 2000 条判分结果（不重新推理、不调用 API），聚出 9 类失败模式（QA 4 / 文案 3 / 代码修复 2），每类 3 条真实例子；失败 1212 条（通过率 39.4%）全部被模式覆盖，脚本内置条数/覆盖校验且重复运行哈希一致。
+2027-07 W4 失败聚类完成（提前，第二版）：`scripts/cluster_failures.py` + `docs/failure_modes.md` 基于 `outputs/matrix/run_20261217` 已有 2000 条判分结果（不重新推理、不调用 API）；把评分检查项与失败归因分层，QA 改为 5 个可重叠维度（去掉 M3 兜底桶、主观项标注“裁判称/裁判认为”并做一致性抽查），代码修复按原题 category 合并为 6 个失败组，文案拆出超长/过短与重叠统计；42 道不同原题例子、每类 3 条，脚本内置覆盖校验且重复运行哈希一致。
 
 ## 仓库结构
 
@@ -70,8 +70,8 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 - `scripts/recommend.py` — 预算×质量×延迟推荐逻辑 v0
 - `scripts/make_report_v2.py` — 从 `matrix_summary.json` + `recommendation.json` 生成 `docs/report_v2.md`
 - `scripts/atlas_cli.py` — 2027-03 W4 统一 CLI（`single` / `matrix` / `report`，一条命令跑完整流程并生成 `cli_manifest.json`）
-- `scripts/cluster_failures.py` — 2027-07 W4 失败聚类脚本（读取已有分数/答案生成失败模式文档；纯标准库，不需要 GPU / API）
-- `docs/failure_modes.md` — 2027-07 W4 Atlas 失败聚类分析（9 类失败模式、模型分布、每类 3 条真实例子、复现与覆盖校验）
+- `scripts/cluster_failures.py` — 2027-07 W4 失败聚类脚本（读取已有分数/答案生成失败分析文档；纯标准库，不需要 GPU / API；内置覆盖校验与确定性例子选择）
+- `docs/failure_modes.md` — 2027-07 W4 Atlas 失败分析（评分检查项触发统计 + QA 5 个可重叠归因维度 + 代码 6 个失败组 + 裁判一致性抽查 + 42 道不同原题例子）
 - `outputs/matrix/run_20261217/` — 5 模型完整运行结果（汇总/指标/推荐 + 每个模型的 `*_answers.jsonl` / `*_scores.jsonl` / `*_score_summary.json` / `model_summary.json`；完整 answers / scores 约 2 MB 已入库，可直接复跑失败聚类和推荐报告）
 - `docs/report_v1.md` — W4 第一份评测报告（表 1 三指标总览 / 表 2 分类别准确率 / 表 3 成本明细 + 图 1 + 图 2）
 - `docs/index.html` — GitHub Pages 首页：评测台 v1.0（交互推荐：选预算 → 推荐模型与理由 + 不可验证需求提示）+ 报告 v2 完整内容（5 模型对比 / 显存 / 推荐 / 敏感性 / QA 六类弱项 / 复现）
@@ -124,7 +124,7 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217
 python scripts/cluster_failures.py --run-dir outputs/matrix/run_20261217 --out docs/failure_modes.md
 ```
 
-读取 `outputs/matrix/run_20261217/<model>/<task>_scores.jsonl` 与 `*_answers.jsonl`，按固定规则聚出 9 类失败模式并生成 `docs/failure_modes.md`；脚本内置条数、无未判分项、失败全覆盖校验，重复运行结果一致。
+读取 `outputs/matrix/run_20261217/<model>/<task>_scores.jsonl` 与 `*_answers.jsonl`，按固定规则生成 `docs/failure_modes.md`：评分检查项触发（文案字数/违禁词/硬性要求、代码断言/运行时异常）与失败归因（QA 5 个可重叠维度、代码 6 个失败组）分层统计；脚本内置条数、无未判分项、失败全覆盖校验，重复运行结果一致。
 
 ## 复现步骤（v0，AutoDL）
 
