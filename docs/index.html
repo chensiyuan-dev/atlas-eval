@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas 评测报告 v2 · 5 模型 × 3 任务集：该用多大模型？</title>
+<title>Atlas 评测台 v1.0 · 交互推荐 + 报告 v2：该用多大模型？</title>
 <meta name="description" content="5 个模型 × 3 套自建任务集、2000 次推理：按质量/成本/延迟门槛，三个场景唯一过线的都是 DeepSeek-V3 API；本地 7B AWQ 最强但未过质量线。">
 <style>
   :root{
@@ -141,8 +141,53 @@
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px}
   .foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
 
+  /* 交互推荐 v1.0 */
+  .playground-card{padding:18px 20px}
+  .form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;align-items:end}
+  .field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#334155}
+  .field label{font-weight:600}
+  .field input[type="number"],.field select,.field input[type="text"]{
+    font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;
+    background:#fff;color:var(--ink);width:100%;
+  }
+  .field input[type="range"]{width:100%;accent-color:var(--blue)}
+  .field output{font-weight:700;color:var(--blue);font-size:13px}
+  .field .hint{font-size:11.5px;color:var(--muted);line-height:1.4}
+  .btn{
+    font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--blue);
+    border:0;border-radius:9px;padding:10px 16px;cursor:pointer;
+  }
+  .btn:hover{filter:brightness(.95)}
+  .btn.ghost{background:#fff;color:var(--blue);border:1px solid #bfdbfe}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .pg-result{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;padding:14px 16px}
+  .pg-result.ok{border-color:#99f6e4;background:#f0fdfa}
+  .pg-result.warn{border-color:#fcd34d;background:#fffbeb}
+  .pg-result h3{margin:0 0 4px;font-size:16px}
+  .pg-result p{margin:4px 0;font-size:13.5px}
+  .pg-meta{color:#334155;font-size:13px}
+  .pg-badge{
+    display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;
+    padding:2px 9px;margin-right:6px;background:#e0ecff;color:#1d4ed8;
+  }
+  .pg-badge.bad{background:#fee2e2;color:#b91c1c}
+  .pg-badge.good{background:#ccfbf1;color:#0f766e}
+  .pg-candidates{margin-top:10px;width:100%;font-size:12.5px}
+  .pg-candidates table{min-width:0;font-size:12.5px}
+  .pg-candidates th,.pg-candidates td{padding:6px 8px}
+  .unverifiable{margin-top:14px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:13px 16px;font-size:13.5px}
+  .unverifiable h3{margin:0 0 4px;font-size:14.5px;color:#92400e}
+  .unverifiable .need-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+  .unverifiable .need-row input{flex:1 1 260px;font:inherit;font-size:13px;padding:8px 10px;border:1px solid #fcd34d;border-radius:8px;background:#fff}
+  .need-result{margin:8px 0 0;font-weight:600}
+  .need-result.bad{color:#b45309}
+  .need-result.good{color:var(--teal)}
+
   /* 手机 */
   @media (max-width:720px){
+    .form-grid{grid-template-columns:1fr}
+    .playground-card{padding:14px}
+    .pg-candidates{overflow-x:auto}
     .hero{padding:24px 0 12px}
     .lede{margin-bottom:16px}
     .qac-item{grid-template-columns:50px 1fr;gap:10px;padding:12px 14px}
@@ -167,26 +212,26 @@
 
 <div class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top">Atlas 评测报告 v2</a>
+    <a class="brand" href="#top">Atlas 评测台 v1.0</a>
     <nav>
+      <a href="#playground">交互推荐</a>
       <a href="#setup">测试设置</a>
       <a href="#models">5 模型对比</a>
-      <a href="#vram">显存</a>
       <a href="#recommend">推荐结论</a>
       <a href="#sensitivity">敏感性</a>
       <a href="#qa-cats">六类弱项</a>
       <a href="#conclusion">结论与局限</a>
       <a href="#repro">复现</a>
-      <a class="archive" href="report_v1.html">v1 存档</a>
+      <a class="archive" href="report_v1.html">v1 报告存档</a>
     </nav>
   </div>
 </div>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">ATLAS 评测台 · 报告 v2 · 2027-02 W3/W4 · 2026-12-17</p>
+    <p class="eyebrow">ATLAS 评测台 v1.0 · 交互推荐 + 报告 v2 · 2027-05 W2 提前完成 · 2026-12-18</p>
     <h1>同一个任务，该用多大模型？</h1>
-    <p class="lede">5 个模型 × 3 套任务集 = 2000 次推理。把「质量—成本—延迟」做成可复算的推荐逻辑 v0。</p>
+    <p class="lede">5 个模型 × 3 套任务集 = 2000 次推理。先调预算/质量/延迟看实时推荐，再看完整评测报告。</p>
 
     <div class="qac">
       <div class="qac-item">
@@ -214,6 +259,63 @@
 </header>
 
 <main class="wrap">
+
+  <section id="playground">
+    <h2><span class="h2-num">00</span>交互推荐（v1.0）：选预算，出模型和理由</h2>
+    <p class="sec-note">数据来自 5 模型 × 3 任务集实测（<code>matrix_summary.json</code>）。先调质量 / 单条成本 / 平均耗时上限，再点“生成推荐”。</p>
+    <div class="card playground-card">
+      <div class="form-grid">
+        <div class="field">
+          <label for="pg-scene">场景</label>
+          <select id="pg-scene">
+            <option value="qa_v1">客服 FAQ 自动回复（200 条）</option>
+            <option value="copywriting_v1">商品文案批量生产（100 条）</option>
+            <option value="codefix_v1">研发代码修复助手（100 条）</option>
+          </select>
+          <span class="hint">只覆盖已测的 3 类任务；未覆盖的需求不可验证。</span>
+        </div>
+        <div class="field">
+          <label for="pg-quality">最低质量阈值：<output id="pg-quality-out">50.0%</output></label>
+          <input id="pg-quality" type="range" min="0" max="100" step="1" value="50">
+          <span class="hint">质量 = 该任务集实测准确率；拖动会实时改变结果。</span>
+        </div>
+        <div class="field">
+          <label for="pg-budget">单条成本上限（元）</label>
+          <input id="pg-budget" type="number" min="0" step="0.0001" value="0.0050">
+          <span class="hint">按单条推理估算成本，不含下载/装环境/人工。</span>
+        </div>
+        <div class="field">
+          <label for="pg-latency">平均耗时上限（ms）</label>
+          <input id="pg-latency" type="number" min="0" step="100" value="5000">
+          <span class="hint">本地为离线批处理摊薄，不是在线 P95。</span>
+        </div>
+        <div class="field">
+          <label for="pg-strategy">选择策略</label>
+          <select id="pg-strategy">
+            <option value="cheapest">够用且最便宜（cheapest）</option>
+            <option value="highest_quality">质量优先（highest_quality）</option>
+          </select>
+          <span class="hint">先过三项硬门槛，再在合格模型里按策略选。</span>
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <button id="pg-run" class="btn" type="button">生成推荐</button>
+        </div>
+      </div>
+
+      <div id="pg-result" class="pg-result" aria-live="polite"></div>
+
+      <div class="unverifiable" id="pg-unverifiable">
+        <h3>不可验证需求提示</h3>
+        <p>本页只对 <strong>客服 FAQ、商品文案、代码修复</strong> 三类已测任务负责；多轮对话、长文写作、实时语音、图片/视频生成、机器翻译等没有对应任务集，<strong>不能证明有效，也不会给推荐</strong>。</p>
+        <div class="need-row">
+          <input id="pg-need" type="text" placeholder="输入你的需求，例如：帮我写多轮销售话术">
+          <button id="pg-check" class="btn ghost" type="button">检查我的需求</button>
+        </div>
+        <p id="pg-need-result" class="need-result"></p>
+      </div>
+    </div>
+  </section>
 
   <section id="setup">
     <h2><span class="h2-num">01</span>测试设置</h2>
@@ -404,7 +506,7 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
 
 <footer>
   <div class="wrap">
-    <span>Atlas · 模型评测与选型 · 报告 v2.0 · 更新：2026-12-17（2027-02 W3/W4 提前完成）</span>
+    <span>Atlas · 模型评测与选型 · v1.0 · 更新：2026-12-18（2027-05 W2 提前完成）</span>
     <span class="foot-links">
       <a href="https://github.com/chensiyuan-dev/atlas-eval">GitHub 仓库</a>
       <a href="https://github.com/chensiyuan-dev/atlas-eval/blob/main/docs/report_v2.md">报告 v2 Markdown</a>
@@ -413,6 +515,211 @@ python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217</pre>
     </span>
   </div>
 </footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // 数据源：outputs/matrix/run_20261217/matrix_summary.json（5 模型 × 3 任务集，2000 次推理）
+  var MODELS = {
+    "deepseek-chat": {
+      name: "DeepSeek-V3 (API: deepseek-chat)", provider: "api", quant: "API",
+      tasksets: {
+        qa_v1: { accuracy: 0.74, cost: 0.003064, latency: 3440.6 },
+        copywriting_v1: { accuracy: 0.92, cost: 0.000817, latency: 888.2 },
+        codefix_v1: { accuracy: 0.92, cost: 0.000404, latency: 636.8 }
+      }
+    },
+    "qwen25-05b": {
+      name: "Qwen2.5-0.5B-Instruct (bf16)", provider: "vllm", quant: "bf16",
+      tasksets: {
+        qa_v1: { accuracy: 0.145, cost: 0.000925, latency: 515.5 },
+        copywriting_v1: { accuracy: 0.05, cost: 0.000052, latency: 29.1 },
+        codefix_v1: { accuracy: 0.33, cost: 0.000033, latency: 18.3 }
+      }
+    },
+    "qwen25-15b-awq": {
+      name: "Qwen2.5-1.5B-Instruct-AWQ (int4)", provider: "vllm", quant: "AWQ-int4",
+      tasksets: {
+        qa_v1: { accuracy: 0.15, cost: 0.000709, latency: 395.3 },
+        copywriting_v1: { accuracy: 0.02, cost: 0.000066, latency: 36.9 },
+        codefix_v1: { accuracy: 0.34, cost: 0.000034, latency: 19.0 }
+      }
+    },
+    "qwen25-3b-awq": {
+      name: "Qwen2.5-3B-Instruct-AWQ (int4)", provider: "vllm", quant: "AWQ-int4",
+      tasksets: {
+        qa_v1: { accuracy: 0.265, cost: 0.000061, latency: 33.6 },
+        copywriting_v1: { accuracy: 0.25, cost: 0.000071, latency: 39.3 },
+        codefix_v1: { accuracy: 0.6, cost: 0.000073, latency: 40.6 }
+      }
+    },
+    "qwen25-7b-awq": {
+      name: "Qwen2.5-7B-Instruct-AWQ (int4)", provider: "vllm", quant: "AWQ-int4",
+      tasksets: {
+        qa_v1: { accuracy: 0.37, cost: 0.000088, latency: 49.0 },
+        copywriting_v1: { accuracy: 0.43, cost: 0.000071, latency: 39.6 },
+        codefix_v1: { accuracy: 0.68, cost: 0.00005, latency: 27.9 }
+      }
+    }
+  };
+
+  var SCENES = {
+    qa_v1: { name: "客服 FAQ 自动回复", defaults: { quality: 50, budget: 0.005, latency: 5000 } },
+    copywriting_v1: { name: "商品文案批量生产", defaults: { quality: 65, budget: 0.01, latency: 3000 } },
+    codefix_v1: { name: "研发代码修复助手", defaults: { quality: 70, budget: 0.02, latency: 5000 } }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function pct(x) { return (x * 100).toFixed(1) + "%"; }
+  function money(x) { return "¥" + Number(x).toFixed(5); }
+  function ms(x) { return Math.round(x) + " ms"; }
+  function roundPct(x) { return (Math.round(x * 1000) / 10).toFixed(1); }
+
+  function readState() {
+    var scene = $("pg-scene").value;
+    return {
+      scene: scene,
+      quality: Number($("pg-quality").value) / 100,
+      budget: Number($("pg-budget").value),
+      latency: Number($("pg-latency").value),
+      strategy: $("pg-strategy").value
+    };
+  }
+
+  function gateReasons(row, st) {
+    var reasons = [];
+    if (!(row.accuracy >= st.quality)) reasons.push("质量未达");
+    if (!(row.cost <= st.budget)) reasons.push("成本超预算");
+    if (!(row.latency <= st.latency)) reasons.push("耗时超上限");
+    return reasons;
+  }
+
+  function renderRecommendation() {
+    var st = readState();
+    var sceneInfo = SCENES[st.scene];
+    $("pg-quality-out").textContent = pct(st.quality);
+
+    var rows = Object.keys(MODELS).map(function (key) {
+      var m = MODELS[key];
+      var t = m.tasksets[st.scene];
+      return {
+        key: key, name: m.name, provider: m.provider, quant: m.quant,
+        accuracy: t.accuracy, cost: t.cost, latency: t.latency,
+        failures: gateReasons(t, st)
+      };
+    });
+
+    var feasible = rows.filter(function (r) { return r.failures.length === 0; });
+    var chosen = null;
+    if (feasible.length) {
+      feasible.sort(function (a, b) {
+        if (st.strategy === "highest_quality") {
+          return (b.accuracy - a.accuracy) || (a.cost - b.cost);
+        }
+        return (a.cost - b.cost) || (b.accuracy - a.accuracy);
+      });
+      chosen = feasible[0];
+    }
+
+    var result = $("pg-result");
+    result.className = "pg-result " + (chosen ? "ok" : "warn");
+    var html = "";
+
+    if (chosen) {
+      var strategyName = st.strategy === "cheapest" ? "够用且最便宜（cheapest）" : "质量优先（highest_quality）";
+      html += '<h3><span class="pg-badge good">ok</span>推荐：' + chosen.name + "</h3>";
+      html += '<p class="pg-meta">场景：' + sceneInfo.name + " ｜ 质量 " + pct(chosen.accuracy) +
+              " ｜ 单条 " + money(chosen.cost) + " ｜ 平均 " + ms(chosen.latency) + "</p>";
+      html += "<p>在 " + feasible.length + " 个通过三项门槛的模型中，按 " + strategyName + " 选中；" +
+              "你的门槛是：质量 ≥ " + pct(st.quality) + "、单条 ≤ ¥" + Number(st.budget).toFixed(4) +
+              "、平均耗时 ≤ " + Math.round(st.latency) + " ms。</p>";
+    } else {
+      var closest = rows.slice().sort(function (a, b) {
+        function deficit(r) {
+          var d = 0;
+          if (r.accuracy < st.quality) d += (st.quality - r.accuracy) / Math.max(st.quality, 0.01);
+          if (r.cost > st.budget) d += (r.cost - st.budget) / Math.max(st.budget, 1e-6);
+          if (r.latency > st.latency) d += (r.latency - st.latency) / Math.max(st.latency, 1);
+          return d;
+        }
+        return deficit(a) - deficit(b);
+      })[0];
+      html += '<h3><span class="pg-badge bad">no_feasible_model</span>当前门槛下没有模型全部达标，不硬推</h3>';
+      html += "<p>最接近的候选是 <strong>" + closest.name + "</strong>：质量 " + pct(closest.accuracy) +
+              "、单条 " + money(closest.cost) + "、平均 " + ms(closest.latency) +
+              "。可以放宽质量线/预算/耗时，或改用人工复核兜底。</p>";
+    }
+
+    html += '<div class="pg-candidates"><table><thead><tr><th>模型</th><th class="num">质量</th><th class="num">单条成本</th><th class="num">平均耗时</th><th>门槛检查</th></tr></thead><tbody>';
+    rows.slice().sort(function (a, b) { return b.accuracy - a.accuracy; }).forEach(function (r) {
+      html += "<tr><td>" + r.name + '</td><td class="num">' + pct(r.accuracy) +
+              '</td><td class="num">' + money(r.cost) + '</td><td class="num">' + ms(r.latency) +
+              "</td><td>" + (r.failures.length ? r.failures.join("、") : "达标") + "</td></tr>";
+    });
+    html += "</tbody></table></div>";
+    result.innerHTML = html;
+  }
+
+  function checkNeed() {
+    var raw = $("pg-need").value.trim();
+    var out = $("pg-need-result");
+    out.className = "need-result";
+    if (!raw) {
+      out.textContent = "先输入一句你的需求，我再判断是否在已测范围内。";
+      return;
+    }
+    var unsupportedWords = ["多轮", "语音", "视频", "图片", "图像", "翻译", "长文", "小说", "实时",
+      "写诗", "摘要", "PPT", "简历", "网页", "代码生成", "写代码", "生成代码"];
+    var hitUnsupported = unsupportedWords.filter(function (w) { return raw.indexOf(w) !== -1; });
+    if (hitUnsupported.length) {
+      out.className = "need-result bad";
+      out.textContent = "不可验证：包含「" + hitUnsupported.join("、") + "」类需求，当前 3 套任务集没有覆盖，不能给出可信推荐。";
+      return;
+    }
+    var rules = [
+      { scene: "qa_v1", words: ["客服", "FAQ", "faq", "退款", "物流", "订单", "售后", "账户", "投诉", "优惠"] },
+      { scene: "copywriting_v1", words: ["文案", "商品", "营销", "种草", "卖点", "标题"] },
+      { scene: "codefix_v1", words: ["代码修复", "修复bug", "修复 bug", "修 bug", "报错", "python", "函数", "断言", "测试用例", "代码"] }
+    ];
+    var matched = null;
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i].words.some(function (w) { return raw.indexOf(w) !== -1; })) {
+        matched = rules[i].scene;
+        break;
+      }
+    }
+    if (!matched) {
+      out.className = "need-result bad";
+      out.textContent = "不可验证：当前任务集未覆盖这类需求，不能给出可信推荐。";
+      return;
+    }
+    out.className = "need-result good";
+    out.textContent = "初步匹配到「" + SCENES[matched].name + "」场景；请确认需求与已测任务集同类（单轮、固定任务），再在上方选择该场景生成推荐。";
+  }
+
+  function applySceneDefaults() {
+    var scene = $("pg-scene").value;
+    var d = SCENES[scene].defaults;
+    $("pg-quality").value = d.quality;
+    $("pg-budget").value = d.budget.toFixed(4);
+    $("pg-latency").value = d.latency;
+    $("pg-quality-out").textContent = pct(d.quality / 100);
+  }
+
+  $("pg-scene").addEventListener("change", function () { applySceneDefaults(); renderRecommendation(); });
+  $("pg-quality").addEventListener("input", renderRecommendation);
+  $("pg-budget").addEventListener("input", renderRecommendation);
+  $("pg-latency").addEventListener("input", renderRecommendation);
+  $("pg-strategy").addEventListener("change", renderRecommendation);
+  $("pg-run").addEventListener("click", renderRecommendation);
+  $("pg-check").addEventListener("click", checkNeed);
+  $("pg-need").addEventListener("keydown", function (e) { if (e.key === "Enter") checkNeed(); });
+
+  applySceneDefaults();
+  renderRecommendation();
+})();
+</script>
 
 </body>
 </html>

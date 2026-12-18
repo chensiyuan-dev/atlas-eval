@@ -37,6 +37,7 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 2027-03 W3 初稿完成（提前）：OSPP 申请书初稿 `docs/ospp_application_ianvs.md`✔（按首选 KubeEdge-Ianvs 2698a0025 起草：操作步骤 + 导师邮件模板 + 个人陈述 + 技术方案 + 4 个月时间表 + 风险与检查清单；2027 项目发布后需复核并请老师/学长审阅 ≥1 条意见）。
 2027-03 W4 CLI 完成（提前）：新增统一 CLI `scripts/atlas_cli.py`✔（`single` 单任务集 / `matrix` 多模型矩阵 / `report` 由已有汇总重出报告；一条命令串起推理→判分→推荐→报告，并生成 `cli_manifest.json` 记录版本、seed、每步命令及输入/输出 sha256；本地已离线冒烟验证）。W4 的 OSPP 提交待 2027 官方开放，剪作品顺延寒假。
 2027-03 W1 顺延至寒假：确认是否已进组；未进组则联系 2 位老师（附仓库链接），已进组则接第一个小任务并确认组会/对接人。
+2027-05 W2 评测台 v1.0 交互功能完成（提前）：`docs/index.html` 新增“交互推荐”区——选场景、拖质量阈值、填单条预算/耗时上限、选 cheapest/highest_quality，实时给出推荐模型与理由；无模型过线时输出 `no_feasible_model` 不硬推；新增“不可验证需求”提示与需求检查（多轮对话、长视频/图片等未覆盖需求明确拒绝推荐）。已用 Edge CDP 验证默认推荐、预算收紧无解、文案场景放宽到 40% 选 7B AWQ、不可验证需求拦截、390px 手机端无横向溢出。剩余验收：找 3 人试用收集反馈。
 
 ## 仓库结构
 
@@ -67,7 +68,7 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 - `scripts/atlas_cli.py` — 2027-03 W4 统一 CLI（`single` / `matrix` / `report`，一条命令跑完整流程并生成 `cli_manifest.json`）
 - `outputs/matrix/run_20261217/` — 5 模型汇总/指标/推荐结果（`matrix_summary.json`、`recommendation.json`、`config_snapshot.json` 与每模型 `model_summary.json` / `*_metrics.json` / `*_score_summary.json`）；完整 answers / scores 与裁判缓存（约 2.3MB）保存在本地项目目录，可按上方命令复现
 - `docs/report_v1.md` — W4 第一份评测报告（表 1 三指标总览 / 表 2 分类别准确率 / 表 3 成本明细 + 图 1 + 图 2）
-- `docs/index.html` — GitHub Pages 首页：报告 v2 静态网页（首屏 问题—做法—结论 + 5 模型对比 / 显存 / 推荐 / 敏感性 / QA 六类弱项）
+- `docs/index.html` — GitHub Pages 首页：评测台 v1.0（交互推荐：选预算 → 推荐模型与理由 + 不可验证需求提示）+ 报告 v2 完整内容（5 模型对比 / 显存 / 推荐 / 敏感性 / QA 六类弱项 / 复现）
 - `docs/report_v1.html` — 报告 v1 原始网页存档（可从 v2 页面顶部「v1 存档」进入）
 - `docs/assets/report_v1_category_accuracy.svg` — 图 1 分类别准确率柱状图
 - `docs/assets/report_v1_cost_latency.svg` — 图 2 单次评测成本与耗时拆解（数据来自 `metrics.json`）
