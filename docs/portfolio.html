@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陈思源 · Atlas 评测作品集</title>
-<meta name="description" content="Atlas 是一个自建 AI 应用评测项目：用 5 个模型 × 3 套任务集、2000 次推理，回答客服、文案、代码修复场景该用多大模型。">
+<meta name="description" content="Atlas：400 条自建任务 × 5 个模型 = 2000 次推理，用统一口径回答客服、文案、代码修复场景该用多大模型。">
+<meta property="og:title" content="陈思源 · Atlas 评测作品集">
+<meta property="og:description" content="400 条自建任务、2000 次推理：把质量、成本、延迟放在同一套可复现流程里，回答业务场景该用多大模型。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chensiyuan-dev.github.io/atlas-eval/portfolio.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="陈思源 · Atlas 评测作品集">
+<meta name="twitter:description" content="400 条自建任务、2000 次推理：把质量、成本、延迟放在同一套可复现流程里。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#f5f7fa;
@@ -15,7 +23,6 @@
     --blue:#1d4ed8;
     --blue-soft:#eff6ff;
     --teal:#0f766e;
-    --amber:#a16207;
     --shadow:0 10px 30px rgba(15,23,42,.06);
   }
   *{box-sizing:border-box}
@@ -38,7 +45,7 @@
   /* 顶部导航：sticky，不用 fixed */
   .topbar{
     position:sticky;top:0;z-index:20;
-    background:rgba(245,247,250,.88);
+    background:rgba(245,247,250,.9);
     backdrop-filter:saturate(180%) blur(10px);
     border-bottom:1px solid rgba(223,230,239,.85);
   }
@@ -58,135 +65,163 @@
   .topnav a{color:var(--muted);text-decoration:none}
   .topnav a:hover{color:var(--blue)}
 
-  /* 首屏 */
-  .hero{padding:54px 0 26px}
+  /* 首屏：压缩高度，保证 1366×768 和手机首屏能看到主按钮 */
+  .hero{padding:34px 0 20px}
   .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;
     color:var(--blue);font-size:12.5px;font-weight:700;letter-spacing:.05em;
   }
   .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
   h1{
-    margin:0;max-width:820px;
-    font-size:clamp(34px,6vw,58px);line-height:1.14;letter-spacing:-.025em;
+    margin:0;max-width:900px;
+    font-size:clamp(30px,4.4vw,46px);line-height:1.18;letter-spacing:-.022em;
+    text-wrap:balance;
   }
   h1 em{font-style:normal;color:var(--blue)}
+  .nowrap{white-space:nowrap}
   .lede{
-    margin:18px 0 0;max-width:720px;
-    color:var(--muted);font-size:16.5px;
+    margin:14px 0 0;max-width:760px;
+    color:var(--muted);font-size:15.5px;
   }
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .chip{
-    display:inline-flex;align-items:center;gap:7px;
-    padding:5px 11px;border:1px solid var(--line);border-radius:999px;
-    background:rgba(255,255,255,.72);color:#334155;font-size:12.5px;font-weight:600;
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:44px;padding:0 18px;border-radius:11px;
+    font-size:14px;font-weight:750;text-decoration:none;
+    transition:background .16s ease,transform .16s ease,border-color .16s ease;
   }
-  .chip-dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
-
-  /* 数字条 */
-  .stats{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
-    margin:34px 0 10px;
-  }
-  .stat{
-    background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:14px;
-    padding:16px 18px;
-  }
-  .stat b{display:block;font-size:26px;line-height:1.2;letter-spacing:-.02em}
-  .stat span{display:block;margin-top:4px;color:var(--muted);font-size:12.5px}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(29,78,216,.18)}
+  .btn-primary:hover{background:#1e40af}
+  .btn-secondary{background:rgba(255,255,255,.86);color:var(--ink);border:1px solid var(--line)}
+  .btn-secondary:hover{border-color:#bfdbfe;background:#fff}
+  .hero-note{margin:10px 0 0;color:#64748b;font-size:12.5px}
 
   /* 通用区块 */
-  section{padding:42px 0 4px}
+  section{padding:38px 0 4px;scroll-margin-top:84px}
   .section-head{margin-bottom:18px}
   .section-kicker{margin:0 0 5px;color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
-  h2{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.3;letter-spacing:-.01em}
-  .section-note{margin:7px 0 0;color:var(--muted);font-size:14px;max-width:720px}
+  h2{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+  .section-note{margin:7px 0 0;color:var(--muted);font-size:14px;max-width:740px}
+  h3{text-wrap:balance}
 
-  /* 三个入口 */
-  .entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  /* 入口 */
+  .entry-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:16px}
   .entry{
-    position:relative;display:flex;flex-direction:column;min-height:250px;
-    background:var(--card);border:1px solid var(--line);border-radius:18px;
-    padding:22px;box-shadow:var(--shadow);
-    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+    display:flex;flex-direction:column;background:var(--card);
+    border:1px solid var(--line);border-radius:18px;padding:22px;
+    box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
   }
   .entry:hover{transform:translateY(-3px);border-color:#bfdbfe;box-shadow:0 16px 38px rgba(15,23,42,.09)}
   .entry.primary{border-color:#bfdbfe;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%)}
   .entry-icon{
     width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-    background:var(--blue-soft);color:var(--blue);margin-bottom:16px;
+    background:var(--blue-soft);color:var(--blue);margin-bottom:14px;
   }
   .entry-icon svg{width:21px;height:21px;display:block}
-  .entry h3{margin:0 0 7px;font-size:18px;letter-spacing:-.01em}
-  .entry p{margin:0 0 20px;color:var(--muted);font-size:13.5px;flex:1}
+  .entry h3{margin:0 0 7px;font-size:19px;letter-spacing:-.01em}
+  .entry p{margin:0 0 18px;color:var(--muted);font-size:13.5px;flex:1}
   .entry-link{
     display:inline-flex;align-items:center;justify-content:center;gap:7px;
     min-height:42px;padding:0 14px;border-radius:10px;
-    background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;
+    background:var(--ink);color:#fff;font-size:13.5px;font-weight:750;text-decoration:none;
   }
   .entry-link:hover{background:#1e293b}
   .entry.primary .entry-link{background:var(--blue)}
   .entry.primary .entry-link:hover{background:#1e40af}
   .entry-link.secondary{background:#eef2f7;color:var(--ink);border:1px solid var(--line)}
   .entry-link.secondary:hover{background:#e2e8f0}
-  .entry.disabled{background:#f8fafc;box-shadow:none}
-  .entry.disabled:hover{transform:none;border-color:var(--line);box-shadow:none}
-  .entry.disabled .entry-icon{background:#eef2f7;color:#64748b}
-  .entry.disabled .entry-link{background:#e2e8f0;color:#475569;cursor:not-allowed}
-  .entry-sub{margin-top:10px;color:var(--muted);font-size:12.5px}
+  .entry-sub{margin:10px 0 0;color:var(--muted);font-size:12.5px}
   .entry-sub a{color:var(--blue)}
+
+  /* 视频占位：紧凑状态条，不用整张灰卡占版面 */
+  .video-strip{
+    margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:13px 16px;border:1px dashed #cbd5e1;border-radius:13px;
+    background:rgba(255,255,255,.66);color:var(--muted);font-size:13px;
+  }
+  .video-status{display:flex;align-items:center;gap:9px;min-width:0}
+  .video-dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;flex:0 0 auto}
+  .video-strip a{font-weight:700;white-space:nowrap}
+  .video-strip.ready{border-style:solid;border-color:#99f6e4;background:#f0fdfa}
+  .video-strip.ready .video-dot{background:var(--teal)}
+
+  /* 数字条：移到入口之后 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .stat{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:24px;line-height:1.2;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:4px;color:var(--muted);font-size:12.5px}
 
   /* 项目说明 */
   .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
-  .panel{
-    background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:16px;padding:20px 22px;
-  }
+  .panel{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
   .panel h3{margin:0 0 10px;font-size:16px}
   .panel p{margin:0;color:var(--muted);font-size:14px}
   .check-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:9px}
   .check-list li{display:flex;gap:9px;color:#334155;font-size:13.5px}
   .check-list li::before{content:"✓";color:var(--teal);font-weight:800;flex:0 0 auto}
-  .quote{
-    margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--blue);
-    background:var(--blue-soft);border-radius:0 10px 10px 0;color:#1e3a8a;font-size:13.5px;
-  }
+  .quote{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;color:#1e3a8a;font-size:13.5px}
 
-  /* 结论表 */
-  .result-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  /* 结论：桌面表格，手机纵向卡片 */
+  .result-table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
   table{width:100%;border-collapse:collapse;min-width:620px}
   th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:13.5px}
   th{background:#f8fafc;color:#334155;font-size:12px;letter-spacing:.03em}
   td:last-child,th:last-child{text-align:right}
   tr:last-child td{border-bottom:0}
-  .tag{
-    display:inline-block;padding:2px 8px;border-radius:999px;
-    background:#ccfbf1;color:#115e59;font-size:12px;font-weight:700;
-  }
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;background:#ccfbf1;color:#115e59;font-size:12px;font-weight:700}
+  .result-cards{display:none;gap:12px}
+  .result-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .result-card .scene{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .result-card .pick{font-size:18px;font-weight:800;margin:0 0 8px;color:var(--ink)}
+  .result-card .quality{display:inline-block;padding:3px 9px;border-radius:999px;background:#ccfbf1;color:#115e59;font-weight:750;font-size:12.5px;margin-bottom:9px}
+  .result-card .meta{margin:0;color:var(--muted);font-size:12.5px}
+  .result-note{margin:12px 0 0;color:var(--muted);font-size:12.5px}
 
-  footer{
-    margin-top:46px;padding:24px 0 34px;border-top:1px solid var(--line);
-    color:var(--muted);font-size:12.5px;
+  /* 关于我 */
+  .about-me{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
+  .about-me p{margin:0 0 11px;color:#334155;font-size:14px}
+  .about-me p:last-child{margin-bottom:0}
+  .contact-box{background:var(--ink);color:#e2e8f0;border-radius:16px;padding:20px 22px}
+  .contact-box h3{margin:0 0 8px;color:#fff;font-size:16px}
+  .contact-box p{margin:0 0 14px;color:#cbd5e1;font-size:13.5px}
+  .contact-links{display:grid;gap:9px}
+  .contact-links a{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);
+    color:#fff;text-decoration:none;font-size:13.5px;font-weight:650;
   }
+  .contact-links a:hover{background:rgba(255,255,255,.14)}
+
+  footer{margin-top:42px;padding:22px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-  @media (max-width:860px){
+  @media (max-width:820px){
+    .entry-grid,.about-grid,.about-me{grid-template-columns:1fr}
     .stats{grid-template-columns:repeat(2,1fr)}
-    .entry-grid{grid-template-columns:1fr}
-    .about-grid{grid-template-columns:1fr}
-    .entry{min-height:auto}
+  }
+  @media (max-width:700px){
+    .result-table-wrap{display:none}
+    .result-cards{display:grid}
   }
   @media (max-width:560px){
     .wrap{padding:0 16px}
-    .topbar-inner{padding:0 16px;align-items:flex-start;flex-direction:column;gap:4px;padding-top:10px;padding-bottom:8px}
-    .topnav{gap:12px}
-    .hero{padding-top:36px}
+    .topbar-inner{padding:8px 16px;align-items:flex-start;flex-direction:column;gap:3px}
+    .topnav{gap:13px}
+    .hero{padding:26px 0 14px}
+    .lede{font-size:14.5px}
+    .hero-actions{gap:10px}
+    .btn{flex:1 1 auto;padding:0 14px}
+    .video-strip{align-items:flex-start;flex-direction:column;gap:4px}
     .stats{gap:10px}
-    .stat{padding:13px 14px}
-    .stat b{font-size:22px}
+    .stat{padding:12px 13px}
+    .stat b{font-size:21px}
+    section{padding-top:32px;scroll-margin-top:96px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .entry{transition:none}
-    .entry:hover{transform:none}
+    .entry,.btn{transition:none}
+    .entry:hover,.btn:hover{transform:none}
   }
 </style>
 </head>
@@ -198,9 +233,10 @@
       <span>陈思源 · Atlas 评测</span>
     </a>
     <nav class="topnav" aria-label="页面导航">
-      <a href="#entries">三个入口</a>
-      <a href="#about">项目说明</a>
-      <a href="#result">选型结论</a>
+      <a href="#entries">入口</a>
+      <a href="#about">项目</a>
+      <a href="#result">结论</a>
+      <a href="#contact">关于我</a>
     </nav>
   </div>
 </header>
@@ -208,60 +244,54 @@
 <main class="wrap">
   <section class="hero" aria-labelledby="hero-title">
     <p class="eyebrow">AI 应用评测 · 可复现基线</p>
-    <h1 id="hero-title">用 <em>2000 条真实样本</em>，回答“该用多大模型”。</h1>
+    <h1 id="hero-title">用 <em><span class="nowrap">400 条自建任务</span>、<span class="nowrap">2000 次推理</span></em>，<span class="nowrap">回答“该用多大模型”</span>。</h1>
     <p class="lede">
       Atlas 是我自建的模型选型评测项目：把客服问答、商品文案、代码修复放进同一套可复现流程，
-      同时看质量、成本和延迟，最后给出能落地的推荐，而不是只看跑分。
+      同时看质量、成本和延迟，给出能落地的推荐，而不是只看跑分。
     </p>
-    <div class="hero-meta">
-      <span class="chip"><span class="chip-dot" aria-hidden="true"></span>5 个模型 × 3 套任务集</span>
-      <span class="chip">数据运行 2026-12-17</span>
-      <span class="chip">入口页初稿 · 2026-12-18</span>
-    </div>
-
-    <div class="stats" aria-label="项目关键数字">
-      <div class="stat"><b>5</b><span>模型（4 个本地 + 1 个 API）</span></div>
-      <div class="stat"><b>3</b><span>自建任务集：QA / 文案 / 代码</span></div>
-      <div class="stat"><b>2000</b><span>次统一口径推理</span></div>
-      <div class="stat"><b>39.4%</b><span>整体加权通过率</span></div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="./index.html">先看 2 分钟结论 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary" href="https://github.com/chensiyuan-dev/atlas-eval" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
   <section id="entries" aria-labelledby="entries-title">
     <div class="section-head">
       <p class="section-kicker">Start here</p>
-      <h2 id="entries-title">三个入口</h2>
-      <p class="section-note">先看仓库，再看报告；演示视频录制完成后更新第三个入口即可。</p>
+      <h2 id="entries-title">先看结论，再看实现</h2>
+      <p class="section-note">报告里有 5 个模型的对比、三场景推荐和可调门槛的交互评测台；想复现或读代码再去仓库。</p>
     </div>
     <div class="entry-grid">
-      <article class="entry primary">
-        <div class="entry-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7"/><path d="M15 21v-3.4a3 3 0 0 0-.9-2.4c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 18.9 5a4.8 4.8 0 0 0-.1-3.6s-1.2-.4-4 1.5a13.8 13.8 0 0 0-7.2 0C4.8.9 3.6 1.3 3.6 1.3A4.8 4.8 0 0 0 3.5 5 5.2 5.2 0 0 0 2 8.5c0 5.2 3.2 6.4 6.2 6.7A3 3 0 0 0 7.3 17V21"/></svg>
-        </div>
-        <h3>GitHub 仓库</h3>
-        <p>任务集、判分器、推理与推荐脚本、原始运行结果和复现命令都在这里。</p>
-        <a class="entry-link" href="https://github.com/chensiyuan-dev/atlas-eval" target="_blank" rel="noopener noreferrer">打开 GitHub 仓库 <span aria-hidden="true">↗</span></a>
-      </article>
-
       <article class="entry primary">
         <div class="entry-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/></svg>
         </div>
         <h3>评测报告 + 交互推荐</h3>
-        <p>5 个模型的对比、显存与成本、三场景推荐，以及可自己调门槛的评测台。</p>
+        <p>5 个模型的对比、显存与成本、三场景推荐，以及可自己调质量/预算门槛的评测台。</p>
         <a class="entry-link" href="./index.html">查看评测报告 <span aria-hidden="true">→</span></a>
-        <p class="entry-sub">附：<a href="./failure_modes.md">失败分析报告</a> · <a href="./report_v1.html">v1 存档</a></p>
+        <p class="entry-sub">附：<a href="https://github.com/chensiyuan-dev/atlas-eval/blob/main/docs/failure_modes.md" target="_blank" rel="noopener noreferrer">失败分析报告 ↗</a> · <a href="./report_v1.html">v1 存档</a></p>
       </article>
 
-      <article class="entry disabled" id="video-card" aria-labelledby="video-title">
+      <article class="entry">
         <div class="entry-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7"/><path d="M15 21v-3.4a3 3 0 0 0-.9-2.4c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 18.9 5a4.8 4.8 0 0 0-.1-3.6s-1.2-.4-4 1.5a13.8 13.8 0 0 0-7.2 0C4.8.9 3.6 1.3 3.6 1.3A4.8 4.8 0 0 0 3.5 5 5.2 5.2 0 0 0 2 8.5c0 5.2 3.2 6.4 6.2 6.7A3 3 0 0 0 7.3 17V21"/></svg>
         </div>
-        <h3 id="video-title">90 秒演示视频</h3>
-        <p id="video-desc">演示如何跑推荐、看报告和复现结果；计划在寒假录制后补上链接。</p>
-        <a class="entry-link" id="video-link" aria-disabled="true" tabindex="-1">待录制</a>
-        <p class="entry-sub" id="video-note">录制完成后把脚本里的 <code>VIDEO_URL</code> 换成视频地址即可自动启用。</p>
+        <h3>GitHub 仓库</h3>
+        <p>任务集、判分器、推理与推荐脚本、原始运行结果和复现命令都在这里。</p>
+        <a class="entry-link secondary" href="https://github.com/chensiyuan-dev/atlas-eval" target="_blank" rel="noopener noreferrer">打开 GitHub 仓库 <span aria-hidden="true">↗</span></a>
       </article>
+    </div>
+
+    <div class="video-strip" id="video-strip" aria-live="polite">
+      <span class="video-status"><span class="video-dot" aria-hidden="true"></span><span id="video-text">90 秒演示视频 · 制作中</span></span>
+      <a id="video-link" hidden target="_blank" rel="noopener noreferrer">观看演示视频 ↗</a>
+    </div>
+
+    <div class="stats" aria-label="项目关键数字">
+      <div class="stat"><b>5</b><span>模型（4 个本地 + 1 个 API）</span></div>
+      <div class="stat"><b>3</b><span>套自建任务集：QA / 文案 / 代码</span></div>
+      <div class="stat"><b>2000</b><span>次推理（400 题 × 5 模型）</span></div>
+      <div class="stat"><b>3/3</b><span>场景有模型过线（先验门槛）</span></div>
     </div>
   </section>
 
@@ -283,13 +313,13 @@
         <p class="quote">核心原则：不把“够用”说成“最强”，也不把“便宜”当成“能上线”。</p>
       </div>
       <div class="panel">
-        <h3>目前做到哪一步</h3>
-        <p>评测台 v1.0、报告 v2、CLI 一键流程与失败分析均已完成；演示视频和正式投递材料留到寒假收尾。</p>
+        <h3>数据口径</h3>
+        <p>5 个模型覆盖 0.5B / 1.5B / 3B / 7B 本地模型与 DeepSeek-V3 API，统一 temperature=0、seed=42。整体加权通过率为 39.4%（788/2000），这是 5 个模型合计的结果，不是推荐模型的通过率。</p>
         <ul class="check-list">
-          <li>5 模型 × 3 任务集基线运行完成</li>
-          <li>交互推荐页已上线 GitHub Pages</li>
-          <li>失败分析：文案超长 305/317，典型本地模型短板已定位</li>
-          <li>下一步：录像、发帖收集反馈、作品集定稿</li>
+          <li>任务集与判分规则完全自建，可逐条检查</li>
+          <li>本地耗时是离线批处理摊薄，不是线上 P95</li>
+          <li>推荐阈值是业务可调参数，交互页可改</li>
+          <li>报告、失败分析、原始输出均可复现</li>
         </ul>
       </div>
     </div>
@@ -301,7 +331,8 @@
       <h2 id="result-title">选型结论（先验门槛下）</h2>
       <p class="section-note">门槛是业务可调参数；当前先验门槛下，三个场景唯一过线的都是 DeepSeek-V3 API。门槛放宽后结论会变化，交互页可自己试。</p>
     </div>
-    <div class="result-wrap" tabindex="0" role="region" aria-label="三场景推荐结果，可横向滚动">
+
+    <div class="result-table-wrap" tabindex="0" role="region" aria-label="三场景推荐结果，可横向滚动">
       <table>
         <thead>
           <tr>
@@ -337,31 +368,72 @@
         </tbody>
       </table>
     </div>
+
+    <div class="result-cards" aria-label="三场景推荐结果">
+      <article class="result-card">
+        <p class="scene">客服 FAQ 自动回复</p>
+        <p class="pick">推荐：DeepSeek-V3 API</p>
+        <span class="quality">质量 74.0%</span>
+        <p class="meta">门槛：质量 ≥50% · 单条 ≤¥0.0050 · 平均耗时 ≤5000ms</p>
+      </article>
+      <article class="result-card">
+        <p class="scene">商品文案批量生产</p>
+        <p class="pick">推荐：DeepSeek-V3 API</p>
+        <span class="quality">质量 92.0%</span>
+        <p class="meta">门槛：质量 ≥65% · 单条 ≤¥0.0100 · 平均耗时 ≤3000ms</p>
+      </article>
+      <article class="result-card">
+        <p class="scene">研发代码修复助手</p>
+        <p class="pick">推荐：DeepSeek-V3 API</p>
+        <span class="quality">质量 92.0%</span>
+        <p class="meta">门槛：质量 ≥70% · 单条 ≤¥0.0200 · 平均耗时 ≤5000ms</p>
+      </article>
+    </div>
+
+    <p class="result-note">说明：当前结果来自 5 模型 × 3 任务集基线；更细的模型对比和失败模式见报告与失败分析。</p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="section-head">
+      <p class="section-kicker">About me</p>
+      <h2 id="contact-title">关于我</h2>
+    </div>
+    <div class="about-me">
+      <div class="panel">
+        <p>我是陈思源，河南财经政法大学软件工程专业（AI 工程师方向）大一学生，目前在学 Python、Git 和 AI 应用开发。</p>
+        <p>做 Atlas 是因为我想弄明白“真实业务场景到底需要多大模型”，而不是只看榜单排名。这个项目里我负责任务集设计、判分口径、5 个模型的推理与结果分析，以及报告和页面的实现。</p>
+        <p>这个过程让我学会了把质量、成本、延迟放在同一口径下比较，也学会了核对数据、拆解失败案例和写可复现脚本。下一步希望继续补工程能力，在 AI 应用开发 / 模型评测方向寻找实习或项目交流机会。</p>
+      </div>
+      <aside class="contact-box" aria-label="联系方式">
+        <h3>联系我</h3>
+        <p>欢迎交流项目、评测方法或实习机会；有问题也可以直接在 GitHub 提 Issue。</p>
+        <div class="contact-links">
+          <a href="https://github.com/chensiyuan-dev" target="_blank" rel="noopener noreferrer"><span>GitHub 个人主页</span><span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/chensiyuan-dev/atlas-eval" target="_blank" rel="noopener noreferrer"><span>Atlas 项目仓库</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot-inner">
     <span>陈思源 · Atlas 评测作品集</span>
-    <span>数据采集 2026-12-17 · 页面初稿 2026-12-18</span>
+    <span>数据采集 2026-12-17 · 页面更新 2026-12-18</span>
   </div>
 </footer>
 
 <script>
-  // 录制完 90 秒演示视频后，把视频地址填进 VIDEO_URL 即可自动点亮第三个入口。
+  // 视频录制完成后，把链接填进 VIDEO_URL；页面会自动把“制作中”状态切成可点击入口。
   const VIDEO_URL = "";
-  const videoCard = document.getElementById('video-card');
+  const videoStrip = document.getElementById('video-strip');
   const videoLink = document.getElementById('video-link');
-  const videoNote = document.getElementById('video-note');
+  const videoText = document.getElementById('video-text');
   if (VIDEO_URL) {
-    videoCard.classList.remove('disabled');
+    videoStrip.classList.add('ready');
     videoLink.href = VIDEO_URL;
-    videoLink.target = '_blank';
-    videoLink.rel = 'noopener noreferrer';
-    videoLink.removeAttribute('aria-disabled');
-    videoLink.removeAttribute('tabindex');
-    videoLink.textContent = '查看演示视频 ↗';
-    videoNote.textContent = '如果视频无法播放，可直接到仓库 README 查看复现命令。';
+    videoLink.hidden = false;
+    videoText.textContent = '90 秒演示视频';
   }
 </script>
 </body>
