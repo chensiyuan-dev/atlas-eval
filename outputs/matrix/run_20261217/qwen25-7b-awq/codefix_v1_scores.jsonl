@@ -1,0 +1,100 @@
+{"id": 1, "category": "累加器重置", "score": 1, "status": "scored", "detail": {}}
+{"id": 2, "category": "累加器重置", "score": 1, "status": "scored", "detail": {}}
+{"id": 3, "category": "累加器重置", "score": 1, "status": "scored", "detail": {}}
+{"id": 4, "category": "累加器重置", "score": 1, "status": "scored", "detail": {}}
+{"id": 5, "category": "range边界", "score": 1, "status": "scored", "detail": {}}
+{"id": 6, "category": "range边界", "score": 1, "status": "scored", "detail": {}}
+{"id": 7, "category": "range边界", "score": 1, "status": "scored", "detail": {}}
+{"id": 8, "category": "range边界", "score": 1, "status": "scored", "detail": {}}
+{"id": 9, "category": "切片边界", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected [], got [1, 2]"}}
+{"id": 10, "category": "切片边界", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected [1, 2], got []"}}
+{"id": 11, "category": "切片边界", "score": 1, "status": "scored", "detail": {}}
+{"id": 12, "category": "切片边界", "score": 1, "status": "scored", "detail": {}}
+{"id": 13, "category": "空输入", "score": 1, "status": "scored", "detail": {}}
+{"id": 14, "category": "空输入", "score": 1, "status": "scored", "detail": {}}
+{"id": 15, "category": "空输入", "score": 1, "status": "scored", "detail": {}}
+{"id": 16, "category": "空输入", "score": 1, "status": "scored", "detail": {}}
+{"id": 17, "category": "None处理", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected '', got None"}}
+{"id": 18, "category": "None处理", "score": 1, "status": "scored", "detail": {}}
+{"id": 19, "category": "None处理", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected '', got None"}}
+{"id": 20, "category": "None处理", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected [], got ['']"}}
+{"id": 21, "category": "可变默认参数", "score": 1, "status": "scored", "detail": {}}
+{"id": 22, "category": "可变默认参数", "score": 1, "status": "scored", "detail": {}}
+{"id": 23, "category": "可变默认参数", "score": 1, "status": "scored", "detail": {}}
+{"id": 24, "category": "可变默认参数", "score": 1, "status": "scored", "detail": {}}
+{"id": 25, "category": "浅拷贝", "score": 1, "status": "scored", "detail": {}}
+{"id": 26, "category": "浅拷贝", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected 2, got 3"}}
+{"id": 27, "category": "浅拷贝", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected 90, got 100"}}
+{"id": 28, "category": "浅拷贝", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected 2, got 3"}}
+{"id": 29, "category": "整除精度", "score": 1, "status": "scored", "detail": {}}
+{"id": 30, "category": "整除精度", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected 33.33, got 33.333333333333336"}}
+{"id": 31, "category": "整除精度", "score": 1, "status": "scored", "detail": {}}
+{"id": 32, "category": "整除精度", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected 33.3, got 33"}}
+{"id": 33, "category": "split空白", "score": 1, "status": "scored", "detail": {}}
+{"id": 34, "category": "split空白", "score": 1, "status": "scored", "detail": {}}
+{"id": 35, "category": "split空白", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected 'hello', got ''"}}
+{"id": 36, "category": "split空白", "score": 1, "status": "scored", "detail": {}}
+{"id": 37, "category": "正则边界", "score": 0, "status": "scored", "detail": {"error": "AssertionError"}}
+{"id": 38, "category": "正则边界", "score": 0, "status": "scored", "detail": {"error": "AssertionError"}}
+{"id": 39, "category": "正则边界", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected False, got True"}}
+{"id": 40, "category": "正则边界", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected False, got True"}}
+{"id": 41, "category": "字典缺键", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected 'unknown', got None"}}
+{"id": 42, "category": "字典缺键", "score": 1, "status": "scored", "detail": {}}
+{"id": 43, "category": "字典缺键", "score": 1, "status": "scored", "detail": {}}
+{"id": 44, "category": "字典缺键", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected 'anonymous', got ''"}}
+{"id": 45, "category": "大小写敏感", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected True, got False"}}
+{"id": 46, "category": "大小写敏感", "score": 1, "status": "scored", "detail": {}}
+{"id": 47, "category": "大小写敏感", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected True, got False"}}
+{"id": 48, "category": "大小写敏感", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected True, got False"}}
+{"id": 49, "category": "异常处理", "score": 1, "status": "scored", "detail": {}}
+{"id": 50, "category": "异常处理", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected None, got 0"}}
+{"id": 51, "category": "异常处理", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected None, got 1j"}}
+{"id": 52, "category": "异常处理", "score": 1, "status": "scored", "detail": {}}
+{"id": 53, "category": "排序方向", "score": 1, "status": "scored", "detail": {}}
+{"id": 54, "category": "排序方向", "score": 1, "status": "scored", "detail": {}}
+{"id": 55, "category": "排序方向", "score": 1, "status": "scored", "detail": {}}
+{"id": 56, "category": "排序方向", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected ['33', '10', '2'], got [33, 10, 2]"}}
+{"id": 57, "category": "去重保序", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected [3, 1, 2], got [3, 1, 2, 3, 1]"}}
+{"id": 58, "category": "去重保序", "score": 1, "status": "scored", "detail": {}}
+{"id": 59, "category": "去重保序", "score": 1, "status": "scored", "detail": {}}
+{"id": 60, "category": "去重保序", "score": 1, "status": "scored", "detail": {}}
+{"id": 61, "category": "递归基例", "score": 1, "status": "scored", "detail": {}}
+{"id": 62, "category": "递归基例", "score": 1, "status": "scored", "detail": {}}
+{"id": 63, "category": "递归基例", "score": 1, "status": "scored", "detail": {}}
+{"id": 64, "category": "递归基例", "score": 1, "status": "scored", "detail": {}}
+{"id": 65, "category": "浮点精度", "score": 1, "status": "scored", "detail": {}}
+{"id": 66, "category": "浮点精度", "score": 1, "status": "scored", "detail": {}}
+{"id": 67, "category": "浮点精度", "score": 1, "status": "scored", "detail": {}}
+{"id": 68, "category": "浮点精度", "score": 1, "status": "scored", "detail": {}}
+{"id": 69, "category": "遍历修改列表", "score": 1, "status": "scored", "detail": {}}
+{"id": 70, "category": "遍历修改列表", "score": 1, "status": "scored", "detail": {}}
+{"id": 71, "category": "遍历修改列表", "score": 1, "status": "scored", "detail": {}}
+{"id": 72, "category": "遍历修改列表", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected [1, 2, 3], got [2, 1, 2, 3]"}}
+{"id": 73, "category": "布尔逻辑", "score": 1, "status": "scored", "detail": {}}
+{"id": 74, "category": "布尔逻辑", "score": 1, "status": "scored", "detail": {}}
+{"id": 75, "category": "布尔逻辑", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected False, got True"}}
+{"id": 76, "category": "布尔逻辑", "score": 1, "status": "scored", "detail": {}}
+{"id": 77, "category": "闭包延迟绑定", "score": 1, "status": "scored", "detail": {}}
+{"id": 78, "category": "闭包延迟绑定", "score": 1, "status": "scored", "detail": {}}
+{"id": 79, "category": "闭包延迟绑定", "score": 1, "status": "scored", "detail": {}}
+{"id": 80, "category": "闭包延迟绑定", "score": 0, "status": "scored", "detail": {"error": "TypeError: 'str' object is not callable"}}
+{"id": 81, "category": "类型转换", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected 8, got '35'"}}
+{"id": 82, "category": "类型转换", "score": 0, "status": "scored", "detail": {"error": "TypeError: Both arguments must be int or float"}}
+{"id": 83, "category": "类型转换", "score": 0, "status": "scored", "detail": {"error": "ValueError: Both price and rate must be numbers (int or float)."}}
+{"id": 84, "category": "类型转换", "score": 0, "status": "scored", "detail": {"error": "ValueError: invalid literal for int() with base 10: '3.5'"}}
+{"id": 85, "category": "字符串处理", "score": 1, "status": "scored", "detail": {}}
+{"id": 86, "category": "字符串处理", "score": 0, "status": "scored", "detail": {"error": "AssertionError: expected '苹果, 香蕉', got '苹果,香蕉'"}}
+{"id": 87, "category": "字符串处理", "score": 1, "status": "scored", "detail": {}}
+{"id": 88, "category": "字符串处理", "score": 1, "status": "scored", "detail": {}}
+{"id": 89, "category": "字典计数", "score": 1, "status": "scored", "detail": {}}
+{"id": 90, "category": "字典计数", "score": 1, "status": "scored", "detail": {}}
+{"id": 91, "category": "字典计数", "score": 1, "status": "scored", "detail": {}}
+{"id": 92, "category": "字典计数", "score": 1, "status": "scored", "detail": {}}
+{"id": 93, "category": "日期格式", "score": 1, "status": "scored", "detail": {}}
+{"id": 94, "category": "日期格式", "score": 1, "status": "scored", "detail": {}}
+{"id": 95, "category": "日期格式", "score": 1, "status": "scored", "detail": {}}
+{"id": 96, "category": "日期格式", "score": 1, "status": "scored", "detail": {}}
+{"id": 97, "category": "边界取整", "score": 1, "status": "scored", "detail": {}}
+{"id": 98, "category": "边界取整", "score": 1, "status": "scored", "detail": {}}
+{"id": 99, "category": "边界取整", "score": 1, "status": "scored", "detail": {}}
+{"id": 100, "category": "边界取整", "score": 1, "status": "scored", "detail": {}}

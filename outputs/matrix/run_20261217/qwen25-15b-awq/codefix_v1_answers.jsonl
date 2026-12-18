@@ -1,0 +1,100 @@
+{"id": 1, "category": "累加器重置", "output": "修复后的代码如下：\n\n```python\ndef sum_prices(prices):\n    total = 0\n    for p in prices:\n        total += p\n    return total\n```"}
+{"id": 2, "category": "累加器重置", "output": "修复后的代码如下：\n\n```python\ndef sum_scores(scores):\n    total = 0\n    for s in scores:\n        total += s\n    return total\n```"}
+{"id": 3, "category": "累加器重置", "output": "修复后的代码如下：\n\n```python\ndef total_weight(weights):\n    total = 0.0\n    for w in weights:\n        total += w\n    return total\n```"}
+{"id": 4, "category": "累加器重置", "output": "修复后的代码如下：\n\n```python\ndef sum_expenses(expenses):\n    total = 0\n    for e in expenses:\n        total += e\n    return total\n```"}
+{"id": 5, "category": "range边界", "output": "修复后的代码如下：\n\n```python\ndef sum_1_to_n(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total\n```"}
+{"id": 6, "category": "range边界", "output": "```python\ndef count_multiples(n, k):\n    count = 0\n    for i in range(1, n):\n        if i % k == 0:\n            count += 1\n    return count\n\n# 测试代码\nn = 10\nk = 2\nprint(count_multiples(n, k))  # 输出应为 5\n```"}
+{"id": 7, "category": "range边界", "output": "修复后的代码如下：\n\n```python\ndef product_1_to_n(n):\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n```\n\n这个修复后的函数现在可以正确计算从1到n的所有整数的乘积。"}
+{"id": 8, "category": "range边界", "output": "修复后的代码如下：\n\n```python\ndef sum_even_up_to(n):\n    total = 0\n    for i in range(2, n + 1, 2):\n        total += i\n    return total\n```"}
+{"id": 9, "category": "切片边界", "output": "```python\ndef last_n(items, n):\n    return items[-n - 1]\n```"}
+{"id": 10, "category": "切片边界", "output": "```python\ndef drop_last(items, n):\n    return items[:-n]\n\n# 测试\nitems = [1, 2, 3, 4, 5]\nn = 3\nprint(drop_last(items, n))  # 输出: [1, 2, 3]\n```"}
+{"id": 11, "category": "切片边界", "output": "```python\ndef first_n(items, n):\n    return items[:n]\n```"}
+{"id": 12, "category": "切片边界", "output": "```python\ndef take_range(items, start, end):\n    return items[start:end]\n\nitems = [1, 2, 3, 4, 5]\nstart = 1\nend = 4\nprint(take_range(items, start, end))\n```"}
+{"id": 13, "category": "空输入", "output": "修复后的代码如下：\n\n```python\ndef average(nums):\n    return sum(nums) / len(nums)\n```"}
+{"id": 14, "category": "空输入", "output": "修复后的代码如下：\n\n```python\ndef min_or_none(nums):\n    if not nums:\n        return None\n    else:\n        return min(nums)\n```"}
+{"id": 15, "category": "空输入", "output": "修复后的代码如下：\n\n```python\ndef max_or_none(nums):\n    if not nums:\n        return None\n    return max(nums)\n```"}
+{"id": 16, "category": "空输入", "output": "修复后的代码如下：\n\n```python\ndef first_or_none(items):\n    if items:\n        return items[0]\n    else:\n        return None\n```"}
+{"id": 17, "category": "None处理", "output": "修复后的代码如下：\n\n```python\ndef clean_name(name):\n    return name.strip().lower()\n```"}
+{"id": 18, "category": "None处理", "output": "修复后的代码如下：\n\n```python\ndef word_count(text):\n    return len(text.split())\n\n# 测试代码\ntext = \"Hello, hello, hello\"\nprint(word_count(text))  # 输出：4\n```"}
+{"id": 19, "category": "None处理", "output": "修复后的代码如下：\n\n```python\ndef get_initial(name):\n    return name[0].upper()\n\n```"}
+{"id": 20, "category": "None处理", "output": "```python\ndef split_tags(tags_text):\n    return [t.strip() for t in tags_text.split(\",\")]\n```"}
+{"id": 21, "category": "可变默认参数", "output": "```python\ndef add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n```"}
+{"id": 22, "category": "可变默认参数", "output": "```python\ndef record_score(score, scores=[]):\n    scores.append(score)\n    return scores\n```"}
+{"id": 23, "category": "可变默认参数", "output": "```python\ndef collect_note(note, notes=[]):\n    notes.append(note)\n    return notes\n```"}
+{"id": 24, "category": "可变默认参数", "output": "```python\ndef enqueue(item, queue=[]):\n    queue.append(item)\n    return queue\n```"}
+{"id": 25, "category": "浅拷贝", "output": "```python\ndef copy_matrix(grid):\n    return grid[:]\n\n```"}
+{"id": 26, "category": "浅拷贝", "output": "修复后的代码如下：\n\n```python\ndef clone_board(board):\n    return [row[:] for row in board]\n```"}
+{"id": 27, "category": "浅拷贝", "output": "```python\ndef copy_scores(table):\n    return table[:]\n\n```"}
+{"id": 28, "category": "浅拷贝", "output": "```python\ndef copy_seating(rows):\n    return rows[:]\n\n```"}
+{"id": 29, "category": "整除精度", "output": "```python\ndef average_int(nums):\n    return sum(nums) / len(nums)\n```"}
+{"id": 30, "category": "整除精度", "output": "```python\ndef split_bill(total, people):\n    return total / people\n\n```"}
+{"id": 31, "category": "整除精度", "output": "```python\ndef compute_discount(price, rate):\n    return int(price * (1 - rate))\n\n# 测试数据\nprice = 89.91\nrate = 0.1\nexpected_discount = 89.0\nactual_discount = compute_discount(price, rate)\n\nprint(f\"Expected discount: {expected_discount}\")\nprint(f\"Actual discount: {actual_discount}\")\n```"}
+{"id": 32, "category": "整除精度", "output": "修复后的代码如下：\n\n```python\ndef to_percent(part, total):\n    return part * 100 / total\n```"}
+{"id": 33, "category": "split空白", "output": "修复后的代码如下：\n\n```python\ndef count_words(text):\n    return len(text.split())\n\n# 测试代码\ntext = \"Hello, this is a test.\"\nprint(count_words(text))  # 输出: 4\n```"}
+{"id": 34, "category": "split空白", "output": "```python\ndef normalize_spaces(text):\n    return \" \".join(text.split())\n\n# 测试代码\ntext = \"a b\"\nprint(normalize_spaces(text))  # 输出: a b\n```"}
+{"id": 35, "category": "split空白", "output": "修复后的代码如下：\n\n```python\ndef first_word(text):\n    return text.split(\" \")[0]\n```"}
+{"id": 36, "category": "split空白", "output": "```python\ndef reverse_words(text):\n    return \" \".join(reversed(text.split()))\n\n# 测试代码\ntext = \"hello world\"\nprint(reverse_words(text))  # 输出: \"world hello\"\n```"}
+{"id": 37, "category": "正则边界", "output": "修复后的代码如下：\n\n```python\nimport re\n\ndef is_phone(text):\n    return re.match(r\"\\d{11}\", text) is not None\n```"}
+{"id": 38, "category": "正则边界", "output": "修复后的代码如下：\n\n```python\nimport re\n\ndef is_student_id(text):\n    return re.match(r\"\\d{8}\", text) is not None\n```"}
+{"id": 39, "category": "正则边界", "output": "修复后的代码如下：\n\n```python\nimport re\n\ndef is_zip_code(text):\n    return re.match(r\"\\d{5}|\\d{7}\", text) is not None\n```"}
+{"id": 40, "category": "正则边界", "output": "修复后的代码如下：\n\n```python\nimport re\n\ndef is_username(text):\n    return re.match(r\"[a-z0-9_]{3,12}\", text) is not None\n```"}
+{"id": 41, "category": "字典缺键", "output": "```python\ndef get_city(user):\n    return user.get(\"city\", \"\")\n```"}
+{"id": 42, "category": "字典缺键", "output": "```python\ndef get_stock(product):\n    return product[\"stock\"]\n\n```"}
+{"id": 43, "category": "字典缺键", "output": "```python\ndef get_score(student):\n    return student.get(\"score\", 0)\n\n# 测试代码\nstudent = {\"name\": \"Alice\", \"score\": 95}\nprint(get_score(student))  # 输出: 95\n```"}
+{"id": 44, "category": "字典缺键", "output": "```python\ndef get_nickname(profile):\n    return profile.get(\"nickname\", \"default_nickname\")\n\n```"}
+{"id": 45, "category": "大小写敏感", "output": "```python\ndef has_role(roles, target):\n    return target in roles\n\n# 测试代码\nroles = ['admin', 'user', 'moderator']\ntarget = 'user'\nprint(has_role(roles, target))  # 输出: True\n```"}
+{"id": 46, "category": "大小写敏感", "output": "修复后的代码如下：\n\n```python\ndef contains_keyword(text, word):\n    return word in text\n```"}
+{"id": 47, "category": "大小写敏感", "output": "修复后的代码如下：\n\n```python\ndef contains_any(text, words):\n    for w in words:\n        if w in text:\n            return True\n    return False\n```"}
+{"id": 48, "category": "大小写敏感", "output": "```python\ndef has_permission(perms, need):\n    return need in perms\n\n# 测试代码\nperms = ['read', 'write', 'execute']\nneed = 'read'\nprint(has_permission(perms, need))  # 输出: True\n```"}
+{"id": 49, "category": "异常处理", "output": "修复后的代码如下：\n\n```python\ndef safe_divide(a, b):\n    if b == 0:\n        return None  # 或者可以抛出异常，取决于具体需求\n    return a / b\n```"}
+{"id": 50, "category": "异常处理", "output": "修复后的代码如下：\n\n```python\ndef safe_percent(part, total):\n    if total == 0:\n        return 0\n    return part / total * 100\n```"}
+{"id": 51, "category": "异常处理", "output": "```python\nimport cmath\n\ndef safe_sqrt(x):\n    try:\n        return x ** 0.5\n    except Exception as e:\n        return cmath.exp(cmath.log(x) / 2j)\n```"}
+{"id": 52, "category": "异常处理", "output": "```python\ndef safe_int(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None\n```"}
+{"id": 53, "category": "排序方向", "output": "```python\ndef sort_scores_desc(scores):\n    return sorted(scores, reverse=True)\n\nscores = [90, 80, 70]\nsorted_scores_desc = sort_scores_desc(scores)\nprint(sorted_scores_desc)\n```"}
+{"id": 54, "category": "排序方向", "output": "```python\ndef sort_by_score_desc(students):\n    return sorted(students, key=lambda x: x[1], reverse=True)\n\nstudents = [('b', 95), ('a', 80), ('c', 70)]\nprint(sort_by_score_desc(students))\n```"}
+{"id": 55, "category": "排序方向", "output": "修复后的代码如下：\n\n```python\ndef sort_words_by_len(words):\n    return sorted(words, key=len)\n\n# 测试用例\nwords = ['ccc', 'bb', 'a']\nsorted_words = sort_words_by_len(words)\nprint(sorted_words)\n```\n\n这段代码修复了 `sort_words_by_len` 函数中的 bug，它正确地按照单词的长度对列表进行排序。"}
+{"id": 56, "category": "排序方向", "output": "```python\ndef sort_numbers_desc(nums):\n    return sorted(nums, reverse=True)\n\nnums = [33, 10, 2]\nprint(sort_numbers_desc(nums))\n```"}
+{"id": 57, "category": "去重保序", "output": "```python\ndef unique_in_order(items):\n    return sorted(set(items))\n\nprint(unique_in_order([3, 1, 2]))\n```"}
+{"id": 58, "category": "去重保序", "output": "```python\ndef dedupe_tags(tags):\n    return sorted(set(tags))\n\ntags = ['a', 'b', 'c']\nprint(dedupe_tags(tags))\n```"}
+{"id": 59, "category": "去重保序", "output": "```python\ndef dedupe_ids(ids):\n    return sorted(set(ids))\n\n```"}
+{"id": 60, "category": "去重保序", "output": "```python\ndef unique_letters(word):\n    return sorted(set(word.lower()))\n\n```"}
+{"id": 61, "category": "递归基例", "output": "修复后的代码如下：\n\n```python\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n```"}
+{"id": 62, "category": "递归基例", "output": "修复后的代码如下：\n\n```python\ndef sum_to(n):\n    if n == 0:\n        return 1\n    return n + sum_to(n - 1)\n```"}
+{"id": 63, "category": "递归基例", "output": "修复后的代码如下：\n\n```python\ndef sum_digits(n):\n    if n == 0:\n        return 0\n    return n % 10 + sum_digits(n // 10)\n```"}
+{"id": 64, "category": "递归基例", "output": "修复后的代码如下：\n\n```python\ndef count_down(n):\n    if n == 0:\n        return [0]\n    return [n] + count_down(n - 1)\n```"}
+{"id": 65, "category": "浮点精度", "output": "修复后的代码如下：\n\n```python\ndef round_two(x):\n    return int(x * 100) / 100\n```"}
+{"id": 66, "category": "浮点精度", "output": "修复后的代码如下：\n\n```python\ndef round_price(price):\n    return int(price * 10) / 10\n```"}
+{"id": 67, "category": "浮点精度", "output": "```python\ndef is_close(a, b, tol=1e-9):\n    return abs(a - b) < tol\n```"}
+{"id": 68, "category": "浮点精度", "output": "```python\ndef format_percent(x):\n    return f\"{int(x * 100)}%\"\n```"}
+{"id": 69, "category": "遍历修改列表", "output": "```python\ndef remove_negatives(nums):\n    for x in nums:\n        if x < 0:\n            nums.remove(x)\n    return nums\n\n# 测试数据\nnums = [-1, 2, -3, 4, -5]\nprint(remove_negatives(nums))\n```"}
+{"id": 70, "category": "遍历修改列表", "output": "修复后的代码如下：\n\n```python\ndef filter_even(nums):\n    for x in nums:\n        if x % 2 != 0:\n            nums.remove(x)\n    return nums\n```"}
+{"id": 71, "category": "遍历修改列表", "output": "修复后的代码如下：\n\n```python\ndef remove_empty(words):\n    for w in words:\n        if w == \"\":\n            words.remove(w)\n    return words\n```"}
+{"id": 72, "category": "遍历修改列表", "output": "修复后的代码如下：\n\n```python\ndef remove_duplicates(items):\n    seen = set()\n    for x in items:\n        if x in seen:\n            items.remove(x)\n        else:\n            seen.add(x)\n    return list(items)\n```\n\n修复了 `items.remove(x)` 应该放在 `else` 语句块中，而不是在 `if` 语句块中。这样可以确保在遇到重复元素时，元素会被移除。修复后的代码现在可以正确地移除重复元素并返回一个去重后的列表。"}
+{"id": 73, "category": "布尔逻辑", "output": "```python\ndef is_in_range(x, lo, hi):\n    return x >= lo and x <= hi\n\n```"}
+{"id": 74, "category": "布尔逻辑", "output": "```python\ndef can_discount(is_member, total):\n    return is_member or total >= 100\n\n```"}
+{"id": 75, "category": "布尔逻辑", "output": "```python\ndef is_eligible(age, has_id):\n    return (18 <= age <= 60) or has_id\n\n# 测试代码\nage = 25\nhas_id = True\nprint(is_eligible(age, has_id))  # 输出: True\n```"}
+{"id": 76, "category": "布尔逻辑", "output": "修复后的代码如下：\n\n```python\ndef should_notify(unread, muted):\n    return unread > 0 or not muted\n```"}
+{"id": 77, "category": "闭包延迟绑定", "output": "修复后的代码如下：\n\n```python\ndef make_multipliers():\n    return [lambda x: x * i for i in range(1, 4)]\n\n# 测试代码\nmultipliers = make_multipliers()\nprint(multipliers)\n```"}
+{"id": 78, "category": "闭包延迟绑定", "output": "修复后的代码如下：\n\n```python\ndef make_adders():\n    return [lambda x, i=i: x + i for i in range(3)]\n```"}
+{"id": 79, "category": "闭包延迟绑定", "output": "```python\ndef make_powers():\n    return [lambda x, i=i: x ** i for i in range(1, 4)]\n\n```"}
+{"id": 80, "category": "闭包延迟绑定", "output": "```python\ndef make_prefixers():\n    return [lambda text: p + text for p in [\"a\", \"b\", \"c\"]]\n\n# 测试代码\nprefixer_a = make_prefixers()[0]\nprefixer_b = make_prefixers()[1]\nprefixer_c = make_prefixers()[2]\n\nprint(prefixer_a(\"test\"))  # 输出 \"atest\"\nprint(prefixer_b(\"test\"))  # 输出 \"btest\"\nprint(prefixer_c(\"test\"))  # 输出 \"ctest\"\n```"}
+{"id": 81, "category": "类型转换", "output": "修复后的代码如下：\n\n```python\ndef add_numbers(a, b):\n    return a + b\n```"}
+{"id": 82, "category": "类型转换", "output": "修复后的代码如下：\n\n```python\ndef multiply_numbers(a, b):\n    return int(a) * int(b)\n```"}
+{"id": 83, "category": "类型转换", "output": "修复后的代码如下：\n\n```python\ndef calculate_discount(price, rate):\n    return price * float(rate)\n```"}
+{"id": 84, "category": "类型转换", "output": "修复后的代码如下：\n\n```python\ndef sum_form_values(values):\n    return sum([int(value) for value in values])\n\n```"}
+{"id": 85, "category": "字符串处理", "output": "修复后的代码如下：\n\n```python\ndef strip_both(text):\n    return text.lstrip()\n\n# 测试代码\nprint(strip_both('hi  '))  # 输出: hi\n```"}
+{"id": 86, "category": "字符串处理", "output": "修复后的代码如下：\n\n```python\ndef normalize_commas(text):\n    return text.replace(\",\", \"，\")\n```"}
+{"id": 87, "category": "字符串处理", "output": "```python\ndef remove_suffix(text, suffix):\n    return text.replace(suffix, \"\")\n\n```"}
+{"id": 88, "category": "字符串处理", "output": "修复后的代码如下：\n\n```python\ndef mask_phone(phone):\n    return phone[:3] + \"****\" + phone[-3:]\n```"}
+{"id": 89, "category": "字典计数", "output": "```python\ndef count_chars(text):\n    counts = {}\n    for ch in text:\n        if ch in counts:\n            counts[ch] += 1\n        else:\n            counts[ch] = 1\n    return counts\n```"}
+{"id": 90, "category": "字典计数", "output": "```python\ndef count_words_freq(words):\n    counts = {}\n    for w in words:\n        if w in counts:\n            counts[w] += 1\n        else:\n            counts[w] = 1\n    return counts\n```"}
+{"id": 91, "category": "字典计数", "output": "```python\ndef count_letters(text):\n    counts = {}\n    for ch in text:\n        if ch in counts:\n            counts[ch] += 1\n        else:\n            counts[ch] = 1\n    return counts\n```"}
+{"id": 92, "category": "字典计数", "output": "修复后的代码如下：\n\n```python\ndef count_ids(ids):\n    counts = {}\n    for x in ids:\n        if x not in counts:\n            counts[x] = 1\n        else:\n            counts[x] += 1\n    return counts\n```"}
+{"id": 93, "category": "日期格式", "output": "```python\ndef format_date(year, month, day):\n    return f\"{year}-{month.zfill(2)}-{day.zfill(2)}\"\n```"}
+{"id": 94, "category": "日期格式", "output": "```python\ndef format_time(hour, minute):\n    return f\"{hour}:{minute}\"\n```"}
+{"id": 95, "category": "日期格式", "output": "```python\ndef parse_date(text):\n    return tuple(map(int, text.split(\"-\")))\n```"}
+{"id": 96, "category": "日期格式", "output": "```python\ndef format_datetime(hour, minute, second):\n    return f\"{hour}:{minute}:{second}\"\n```"}
+{"id": 97, "category": "边界取整", "output": "```python\ndef minutes_to_hm(minutes):\n    return f\"{minutes // 60}小时{minutes % 60}分钟\"\n\n# 测试代码\nprint(minutes_to_hm(100))  # 输出: 1小时5分钟\n```"}
+{"id": 98, "category": "边界取整", "output": "修复后的代码如下：\n\n```python\ndef seconds_to_clock(seconds):\n    h = seconds // 3600\n    m = (seconds % 3600) // 60\n    s = seconds % 60\n    return f\"{h:02d}:{m:02d}:{s:02d}\"\n```"}
+{"id": 99, "category": "边界取整", "output": "```python\ndef clamp(value, lo, hi):\n    return max(lo, value, hi)\n\n```"}
+{"id": 100, "category": "边界取整", "output": "```python\ndef safe_mod(a, b):\n    return a - int(a / b) * b\n\n```"}

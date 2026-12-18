@@ -1,0 +1,100 @@
+{"id": 1, "category": "累加器重置", "output": "def sum_prices(prices):\n    total = 0\n    for p in prices:\n        total += p\n    return total", "latency_ms": 604.2}
+{"id": 2, "category": "累加器重置", "output": "def sum_scores(scores):\n    total = 0\n    for s in scores:\n        total += s\n    return total", "latency_ms": 753.1}
+{"id": 3, "category": "累加器重置", "output": "def total_weight(weights):\n    total = 0.0\n    for w in weights:\n        total += w\n    return total", "latency_ms": 604.3}
+{"id": 4, "category": "累加器重置", "output": "def sum_expenses(expenses):\n    total = 0\n    for e in expenses:\n        total += e\n    return total", "latency_ms": 543.4}
+{"id": 5, "category": "range边界", "output": "```python\ndef sum_1_to_n(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total\n```", "latency_ms": 573.4}
+{"id": 6, "category": "range边界", "output": "```python\ndef count_multiples(n, k):\n    count = 0\n    for i in range(1, n + 1):\n        if i % k == 0:\n            count += 1\n    return count\n```", "latency_ms": 455.3}
+{"id": 7, "category": "range边界", "output": "```python\ndef product_1_to_n(n):\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n```", "latency_ms": 513.0}
+{"id": 8, "category": "range边界", "output": "```python\ndef sum_even_up_to(n):\n    total = 0\n    for i in range(2, n + 1, 2):\n        total += i\n    return total\n```", "latency_ms": 459.2}
+{"id": 9, "category": "切片边界", "output": "```python\ndef last_n(items, n):\n    if n <= 0:\n        return []\n    return items[-n:]\n```", "latency_ms": 618.5}
+{"id": 10, "category": "切片边界", "output": "def drop_last(items, n):\n    return items[:len(items) - n]", "latency_ms": 653.3}
+{"id": 11, "category": "切片边界", "output": "```python\ndef first_n(items, n):\n    return items[:n]\n```", "latency_ms": 957.1}
+{"id": 12, "category": "切片边界", "output": "def take_range(items, start, end):\n    return items[start:end + 1]", "latency_ms": 571.3}
+{"id": 13, "category": "空输入", "output": "def average(nums):\n    if not nums:\n        return 0\n    return sum(nums) / len(nums)", "latency_ms": 663.5}
+{"id": 14, "category": "空输入", "output": "```python\ndef min_or_none(nums):\n    return min(nums) if nums else None\n```", "latency_ms": 575.0}
+{"id": 15, "category": "空输入", "output": "def max_or_none(nums):\n    return max(nums) if nums else None", "latency_ms": 501.0}
+{"id": 16, "category": "空输入", "output": "def first_or_none(items):\n    return items[0] if items else None", "latency_ms": 649.4}
+{"id": 17, "category": "None处理", "output": "def clean_name(name):\n    if name is None:\n        return \"\"\n    return name.strip().lower()", "latency_ms": 535.3}
+{"id": 18, "category": "None处理", "output": "```python\ndef word_count(text):\n    if text is None:\n        return 0\n    return len(text.split())\n```", "latency_ms": 538.1}
+{"id": 19, "category": "None处理", "output": "def get_initial(name):\n    if not name:\n        return \"\"\n    return name[0].upper()", "latency_ms": 453.1}
+{"id": 20, "category": "None处理", "output": "def split_tags(tags_text):\n    if tags_text is None:\n        return []\n    return [t.strip() for t in tags_text.split(\",\") if t.strip()]", "latency_ms": 589.3}
+{"id": 21, "category": "可变默认参数", "output": "def add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags", "latency_ms": 395.3}
+{"id": 22, "category": "可变默认参数", "output": "def record_score(score, scores=None):\n    if scores is None:\n        scores = []\n    scores.append(score)\n    return scores", "latency_ms": 668.5}
+{"id": 23, "category": "可变默认参数", "output": "def collect_note(note, notes=None):\n    if notes is None:\n        notes = []\n    notes.append(note)\n    return notes", "latency_ms": 603.2}
+{"id": 24, "category": "可变默认参数", "output": "def enqueue(item, queue=None):\n    if queue is None:\n        queue = []\n    queue.append(item)\n    return queue", "latency_ms": 539.6}
+{"id": 25, "category": "浅拷贝", "output": "def copy_matrix(grid):\n    return [row[:] for row in grid]", "latency_ms": 664.5}
+{"id": 26, "category": "浅拷贝", "output": "```python\ndef clone_board(board):\n    return [row[:] for row in board]\n```", "latency_ms": 410.8}
+{"id": 27, "category": "浅拷贝", "output": "```python\ndef copy_scores(table):\n    return [row[:] for row in table]\n```", "latency_ms": 552.2}
+{"id": 28, "category": "浅拷贝", "output": "def copy_seating(rows):\n    return [row[:] for row in rows]", "latency_ms": 598.5}
+{"id": 29, "category": "整除精度", "output": "def average_int(nums):\n    return sum(nums) / len(nums)", "latency_ms": 520.4}
+{"id": 30, "category": "整除精度", "output": "def split_bill(total, people):\n    return round(total / people, 2)", "latency_ms": 439.9}
+{"id": 31, "category": "整除精度", "output": "def compute_discount(price, rate):\n    return round(price * (1 - rate), 2)", "latency_ms": 412.1}
+{"id": 32, "category": "整除精度", "output": "def to_percent(part, total):\n    return part * 100 / total", "latency_ms": 449.7}
+{"id": 33, "category": "split空白", "output": "```python\ndef count_words(text):\n    return len(text.split())\n```", "latency_ms": 487.6}
+{"id": 34, "category": "split空白", "output": "```python\ndef normalize_spaces(text):\n    return \" \".join(text.split())\n```", "latency_ms": 595.7}
+{"id": 35, "category": "split空白", "output": "def first_word(text):\n    return text.strip().split()[0] if text.strip() else \"\"", "latency_ms": 487.1}
+{"id": 36, "category": "split空白", "output": "```python\ndef reverse_words(text):\n    return \" \".join(reversed(text.split()))\n```", "latency_ms": 1659.9}
+{"id": 37, "category": "正则边界", "output": "import re\n\ndef is_phone(text):\n    return re.fullmatch(r\"\\d{11}\", text) is not None", "latency_ms": 1073.8}
+{"id": 38, "category": "正则边界", "output": "import re\n\ndef is_student_id(text):\n    return re.fullmatch(r\"\\d{8}\", text) is not None", "latency_ms": 669.6}
+{"id": 39, "category": "正则边界", "output": "import re\n\ndef is_zip_code(text):\n    return re.fullmatch(r\"\\d{6}\", text) is not None", "latency_ms": 2026.6}
+{"id": 40, "category": "正则边界", "output": "```python\nimport re\n\ndef is_username(text):\n    return re.fullmatch(r\"[a-z0-9_]{3,12}\", text) is not None\n```", "latency_ms": 410.4}
+{"id": 41, "category": "字典缺键", "output": "def get_city(user):\n    return user.get(\"city\")", "latency_ms": 503.6}
+{"id": 42, "category": "字典缺键", "output": "```python\ndef get_stock(product):\n    return product.get(\"stock\", 0)\n```", "latency_ms": 506.9}
+{"id": 43, "category": "字典缺键", "output": "```python\ndef get_score(student):\n    return student.get(\"score\", 0)\n```", "latency_ms": 716.9}
+{"id": 44, "category": "字典缺键", "output": "def get_nickname(profile):\n    return profile.get(\"nickname\", \"\")", "latency_ms": 2143.3}
+{"id": 45, "category": "大小写敏感", "output": "def has_role(roles, target):\n    return target in roles", "latency_ms": 812.9}
+{"id": 46, "category": "大小写敏感", "output": "```python\ndef contains_keyword(text, word):\n    return word.lower() in text.lower()\n```", "latency_ms": 902.6}
+{"id": 47, "category": "大小写敏感", "output": "```python\ndef contains_any(text, words):\n    for w in words:\n        if w and w in text:\n            return True\n    return False\n```", "latency_ms": 472.1}
+{"id": 48, "category": "大小写敏感", "output": "def has_permission(perms, need):\n    return need in perms or \"*\" in perms", "latency_ms": 467.9}
+{"id": 49, "category": "异常处理", "output": "def safe_divide(a, b):\n    if b == 0:\n        return None\n    return a / b", "latency_ms": 343.2}
+{"id": 50, "category": "异常处理", "output": "```python\ndef safe_percent(part, total):\n    if total == 0:\n        return 0\n    return part / total * 100\n```", "latency_ms": 391.5}
+{"id": 51, "category": "异常处理", "output": "```python\nimport math\n\ndef safe_sqrt(x):\n    if x < 0:\n        return None\n    return math.sqrt(x)\n```", "latency_ms": 694.8}
+{"id": 52, "category": "异常处理", "output": "```python\ndef safe_int(text):\n    try:\n        return int(text)\n    except (ValueError, TypeError):\n        return None\n```", "latency_ms": 627.6}
+{"id": 53, "category": "排序方向", "output": "def sort_scores_desc(scores):\n    return sorted(scores, reverse=True)", "latency_ms": 933.9}
+{"id": 54, "category": "排序方向", "output": "```python\ndef sort_by_score_desc(students):\n    return sorted(students, key=lambda x: x[1], reverse=True)\n```", "latency_ms": 429.9}
+{"id": 55, "category": "排序方向", "output": "def sort_words_by_len(words):\n    return sorted(words, key=len, reverse=True)", "latency_ms": 435.2}
+{"id": 56, "category": "排序方向", "output": "def sort_numbers_desc(nums):\n    return sorted(nums, key=lambda x: int(x), reverse=True)", "latency_ms": 456.4}
+{"id": 57, "category": "去重保序", "output": "def unique_in_order(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result", "latency_ms": 607.3}
+{"id": 58, "category": "去重保序", "output": "def dedupe_tags(tags):\n    seen = set()\n    result = []\n    for tag in tags:\n        if tag not in seen:\n            seen.add(tag)\n            result.append(tag)\n    return result", "latency_ms": 1194.0}
+{"id": 59, "category": "去重保序", "output": "def dedupe_ids(ids):\n    seen = set()\n    result = []\n    for x in ids:\n        if x not in seen:\n            seen.add(x)\n            result.append(x)\n    return result", "latency_ms": 1394.5}
+{"id": 60, "category": "去重保序", "output": "def unique_letters(word):\n    seen = set()\n    result = []\n    for ch in word:\n        if ch not in seen:\n            seen.add(ch)\n            result.append(ch)\n    return result", "latency_ms": 510.8}
+{"id": 61, "category": "递归基例", "output": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)", "latency_ms": 376.2}
+{"id": 62, "category": "递归基例", "output": "def sum_to(n):\n    if n == 0:\n        return 0\n    return n + sum_to(n - 1)", "latency_ms": 598.6}
+{"id": 63, "category": "递归基例", "output": "def sum_digits(n):\n    if n == 0:\n        return 0\n    return n % 10 + sum_digits(n // 10)", "latency_ms": 646.5}
+{"id": 64, "category": "递归基例", "output": "def count_down(n):\n    if n <= 0:\n        return []\n    return [n] + count_down(n - 1)", "latency_ms": 612.6}
+{"id": 65, "category": "浮点精度", "output": "```python\nfrom decimal import Decimal, ROUND_HALF_UP\n\ndef round_two(x):\n    return float(Decimal(str(x)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))\n```", "latency_ms": 583.2}
+{"id": 66, "category": "浮点精度", "output": "def round_price(price):\n    from decimal import Decimal, ROUND_HALF_UP\n    return float(Decimal(str(price)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))", "latency_ms": 641.8}
+{"id": 67, "category": "浮点精度", "output": "```python\nimport math\n\ndef is_close(a, b, tol=1e-9):\n    return math.isclose(a, b, rel_tol=tol, abs_tol=tol)\n```", "latency_ms": 486.7}
+{"id": 68, "category": "浮点精度", "output": "def format_percent(x):\n    return f\"{x * 100:.1f}%\"", "latency_ms": 499.3}
+{"id": 69, "category": "遍历修改列表", "output": "def remove_negatives(nums):\n    return [x for x in nums if x >= 0]", "latency_ms": 526.7}
+{"id": 70, "category": "遍历修改列表", "output": "```python\ndef filter_even(nums):\n    return [x for x in nums if x % 2 == 0]\n```", "latency_ms": 1634.0}
+{"id": 71, "category": "遍历修改列表", "output": "def remove_empty(words):\n    return [w for w in words if w != \"\"]", "latency_ms": 525.5}
+{"id": 72, "category": "遍历修改列表", "output": "def remove_duplicates(items):\n    seen = set()\n    result = []\n    for x in items:\n        if x not in seen:\n            seen.add(x)\n            result.append(x)\n    return result", "latency_ms": 639.6}
+{"id": 73, "category": "布尔逻辑", "output": "```python\ndef is_in_range(x, lo, hi):\n    return lo <= x <= hi\n```", "latency_ms": 532.9}
+{"id": 74, "category": "布尔逻辑", "output": "def can_discount(is_member, total):\n    return is_member and total >= 100", "latency_ms": 435.8}
+{"id": 75, "category": "布尔逻辑", "output": "def is_eligible(age, has_id):\n    return (18 <= age <= 60) and has_id", "latency_ms": 539.3}
+{"id": 76, "category": "布尔逻辑", "output": "def should_notify(unread, muted):\n    return unread > 0 and not muted", "latency_ms": 593.3}
+{"id": 77, "category": "闭包延迟绑定", "output": "```python\ndef make_multipliers():\n    return [lambda x, i=i: x * i for i in range(1, 4)]\n```", "latency_ms": 496.6}
+{"id": 78, "category": "闭包延迟绑定", "output": "```python\ndef make_adders():\n    return [lambda x, i=i: x + i for i in range(3)]\n```", "latency_ms": 359.1}
+{"id": 79, "category": "闭包延迟绑定", "output": "```python\ndef make_powers():\n    return [lambda x, i=i: x ** i for i in range(1, 4)]\n```", "latency_ms": 518.3}
+{"id": 80, "category": "闭包延迟绑定", "output": "def make_prefixers():\n    return [lambda text, p=p: p + text for p in [\"a\", \"b\", \"c\"]]", "latency_ms": 626.6}
+{"id": 81, "category": "类型转换", "output": "def add_numbers(a, b):\n    return int(a) + int(b)", "latency_ms": 527.5}
+{"id": 82, "category": "类型转换", "output": "def multiply_numbers(a, b):\n    return float(a) * float(b)", "latency_ms": 524.0}
+{"id": 83, "category": "类型转换", "output": "```python\ndef calculate_discount(price, rate):\n    return float(price) * float(rate)\n```", "latency_ms": 618.9}
+{"id": 84, "category": "类型转换", "output": "```python\ndef sum_form_values(values):\n    total = 0\n    for v in values:\n        if v is None or v == '':\n            continue\n        total += float(v)\n    return total\n```", "latency_ms": 1190.6}
+{"id": 85, "category": "字符串处理", "output": "```python\ndef strip_both(text):\n    return text.strip()\n```", "latency_ms": 436.0}
+{"id": 86, "category": "字符串处理", "output": "```python\ndef normalize_commas(text):\n    return text.replace(\"，\", \", \")\n```", "latency_ms": 519.4}
+{"id": 87, "category": "字符串处理", "output": "```python\ndef remove_suffix(text, suffix):\n    if suffix and text.endswith(suffix):\n        return text[:-len(suffix)]\n    return text\n```", "latency_ms": 567.4}
+{"id": 88, "category": "字符串处理", "output": "```python\ndef mask_phone(phone):\n    return phone[:3] + \"****\" + phone[-4:]\n```", "latency_ms": 721.0}
+{"id": 89, "category": "字典计数", "output": "def count_chars(text):\n    counts = {}\n    for ch in text:\n        counts[ch] = counts.get(ch, 0) + 1\n    return counts", "latency_ms": 705.7}
+{"id": 90, "category": "字典计数", "output": "```python\ndef count_words_freq(words):\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    return counts\n```", "latency_ms": 445.5}
+{"id": 91, "category": "字典计数", "output": "def count_letters(text):\n    counts = {}\n    for ch in text:\n        counts[ch] = counts.get(ch, 0) + 1\n    return counts", "latency_ms": 393.1}
+{"id": 92, "category": "字典计数", "output": "```python\ndef count_ids(ids):\n    counts = {}\n    for x in ids:\n        counts[x] = counts.get(x, 0) + 1\n    return counts\n```", "latency_ms": 587.2}
+{"id": 93, "category": "日期格式", "output": "def format_date(year, month, day):\n    return f\"{year:04d}-{month:02d}-{day:02d}\"", "latency_ms": 582.8}
+{"id": 94, "category": "日期格式", "output": "def format_time(hour, minute):\n    return f\"{hour:02d}:{minute:02d}\"", "latency_ms": 459.4}
+{"id": 95, "category": "日期格式", "output": "def parse_date(text):\n    return tuple(int(part) for part in text.split(\"-\"))", "latency_ms": 671.7}
+{"id": 96, "category": "日期格式", "output": "def format_datetime(hour, minute, second):\n    return f\"{hour:02d}:{minute:02d}:{second:02d}\"", "latency_ms": 814.6}
+{"id": 97, "category": "边界取整", "output": "def minutes_to_hm(minutes):\n    return f\"{minutes // 60}小时{minutes % 60}分钟\"", "latency_ms": 465.7}
+{"id": 98, "category": "边界取整", "output": "def seconds_to_clock(seconds):\n    h = seconds // 3600\n    m = (seconds % 3600) // 60\n    s = seconds % 60\n    return f\"{h:02d}:{m:02d}:{s:02d}\"", "latency_ms": 518.5}
+{"id": 99, "category": "边界取整", "output": "def clamp(value, lo, hi):\n    return min(max(value, lo), hi)", "latency_ms": 460.1}
+{"id": 100, "category": "边界取整", "output": "def safe_mod(a, b):\n    return a % b", "latency_ms": 578.7}
