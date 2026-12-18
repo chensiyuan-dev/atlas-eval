@@ -40,6 +40,7 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 2027-05 W2 评测台 v1.0 交互功能完成（提前）：`docs/index.html` 新增“交互推荐”区——选场景、拖质量阈值、填单条预算/耗时上限、选 cheapest/highest_quality，实时给出推荐模型与理由；无模型过线时输出 `no_feasible_model` 不硬推；新增“不可验证需求”提示与需求检查（多轮对话、长视频/图片等未覆盖需求明确拒绝推荐）。已用 Edge CDP 验证默认推荐、预算收紧无解、文案场景放宽到 40% 选 7B AWQ、不可验证需求拦截、390px 手机端无横向溢出。剩余验收：找 3 人试用收集反馈。
 2026-12-18 朋友试用反馈修复：去掉公开页面上的内部 W 周次术语，改为直白章节名与“数据采集 2026-12-17 / 页面更新 2026-12-18”；需求检查改为保守关键词初筛（统一大小写，明确排除 RAG/知识库/聊天机器人/游戏/写代码，绿色匹配改为蓝色“仅初筛”提示，认不出则提示无法判断）；单一合格模型时明确写“唯一过线、不是成本最低”，并补本地最强 7B 的差距/成本对比与耗时口径提醒。
 2026-12-18 第二轮 10 条反馈修复：需求初筛移除“写个/写段/做一个/实现一个”等通用动词，英文关键词按词边界匹配（`both` 不再命中 `bot`），带否定的“不需要多轮对话”不再误伤，代码修复只认修复/报错线索；单一合格分支读取当前策略（highest_quality 不再写成 cheapest），只和“确实更便宜且未过线”的候选比较，没有更便宜替代品时不再劝换；预算/耗时为空或负数时阻止推荐并标红 `aria-invalid`；成本按显示精度 5 位小数比较、`step=0.00001`，输入页面显示的 ¥0.00306 可通过；点击按钮有状态播报与结果高亮；主页面与 v1 存档的灰色文字加深到对比度 5.49:1、正文链接加下划线、所有横向滚动表格/候选表/代码块可键盘聚焦并带 aria-label。
+2027-04 W3 README FAQ 完成（提前）：README 新增「FAQ / 常见报错」5 条，全部收录真实报错原文（pip 下载超时、AutoDL 学术加速下线、transformers 5.x 兼容、Git SSL 证书、本地无 vLLM 环境）；后续陌生人复现的新报错按原文继续追加。
 
 ## 仓库结构
 
@@ -148,3 +149,92 @@ python scripts/run_eval.py --taskset data/qa_v1.jsonl --gpu-price <AutoDL页面�
 ## 复现踩坑
 
 - [W2 踩坑笔记（3 个真实踩坑）](docs/pitfalls.md)
+
+## FAQ / 常见报错
+
+以下 5 条来自真实复现报错原文，不是编的；遇到新报错，请把终端原文整段贴进这里继续追加。
+
+### 1. pip 安装 vLLM 超时：`ReadTimeoutError`
+
+**报错原文：**
+
+```text
+ReadTimeoutError: HTTPSConnectionPool(host='mirrors.aliyun.com', port=443): Read timed out.
+```
+
+**原因：** 默认 15 秒超时，大 wheel 还没下完就断流。
+
+**解决：** 换清华源并加大超时：
+
+```bash
+pip install vllm==0.11.0 transformers==4.57.1 modelscope -i https://pypi.tuna.tsinghua.edu.cn/simple --timeout 60
+```
+
+### 2. AutoDL 学术加速停止维护，GitHub/HuggingFace 直连失败
+
+**报错原文：**
+
+```text
+由于学术加速存在安全漏洞，即日起AutoDL停止维护学术加速，建议您使用三方资源：
+GitHub: https://ghproxy.com/ ；HuggingFace: https://hf-mirror.com/
+```
+
+**解决：** 改用实测可用的镜像前缀（以 `qa_v0.jsonl` 为例）：
+
+```bash
+curl -o qa_v0.jsonl https://ghfast.top/https://raw.githubusercontent.com/chensiyuan-dev/atlas-eval/main/data/qa_v0.jsonl
+wc -l qa_v0.jsonl   # 应为 50
+```
+
+### 3. vLLM 0.11.0 与 transformers 5.x 不兼容
+
+**报错原文：**
+
+```text
+AttributeError: Qwen2Tokenizer has no attribute all_special_tokens_extended
+```
+
+**原因：** vLLM 0.11.0 没锁 transformers 上限，pip 自动装了 5.x；`import vllm` 能过，但 tokenizer 初始化时炸。
+
+**解决：**
+
+```bash
+pip install transformers==4.57.1 -i https://pypi.tuna.tsinghua.edu.cn/simple --timeout 60
+pip list | grep transformers   # 确认是 4.x
+```
+
+### 4. git 拉仓库报 SSL 证书错误
+
+**报错原文：**
+
+```text
+fatal: unable to access 'https://github.com/chensiyuan-dev/atlas-eval.git/': SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+```
+
+**原因：** 本机 Git 使用的 OpenSSL 找不到可信 CA 证书链。
+
+**解决：** 长期做法是更新 Git / 系统根证书；在确认网络可信时，本机实测可临时这样拉：
+
+```bash
+git -c http.sslVerify=false clone https://github.com/chensiyuan-dev/atlas-eval.git
+```
+
+### 5. 本地没有 GPU / 没装 vLLM 时直接 `import vllm`
+
+**报错原文：**
+
+```text
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import vllm
+ModuleNotFoundError: No module named 'vllm'
+```
+
+**解决：** 本地没有 GPU 时不要跑 vLLM 推理；直接复用仓库里已有结果跑推荐和报告：
+
+```bash
+python scripts/recommend.py --run-dir outputs/matrix/run_20261217
+python scripts/make_report_v2.py --run-dir outputs/matrix/run_20261217
+```
+
+GPU 推理需要到已装 vLLM 的 Linux GPU 环境（如 AutoDL）运行。
