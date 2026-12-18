@@ -35,6 +35,7 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 2027-02 W4 网页同步（提前）：GitHub Pages 首页 `docs/index.html` 升级为报告 v2（首屏结论 + 5 模型对比 + 显存 + 三场景推荐 + 敏感性 + QA 六类弱项 + 复现），v1 原始网页存档在 `docs/report_v1.html`，两页互相可跳转。
 2027-03 W2 完成（提前）：OSPP 选题调研 `docs/ospp_research.md`✔（官网当前可查看的 104 个项目中选 3 个：KubeEdge-Ianvs 云边 AI Infra 故障修复智能体基准、vLLM Semantic Router 全栈智能推理路由、讯飞 SkillHub Agent Skill 自动化评测平台；含仓库代码阅读与各约 200 字理解；2027 项目列表发布后需复核编号与课题）。
 2027-03 W3 初稿完成（提前）：OSPP 申请书初稿 `docs/ospp_application_ianvs.md`✔（按首选 KubeEdge-Ianvs 2698a0025 起草：操作步骤 + 导师邮件模板 + 个人陈述 + 技术方案 + 4 个月时间表 + 风险与检查清单；2027 项目发布后需复核并请老师/学长审阅 ≥1 条意见）。
+2027-03 W4 CLI 完成（提前）：新增统一 CLI `scripts/atlas_cli.py`✔（`single` 单任务集 / `matrix` 多模型矩阵 / `report` 由已有汇总重出报告；一条命令串起推理→判分→推荐→报告，并生成 `cli_manifest.json` 记录版本、seed、每步命令及输入/输出 sha256；本地已离线冒烟验证）。W4 的 OSPP 提交待 2027 官方开放，剪作品顺延寒假。
 2027-03 W1 顺延至寒假：确认是否已进组；未进组则联系 2 位老师（附仓库链接），已进组则接第一个小任务并确认组会/对接人。
 
 ## 仓库结构
@@ -63,6 +64,7 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 - `scripts/score_matrix.py` — 5 模型 × 3 任务集统一判分与 `matrix_summary.json` 汇总
 - `scripts/recommend.py` — 预算×质量×延迟推荐逻辑 v0
 - `scripts/make_report_v2.py` — 从 `matrix_summary.json` + `recommendation.json` 生成 `docs/report_v2.md`
+- `scripts/atlas_cli.py` — 2027-03 W4 统一 CLI（`single` / `matrix` / `report`，一条命令跑完整流程并生成 `cli_manifest.json`）
 - `outputs/matrix/run_20261217/` — 5 模型汇总/指标/推荐结果（`matrix_summary.json`、`recommendation.json`、`config_snapshot.json` 与每模型 `model_summary.json` / `*_metrics.json` / `*_score_summary.json`）；完整 answers / scores 与裁判缓存（约 2.3MB）保存在本地项目目录，可按上方命令复现
 - `docs/report_v1.md` — W4 第一份评测报告（表 1 三指标总览 / 表 2 分类别准确率 / 表 3 成本明细 + 图 1 + 图 2）
 - `docs/index.html` — GitHub Pages 首页：报告 v2 静态网页（首屏 问题—做法—结论 + 5 模型对比 / 显存 / 推荐 / 敏感性 / QA 六类弱项）
@@ -74,6 +76,24 @@ test-readme 分支练习：这条改动会通过 PR 合并。
 - `VERSION` — 项目版本号（当前 `0.1.0`，与 Release `v0.1.0` 对应）
 - `scripts/plot_category_accuracy.py` — 从 scores.jsonl 重画图 1（不需要 GPU）
 - `scripts/plot_cost_latency.py` — 从 metrics.json 重画图 2 成本/耗时拆解（不需要 GPU）
+
+## 一条命令跑评测（2027-03 W4 CLI，复现）
+
+```bash
+# 单任务集完整流程（无 GPU 时可复用已有答案；去掉 --skip-infer 就是 GPU 推理全流程）
+python scripts/atlas_cli.py single --taskset data/qa_v1.jsonl --skip-infer \
+  --answers outputs/matrix/run_20261217/qwen25-7b-awq/qa_v1_answers.jsonl \
+  --judge-backend none --out-dir outputs/cli_single_smoke
+
+# 多模型 × 多任务集完整流程（--skip-infer/--skip-existing 复现已有 run；不传则重跑推理/判分）
+python scripts/atlas_cli.py matrix --run-dir outputs/matrix/run_20261217 \
+  --skip-infer --skip-existing --judge-backend deepseek --report-out docs/report_v2.md
+
+# 只重算推荐 + 重出报告
+python scripts/atlas_cli.py report --run-dir outputs/matrix/run_20261217 --out docs/report_v2.md
+```
+
+每一步都会写 `cli_manifest.json`：记录版本、seed、argv、每步命令、输入/输出文件 sha256。
 
 ## 跑 5 模型矩阵（2027-02 W3/W4，复现）
 
