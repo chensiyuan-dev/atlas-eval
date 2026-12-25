@@ -1,0 +1,20 @@
+# Atlas Eval — CPU 基线依赖
+#
+# 结论：判分、推荐、报告、画图、失败聚类这几条路径**零第三方依赖**，
+# 全部只用 Python 标准库（json / argparse / urllib / statistics / xml.sax.saxutils 等）。
+# 环境要求只有一条：Python 3.10 及以上。
+#
+# clone 下来直接能跑（不需要 pip install）：
+#
+#   python scripts/recommend.py         --run-dir outputs/matrix/run_20261217
+#   python scripts/make_report_v2.py    --run-dir outputs/matrix/run_20261217
+#   python scripts/cluster_failures.py  --run-dir outputs/matrix/run_20261217 --out docs/failure_modes.md
+#   python scripts/plot_category_accuracy.py
+#   python scripts/plot_cost_latency.py
+#
+# 只有需要"本地跑模型推理"时才装 GPU 依赖，见 requirements-gpu.txt。
+#
+# 唯一的外部可选输入：LLM 裁判用的 DeepSeek API key（export DEEPSEEK_API_KEY=sk-xxx）。
+# 不设也能跑：--judge-backend none，或复用 outputs/ 里已有的 scores。
+
+# （此文件故意不写任何包名。空依赖是设计，不是漏写。）
