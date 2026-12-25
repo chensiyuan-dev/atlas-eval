@@ -1,0 +1,44 @@
+name: cpu-smoke
+
+# 目的：证明“没有 GPU、没有 API key，也能复现结论”。
+# 只跑 CPU 路径（判分/推荐/报告/画图/失败聚类），不碰 vLLM、不调 API。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 全部脚本语法检查
+        run: python -m compileall -q scripts
+
+      - name: CPU 脚本 --help 可执行（GPU 脚本只做语法检查）
+        run: |
+          for f in score.py score_matrix.py score_copywriting.py score_codefix.py \
+                   recommend.py make_report_v2.py cluster_failures.py \
+                   plot_category_accuracy.py plot_cost_latency.py atlas_cli.py run_eval.py; do
+            echo "== $f"
+            python "scripts/$f" --help > /dev/null
+          done
+
+      - name: 失败聚类可重跑，且结果与入库版本逐字一致
+        run: |
+          python scripts/cluster_failures.py \
+            --run-dir outputs/matrix/run_20261217 \
+            --out docs/failure_modes.md
+          git diff --exit-code -- docs/failure_modes.md
+
+      - name: 推荐逻辑可复算（不写回仓库，只验证能跑通）
+        run: |
+          python scripts/recommend.py --run-dir outputs/matrix/run_20261217
+          test -f outputs/matrix/run_20261217/recommendation.json
