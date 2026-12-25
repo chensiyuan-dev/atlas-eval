@@ -1,0 +1,29 @@
+# 编译产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 编辑器 / 系统垃圾
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本机日志与临时产物（注意：outputs/ 里的 answers / scores / metrics 是要入库的，不要忽略）
+*.log
+eval.log
+run_*.log
+tmp/
+scratch/
+
+# 密钥：DeepSeek 裁判 key 只走环境变量，任何情况下不要写进仓库
+.env
+.env.*
+*_key.txt
+sk-*.txt
