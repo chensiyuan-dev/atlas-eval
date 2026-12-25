@@ -4,6 +4,10 @@
 
 > 📄 **在线版报告（GitHub Pages）**：https://chensiyuan-dev.github.io/atlas-eval/
 
+[![cpu-smoke](https://github.com/chensiyuan-dev/atlas-eval/actions/workflows/cpu-smoke.yml/badge.svg)](https://github.com/chensiyuan-dev/atlas-eval/actions/workflows/cpu-smoke.yml)
+
+**零依赖复现**：判分、推荐、报告、画图、失败聚类全部只用 Python 标准库（Python 3.10+），clone 下来不用 `pip install` 就能跑；只有本地跑模型推理才需要 GPU 依赖（见 `requirements-gpu.txt`）。每次 push 自动跑 CPU 冒烟自检，见 Actions。
+
 ## 为什么做这个
 
 7B 和 32B 模型的推理成本差好几倍，但准确率到底差多少？
