@@ -1,0 +1,18 @@
+# 本文件只放工具配置，不打包发布（项目是按脚本运行，不是可安装库）。
+
+# ---------- 测试 ----------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+# ---------- 静态检查 ----------
+# 只开"真错误"规则（语法错误、未定义名、重复定义等），不做风格强制。
+# 理由：脚本写得务实，一开风格规则就是几千条噪音，反而盖住真正会崩的那几条。
+# 想加风格规则（E/W/I 等），单独讨论后再加，别一次性开满。
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+exclude = [".git", "__pycache__", "outputs"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
