@@ -54,4 +54,13 @@ python scripts/score.py --answers outputs/qwen7b_answers_v0.jsonl --judge-backen
 - LLM 裁判冒烟：id 1/7/20 三条，判 0/1/0，理由与期望要点逐条对应；花费 ¥0.002536（984 入 / 71 出 token）。
 - 缓存：同 3 条二次运行命中缓存，0 token ¥0。
 - 一条命令流水线（skip-infer）：report.md / metrics.json 正常产出。
-- 待办：租 4090 对 qa_v1.jsonl 全量 200 条实测（W3-④），出第一份正式报告（W4）。
+- ~~待办：租 4090 对 qa_v1.jsonl 全量 200 条实测（W3-④），出第一份正式报告（W4）。~~
+  已完成（2026-12-14 实测，2026-12-17 出报告），见 `outputs/run_20261214_131347/` 与 `docs/report_v1.md`。
+
+## 三个容易误读的点（详见 metrics_notes.md）
+
+1. **keyword 与 llm 是两批不相交的题**（42 / 158），两个准确率不能互相比较；合并值才是 0.36。
+2. **成本分两种**：推理成本（GPU 时租）才是选型单价；裁判 API 是评测开销，不摊进模型单价。
+3. **样本量有限**：总准确率 95% 区间约 29.7%–42.9%，单类别半宽可达 ±15 个百分点。
+
+完整推导、逐类别区间与"结论能说到什么程度"，见 [metrics_notes.md](metrics_notes.md)。
