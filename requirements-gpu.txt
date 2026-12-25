@@ -1,0 +1,19 @@
+# Atlas Eval — GPU 推理依赖（只有本地跑模型时才需要）
+#
+# 适用脚本：scripts/run_matrix.py、scripts/run_batch.py（这两个才能 import vllm）
+# 不要在 Windows / 无 GPU 机器装这套；判分与报告用 requirements.txt 就够了。
+#
+# 环境基线：Linux + NVIDIA GPU（实测 RTX 6000D 84GB / sm_120 可用），
+#          镜像自带 torch 2.8.0+cu128，所以 torch 不在这里重复装。
+#
+# 安装命令（实测可用，超时是关键）：
+#   pip install -r requirements-gpu.txt -i https://pypi.tuna.tsinghua.edu.cn/simple --timeout 60
+
+vllm==0.11.0
+transformers==4.57.1
+modelscope
+
+# 说明：transformers 必须锁 4.57.1。不锁的话 pip 会装 5.x，
+# import vllm 能过，但 tokenizer 初始化时报
+# AttributeError: Qwen2Tokenizer has no attribute all_special_tokens_extended
+# 详见 README「FAQ / 常见报错」第 3 条。
