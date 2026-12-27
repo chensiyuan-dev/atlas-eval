@@ -104,7 +104,7 @@ tests/        CPU 路径回归测试（pytest）
 - 复现踩过的坑都在 [docs/pitfalls.md](docs/pitfalls.md) 和下面的 FAQ 里，**先读能省一小时**。
 
 <details>
-<summary><b>FAQ / 常见报错（5 条真实报错原文）</b></summary>
+<summary><b>FAQ / 常见报错（6 条真实报错原文）</b></summary>
 
 ### 1. pip 安装 vLLM 超时：`ReadTimeoutError`
 
@@ -162,6 +162,23 @@ ModuleNotFoundError: No module named 'vllm'
 ```
 
 本地只跑判分/推荐/报告/画图，别碰推理脚本。
+
+### 6. Windows 下激活 `.venv` 报「禁止运行脚本」
+
+```text
+.\.venv\Scripts\Activate.ps1 : 无法加载文件 C:\...\atlas-eval\.venv\Scripts\Activate.ps1，因为在此系统上禁止运行脚本。
+    + CategoryInfo          : SecurityError: (:) []，PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+```
+
+Windows PowerShell 默认执行策略是 Restricted，不允许运行任何 `.ps1`，虚拟环境自带的激活脚本也在其中。只在当前窗口放开（关掉窗口就失效，不改系统全局设置）：
+
+```bash
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+激活成功标志：提示符前面出现 `(.venv)`。
 
 </details>
 
